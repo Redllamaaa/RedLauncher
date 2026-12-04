@@ -19,15 +19,26 @@ const html = ejs.render(
 
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
-// Pick the background per launch, as the Electron main process did.
-const pick = `<script>document.body.setAttribute("bkid", Math.floor(Math.random() * ${backgrounds}));</script>`;
 // The Electron page loads uicore.js and uibinder.js directly. Under Tauri they need the shim's
 // `require` first, so the shim loads them in order.
 const scripts = /<script src="\.\/assets\/js\/scripts\/uicore\.js"><\/script>\s*<script src="\.\/assets\/js\/scripts\/uibinder\.js"><\/script>/;
 if (!scripts.test(html)) throw new Error("app.ejs script tags changed; update render-views.js");
-const shimmed = html
-  .replace(scripts, '<script src="./assets/js/tauri-shim.js"></script>')
-  .replace(/(<body[^>]*>)/, `$1${pick}`);
+// Electron used `-webkit-app-region: drag`; Tauri drags from `data-tauri-drag-region` elements.
+const dragged = html.replace(
+  /<div (id="frameBar"|id="frameMain"|id="frameContentWin"|id="frameTitleDock"|id="frameResizableTop" class="frameDragPadder"|class="frameResizableVert frameDragPadder")/g,
+  "<div data-tauri-drag-region $1",
+);
+const shimmed = dragged
+  .replace(
+    scripts,
+    [
+      "./assets/js/tauri-pre.js", "./assets/js/ipcconstants.js", "./vendor/jquery.js", "./assets/js/tauri-shim.js",
+      "./assets/js/scripts/uicore.js", "./assets/js/scripts/uibinder.js",
+    ].map((src) => `<script src="${src}"></script>`).join("\n    "),
+  )
+  .replace(/<body /, `<body data-bg-count="${backgrounds}" `);
 fs.writeFileSync(path.join(out, "index.html"), shimmed);
+fs.mkdirSync(path.join(out, "vendor"), { recursive: true });
+fs.copyFileSync(path.join(root, "node_modules", "jquery", "dist", "jquery.min.js"), path.join(out, "vendor", "jquery.js"));
 fs.cpSync(path.join(root, "app", "assets"), path.join(out, "assets"), { recursive: true });
 console.log(`rendered web/index.html (${html.length} bytes)`);
