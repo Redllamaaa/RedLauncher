@@ -32,7 +32,9 @@ const shimmed = dragged
   .replace(
     scripts,
     [
-      "./assets/js/tauri-pre.js", "./assets/js/ipcconstants.js", "./vendor/jquery.js", "./assets/js/tauri-shim.js",
+      "./assets/js/tauri-pre.js", "./assets/js/ipcconstants.js",
+      "./vendor/helios-distribution-types/type.js", "./vendor/helios-distribution-types/java.js", "./vendor/helios-distribution-types/system.js",
+      "./vendor/jquery.js", "./assets/js/tauri-shim.js", "./assets/js/cjs-bundle.js",
       "./assets/js/scripts/uicore.js", "./assets/js/scripts/uibinder.js",
     ].map((src) => `<script src="${src}"></script>`).join("\n    "),
   )
@@ -42,3 +44,31 @@ fs.mkdirSync(path.join(out, "vendor"), { recursive: true });
 fs.copyFileSync(path.join(root, "node_modules", "jquery", "dist", "jquery.min.js"), path.join(out, "vendor", "jquery.js"));
 fs.cpSync(path.join(root, "app", "assets"), path.join(out, "assets"), { recursive: true });
 console.log(`rendered web/index.html (${html.length} bytes)`);
+
+// helios-distribution-types' spec files are plain CommonJS with no requires: served as scripts.
+fs.mkdirSync(path.join(out, "vendor", "helios-distribution-types"), { recursive: true });
+for (const f of ["type", "java", "system"]) {
+  // Wrapped in a function scope like Node's module system does: a bare `var Type` would become a
+  // global and clash with `const { Type } = require(...)` in the renderer scripts.
+  const src = fs.readFileSync(path.join(root, "node_modules", "helios-distribution-types", "build", "spec", `${f}.js`), "utf8");
+  fs.writeFileSync(path.join(out, "vendor", "helios-distribution-types", `${f}.js`), `(function (exports) {\n${src}\n})(window.exports);\n`);
+}
+
+// The app's own CommonJS modules that are not ported yet, wrapped as factories (no eval: the page
+// CSP forbids it). tauri-shim.js runs them on first require().
+const bundled = {
+  authmanager: "authmanager.js",
+  discordwrapper: "discordwrapper.js",
+  distromanager: "distromanager.js",
+  forgepatcher: "forgepatcher.js",
+  processbuilder: "processbuilder.js",
+  launcherutil: "launcherutil/index.js",
+};
+const jsDir = path.join(root, "app", "assets", "js");
+fs.writeFileSync(
+  path.join(out, "assets", "js", "cjs-bundle.js"),
+  Object.entries(bundled)
+    .map(([name, file]) => `__rlDefine(${JSON.stringify(name)}, function (exports, require, module, __dirname) {\n${fs.readFileSync(path.join(jsDir, file), "utf8")}\n});`)
+    .join("\n"),
+);
+console.log(`bundled ${Object.keys(bundled).length} modules, copied helios-distribution-types`);
