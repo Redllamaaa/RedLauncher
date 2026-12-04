@@ -1,4 +1,5 @@
 pub mod config;
+pub mod dropin;
 pub mod lang;
 pub mod serverstatus;
 
