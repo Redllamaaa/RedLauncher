@@ -35,7 +35,7 @@ pub struct ConfigManager {
 
 // ---------- JS semantics helpers ----------
 
-fn is_js_space(c: char) -> bool {
+pub fn is_js_space(c: char) -> bool {
     matches!(
         c,
         '\u{9}' | '\u{a}' | '\u{b}' | '\u{c}' | '\u{d}' | '\u{20}' | '\u{a0}' | '\u{1680}'
@@ -49,7 +49,7 @@ pub fn js_trim(s: &str) -> &str {
 }
 
 /// A JS number as JSON: integral values stay integers (`2`, not `2.0`).
-fn num(n: f64) -> Value {
+pub fn num(n: f64) -> Value {
     if n.is_finite() && n.fract() == 0.0 && n.abs() < 9_007_199_254_740_992.0 {
         Value::from(n as i64)
     } else {
@@ -57,7 +57,7 @@ fn num(n: f64) -> Value {
     }
 }
 
-fn js_to_string(v: &Value) -> String {
+pub fn js_to_string(v: &Value) -> String {
     match v {
         Value::String(s) => s.clone(),
         Value::Number(n) => match n.as_f64() {
@@ -71,7 +71,7 @@ fn js_to_string(v: &Value) -> String {
 }
 
 /// `Number.parseInt(x)` for a JSON value; `None` is NaN.
-fn js_parse_int(v: &Value) -> Option<f64> {
+pub fn js_parse_int(v: &Value) -> Option<f64> {
     let s = match v {
         Value::Number(n) => {
             let f = n.as_f64()?;
@@ -134,6 +134,36 @@ pub fn path_join(a: &str, b: &str) -> String {
         r.push('/');
     }
     r
+}
+
+/// JS `Number(string)` (StringToNumber); `None` is NaN.
+pub fn js_number(s: &str) -> Option<f64> {
+    use regex::Regex;
+    use std::sync::OnceLock;
+    static DEC: OnceLock<Regex> = OnceLock::new();
+    let t = s.trim_matches(is_js_space);
+    if t.is_empty() {
+        return Some(0.0);
+    }
+    for (prefix, radix) in [("0x", 16), ("0X", 16), ("0o", 8), ("0O", 8), ("0b", 2), ("0B", 2)] {
+        if let Some(rest) = t.strip_prefix(prefix) {
+            if rest.is_empty() || !rest.chars().all(|c| c.is_digit(radix)) {
+                return None;
+            }
+            return Some(rest.chars().fold(0f64, |a, c| a * radix as f64 + c.to_digit(radix).unwrap() as f64));
+        }
+    }
+    match t {
+        "Infinity" | "+Infinity" => return Some(f64::INFINITY),
+        "-Infinity" => return Some(f64::NEG_INFINITY),
+        _ => {}
+    }
+    let dec = DEC.get_or_init(|| Regex::new(r"^[+-]?(\d+\.?\d*([eE][+-]?\d+)?|\.\d+([eE][+-]?\d+)?)$").unwrap());
+    if dec.is_match(t) {
+        t.parse::<f64>().ok()
+    } else {
+        None
+    }
 }
 
 /// Node's `path.join(...parts)`: empty parts are skipped; no parts gives ".".

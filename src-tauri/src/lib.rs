@@ -1,6 +1,9 @@
 pub mod config;
+pub mod distribution;
 pub mod dropin;
 pub mod lang;
+pub mod maven;
+pub mod mojangutils;
 pub mod serverstatus;
 
 use std::collections::HashMap;
