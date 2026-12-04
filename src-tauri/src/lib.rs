@@ -1,5 +1,6 @@
 pub mod config;
 pub mod distribution;
+pub mod distroapi;
 pub mod dropin;
 pub mod lang;
 pub mod maven;
