@@ -136,6 +136,13 @@ pub fn path_join(a: &str, b: &str) -> String {
     r
 }
 
+/// Node's `path.join(...parts)`: empty parts are skipped; no parts gives ".".
+pub fn path_join_all(parts: &[&str]) -> String {
+    let mut it = parts.iter().filter(|p| !p.is_empty());
+    let Some(first) = it.next() else { return ".".into() };
+    it.fold(path_join("", first), |acc, p| path_join(&acc, p))
+}
+
 fn get_path<'a>(root: &'a Value, path: &[&str]) -> R<Option<&'a Value>> {
     let mut cur = Some(root);
     for k in path {

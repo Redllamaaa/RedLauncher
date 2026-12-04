@@ -66,17 +66,20 @@ fn sys_root() -> PathBuf {
 }
 
 /// Synchronous RPC for the renderer shim (`app/assets/js/tauri-shim.js`): the launcher's renderer
-/// code calls `ConfigManager`/`LangLoader` synchronously, which `invoke()` cannot do. The shim
-/// POSTs JSON to `rlsync://localhost/<endpoint>` with a synchronous XHR; this answers it.
+/// code calls `ConfigManager`, `LangLoader`, window and shell functions synchronously, which
+/// `invoke()` cannot do. The shim POSTs JSON to `rlsync://localhost/<endpoint>` with a
+/// synchronous XHR; this answers it. It runs on its own thread (window calls need the main thread,
+/// which is busy serving this very request).
 fn rlsync(app: &tauri::AppHandle, path: &str, body: &[u8]) -> serde_json::Value {
     use serde_json::{json, Value};
     let req: Value = serde_json::from_slice(body).unwrap_or(Value::Null);
+    let args = req["args"].as_array().cloned().unwrap_or_default();
+    let op = req["op"].as_str().unwrap_or("");
     let res: Result<Option<Value>, String> = (|| match path {
         "/config_call" => {
             let state = app.state::<AppState>();
             let mut cm = state.config.lock().map_err(|e| e.to_string())?;
-            let args = req["args"].as_array().cloned().unwrap_or_default();
-            config::call(&mut cm, req["op"].as_str().unwrap_or(""), &args)
+            config::call(&mut cm, op, &args)
         }
         "/lang_query" => {
             let ph: Option<HashMap<String, String>> = req["ph"].as_object().map(|m| {
@@ -86,6 +89,24 @@ fn rlsync(app: &tauri::AppHandle, path: &str, body: &[u8]) -> serde_json::Value 
             let r = state.lang.query(req["id"].as_str().unwrap_or(""), ph.as_ref()).map_err(|e| format!("{e:?}"))?;
             Ok(r.map(Value::String))
         }
+        "/dropin_call" => dropin::call(op, &args),
+        "/path" => {
+            let parts: Vec<&str> = args.iter().filter_map(Value::as_str).collect();
+            Ok(Some(json!(config::path_join_all(&parts))))
+        }
+        "/window" => window_call(app, op, &args),
+        "/shell" => {
+            let target = args.first().and_then(Value::as_str).ok_or("TypeError")?;
+            // Electron: openPath resolves to "" on success or an error message.
+            Ok(Some(json!(open::that_detached(target).err().map(|e| e.to_string()).unwrap_or_default())))
+        }
+        "/app" => match op {
+            "getVersion" => Ok(Some(json!(app.package_info().version.to_string()))),
+            "isDev" => Ok(Some(json!(cfg!(debug_assertions)))),
+            "platform" => Ok(Some(json!(std::env::consts::OS))),
+            "arch" => Ok(Some(json!(std::env::consts::ARCH))),
+            other => Err(format!("unknown app op {other}")),
+        },
         "/log" => {
             if cfg!(debug_assertions) {
                 eprintln!("[webview] {}", req["msg"].as_str().unwrap_or_default());
@@ -101,21 +122,61 @@ fn rlsync(app: &tauri::AppHandle, path: &str, body: &[u8]) -> serde_json::Value 
     }
 }
 
+/// `remote.getCurrentWindow().<op>(...)`.
+fn window_call(app: &tauri::AppHandle, op: &str, args: &[serde_json::Value]) -> Result<Option<serde_json::Value>, String> {
+    use serde_json::json;
+    use tauri::window::{ProgressBarState, ProgressBarStatus};
+    let win = app.get_webview_window("main").ok_or("no main window")?;
+    let e = |e: tauri::Error| e.to_string();
+    match op {
+        "close" => win.close().map_err(e).map(|_| None),
+        "minimize" => win.minimize().map_err(e).map(|_| None),
+        "maximize" => win.maximize().map_err(e).map(|_| None),
+        "unmaximize" => win.unmaximize().map_err(e).map(|_| None),
+        "isMaximized" => win.is_maximized().map_err(e).map(|v| Some(json!(v))),
+        "setProgressBar" => {
+            // Electron: 0..1 is progress, 2 is indeterminate, -1 (or anything < 0) removes it.
+            let p = args.first().and_then(serde_json::Value::as_f64).unwrap_or(-1.0);
+            let state = if p < 0.0 {
+                ProgressBarState { status: Some(ProgressBarStatus::None), progress: None }
+            } else if p > 1.0 {
+                ProgressBarState { status: Some(ProgressBarStatus::Indeterminate), progress: None }
+            } else {
+                ProgressBarState { status: Some(ProgressBarStatus::Normal), progress: Some((p * 100.0).round() as u64) }
+            };
+            win.set_progress_bar(state).map_err(e).map(|_| None)
+        }
+        #[cfg(debug_assertions)]
+        "toggleDevTools" => {
+            if win.is_devtools_open() { win.close_devtools() } else { win.open_devtools() }
+            Ok(None)
+        }
+        #[cfg(not(debug_assertions))]
+        "toggleDevTools" => Ok(None),
+        other => Err(format!("unknown window op {other}")),
+    }
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
-        .register_uri_scheme_protocol("rlsync", |ctx, request| {
-            let out = if request.method() == tauri::http::Method::OPTIONS {
-                Vec::new()
-            } else {
-                rlsync(ctx.app_handle(), request.uri().path(), request.body()).to_string().into_bytes()
-            };
-            tauri::http::Response::builder()
-                .header("Access-Control-Allow-Origin", "*")
-                .header("Access-Control-Allow-Headers", "*")
-                .header("Content-Type", "application/json")
-                .body(std::borrow::Cow::Owned(out))
-                .expect("static response")
+        .register_asynchronous_uri_scheme_protocol("rlsync", |ctx, request, responder| {
+            let app = ctx.app_handle().clone();
+            std::thread::spawn(move || {
+                let out = if request.method() == tauri::http::Method::OPTIONS {
+                    Vec::new()
+                } else {
+                    rlsync(&app, request.uri().path(), request.body()).to_string().into_bytes()
+                };
+                responder.respond(
+                    tauri::http::Response::builder()
+                        .header("Access-Control-Allow-Origin", "*")
+                        .header("Access-Control-Allow-Headers", "*")
+                        .header("Content-Type", "application/json")
+                        .body(std::borrow::Cow::Owned(out))
+                        .expect("static response"),
+                );
+            });
         })
         .setup(|app| {
             let mut sys = sysinfo::System::new();
