@@ -5,6 +5,7 @@ pub mod dropin;
 pub mod lang;
 pub mod maven;
 pub mod mojangutils;
+pub mod semverutil;
 pub mod serverstatus;
 
 use std::collections::HashMap;
@@ -14,6 +15,7 @@ use tauri::Manager;
 
 struct AppState {
     config: Mutex<config::ConfigManager>,
+    distro: Mutex<distroapi::DistributionApi>,
     lang: lang::Lang,
 }
 
@@ -94,6 +96,45 @@ fn rlsync(app: &tauri::AppHandle, path: &str, body: &[u8]) -> serde_json::Value 
             Ok(r.map(Value::String))
         }
         "/dropin_call" => dropin::call(op, &args),
+        // Network and disk: the renderer calls this with an async `fetch`, not the sync XHR.
+        "/distro_api" => {
+            let p = req["params"].clone();
+            let sv = |k: &str| p[k].as_str().unwrap_or_default().to_string();
+            let params = distroapi::Params {
+                launcher_dir: sv("launcherDirectory"),
+                common_dir: sv("commonDir"),
+                instance_dir: sv("instanceDir"),
+                remote_url: sv("remoteUrl"),
+                dev_mode: p["devMode"].as_bool().unwrap_or(false),
+                platform: node_platform().into(),
+                arch: node_arch().into(),
+            };
+            let state = app.state::<AppState>();
+            let mut api = state.distro.lock().map_err(|e| e.to_string())?;
+            match op {
+                "getDistribution" => api.get_distribution(&params),
+                "getDistributionLocalLoadOnly" => api.get_distribution_local_load_only(&params),
+                "refreshDistributionOrFallback" => api.refresh_distribution_or_fallback(&params),
+                other => Err(format!("unknown distro_api op {other}")),
+            }
+        }
+        "/semver" => match op {
+            "prerelease" => Ok(Some(semverutil::prerelease(args.first().and_then(Value::as_str).unwrap_or_default()))),
+            other => Err(format!("unknown semver op {other}")),
+        },
+        "/os" => {
+            let mut sys = sysinfo::System::new();
+            sys.refresh_memory();
+            match op {
+                "totalmem" => Ok(Some(json!(sys.total_memory()))),
+                "freemem" => Ok(Some(json!(sys.available_memory()))),
+                "tmpdir" => Ok(Some(json!(std::env::temp_dir().to_string_lossy()))),
+                "homedir" => Ok(Some(json!(std::env::var("HOME").or_else(|_| std::env::var("USERPROFILE")).unwrap_or_default()))),
+                "platform" => Ok(Some(json!(node_platform()))),
+                "arch" => Ok(Some(json!(node_arch()))),
+                other => Err(format!("unknown os op {other}")),
+            }
+        }
         "/maven_call" => maven::call(op, &args),
         "/mojang_call" => mojangutils::call(op, node_platform(), &args),
         "/distro_call" => match op {
@@ -214,7 +255,7 @@ pub fn run() {
             sys.refresh_memory();
             let mut cm = config::ConfigManager::new(&launcher_dir(app.handle())?, &sys_root(), sys.total_memory());
             cm.load()?;
-            app.manage(AppState { config: Mutex::new(cm), lang: lang::Lang::setup().map_err(|e| format!("{e:?}"))? });
+            app.manage(AppState { config: Mutex::new(cm), distro: Mutex::new(distroapi::DistributionApi::default()), lang: lang::Lang::setup().map_err(|e| format!("{e:?}"))? });
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![config_call, config_save, config_snapshot, lang_query, get_server_status])
