@@ -21,6 +21,13 @@ fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
 // Pick the background per launch, as the Electron main process did.
 const pick = `<script>document.body.setAttribute("bkid", Math.floor(Math.random() * ${backgrounds}));</script>`;
-fs.writeFileSync(path.join(out, "index.html"), html.replace(/(<body[^>]*>)/, `$1${pick}`));
+// The Electron page loads uicore.js and uibinder.js directly. Under Tauri they need the shim's
+// `require` first, so the shim loads them in order.
+const scripts = /<script src="\.\/assets\/js\/scripts\/uicore\.js"><\/script>\s*<script src="\.\/assets\/js\/scripts\/uibinder\.js"><\/script>/;
+if (!scripts.test(html)) throw new Error("app.ejs script tags changed; update render-views.js");
+const shimmed = html
+  .replace(scripts, '<script src="./assets/js/tauri-shim.js"></script>')
+  .replace(/(<body[^>]*>)/, `$1${pick}`);
+fs.writeFileSync(path.join(out, "index.html"), shimmed);
 fs.cpSync(path.join(root, "app", "assets"), path.join(out, "assets"), { recursive: true });
 console.log(`rendered web/index.html (${html.length} bytes)`);
