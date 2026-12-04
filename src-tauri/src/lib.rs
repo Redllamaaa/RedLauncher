@@ -93,6 +93,15 @@ fn rlsync(app: &tauri::AppHandle, path: &str, body: &[u8]) -> serde_json::Value 
             Ok(r.map(Value::String))
         }
         "/dropin_call" => dropin::call(op, &args),
+        "/maven_call" => maven::call(op, &args),
+        "/mojang_call" => mojangutils::call(op, node_platform(), &args),
+        "/distro_call" => match op {
+            "build" => {
+                let s = |i: usize| args.get(i).and_then(Value::as_str).unwrap_or_default().to_string();
+                distribution::build(args.first().cloned().unwrap_or(Value::Null), &s(1), &s(2), node_platform(), node_arch()).map(Some)
+            }
+            other => Err(format!("unknown distro op {other}")),
+        },
         "/path" => {
             let parts: Vec<&str> = args.iter().filter_map(Value::as_str).collect();
             Ok(Some(json!(config::path_join_all(&parts))))
@@ -106,8 +115,8 @@ fn rlsync(app: &tauri::AppHandle, path: &str, body: &[u8]) -> serde_json::Value 
         "/app" => match op {
             "getVersion" => Ok(Some(json!(app.package_info().version.to_string()))),
             "isDev" => Ok(Some(json!(cfg!(debug_assertions)))),
-            "platform" => Ok(Some(json!(std::env::consts::OS))),
-            "arch" => Ok(Some(json!(std::env::consts::ARCH))),
+            "platform" => Ok(Some(json!(node_platform()))),
+            "arch" => Ok(Some(json!(node_arch()))),
             other => Err(format!("unknown app op {other}")),
         },
         "/log" => {
@@ -122,6 +131,24 @@ fn rlsync(app: &tauri::AppHandle, path: &str, body: &[u8]) -> serde_json::Value 
         Ok(Some(v)) => json!({ "v": v }),
         Ok(None) => json!({ "undef": true }),
         Err(e) => json!({ "err": e }),
+    }
+}
+
+/// `process.platform` in Node's naming.
+fn node_platform() -> &'static str {
+    match std::env::consts::OS {
+        "macos" => "darwin",
+        "windows" => "win32",
+        other => other,
+    }
+}
+
+/// `process.arch` in Node's naming.
+fn node_arch() -> &'static str {
+    match std::env::consts::ARCH {
+        "x86_64" => "x64",
+        "aarch64" => "arm64",
+        other => other,
     }
 }
 
