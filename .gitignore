@@ -3,7 +3,8 @@
 /.vscode/
 /target/
 /logs/
-/dist//web/
+/dist/
+/web/
 /src-tauri/target/
 /src-tauri/gen/
 rust/*/target/
