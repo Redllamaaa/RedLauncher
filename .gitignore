@@ -3,4 +3,8 @@
 /.vscode/
 /target/
 /logs/
-/dist/
+/dist//web/
+/src-tauri/target/
+/src-tauri/gen/
+rust/*/target/
+*.node

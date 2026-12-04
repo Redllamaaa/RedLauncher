@@ -1,0 +1,55 @@
+{"fn":"trimClasspathEntries","args":[["a",1]],"error":"entry.indexOf is not a function","error_type":"TypeError","post":true}
+{"fn":"trimClasspathEntries","args":[null],"error":"Cannot read properties of null (reading 'map')","error_type":"TypeError","post":true}
+{"fn":"trimClasspathEntries","args":[[]],"ok":[],"post":true}
+{"fn":"trimClasspathEntries","args":[{"a":{"b":"c"}}],"error":"list.map is not a function","error_type":"TypeError","post":true}
+{"fn":"trimClasspathEntries","args":[{"a":"b"}],"error":"list.map is not a function","error_type":"TypeError","post":true}
+{"fn":"trimClasspathEntries","args":["x"],"error":"list.map is not a function","error_type":"TypeError","post":true}
+{"fn":"trimClasspathEntries","args":[0],"error":"list.map is not a function","error_type":"TypeError","post":true}
+{"fn":"trimClasspathEntries","args":[{}],"error":"list.map is not a function","error_type":"TypeError","post":true}
+{"fn":"trimClasspathEntries","args":[true],"error":"list.map is not a function","error_type":"TypeError","post":true}
+{"fn":"trimClasspathEntries","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"list.map is not a function","error_type":"TypeError","post":true}
+{"fn":"trimClasspathEntries","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"list.map is not a function","error_type":"TypeError","post":true}
+{"fn":"trimClasspathEntries","args":[[3,1,2]],"error":"entry.indexOf is not a function","error_type":"TypeError","post":true}
+{"fn":"trimClasspathEntries","args":[[]],"ok":[],"post":true}
+{"fn":"trimClasspathEntries","args":[["a.jar"]],"ok":["a.jar"],"post":true}
+{"fn":"trimClasspathEntries","args":[["a.jar:extra"]],"ok":["a.jar"],"post":true}
+{"fn":"trimClasspathEntries","args":[["a.jar.jar"]],"ok":["a.jar"],"post":true}
+{"fn":"trimClasspathEntries","args":[["x.jar/y.jar"]],"ok":["x.jar"],"post":true}
+{"fn":"trimClasspathEntries","args":[[".jar"]],"ok":[".jar"],"post":true}
+{"fn":"trimClasspathEntries","args":[[""]],"ok":[""],"post":true}
+{"fn":"trimClasspathEntries","args":[[".jar."]],"ok":[".jar"],"post":true}
+{"fn":"trimClasspathEntries","args":[[".JAR"]],"ok":[".JAR"],"post":true}
+{"fn":"trimClasspathEntries","args":[["lib.jar;b.jar"]],"ok":["lib.jar"],"post":true}
+{"fn":"trimClasspathEntries","args":[["ünï.jar:ex"]],"ok":["ünï.jar"],"post":true}
+{"fn":"trimClasspathEntries","args":[["日本語/x.jar:日本"]],"ok":["日本語/x.jar"],"post":true}
+{"fn":"trimClasspathEntries","args":[["😀.jar:😀"]],"ok":["😀.jar"],"post":true}
+{"fn":"trimClasspathEntries","args":[["no-ext"]],"ok":["no-ext"],"post":true}
+{"fn":"trimClasspathEntries","args":[["a.jarx"]],"ok":["a.jar"],"post":true}
+{"fn":"trimClasspathEntries","args":[["a.ja r.jar"]],"ok":["a.ja r.jar"],"post":true}
+{"fn":"trimClasspathEntries","args":[["C:\\libs\\a.jar;C:\\b.jar"]],"ok":["C:\\libs\\a.jar"],"post":true}
+{"fn":"trimClasspathEntries","args":[["a.jar","a.jar:extra","a.jar.jar","x.jar/y.jar",".jar","",".jar.",".JAR","lib.jar;b.jar","ünï.jar:ex","日本語/x.jar:日本","😀.jar:😀","no-ext","a.jarx","a.ja r.jar","C:\\libs\\a.jar;C:\\b.jar"]],"ok":["a.jar","a.jar","a.jar","x.jar",".jar","",".jar",".JAR","lib.jar","ünï.jar","日本語/x.jar","😀.jar","no-ext","a.jar","a.ja r.jar","C:\\libs\\a.jar"],"post":true}
+{"fn":"trimClasspathEntries","args":[["a.jar.jar.jar","x.jar/y.jar:q"]],"ok":["a.jar","x.jar"],"post":true}
+{"fn":"trimClasspathEntries","args":[["C:\\libs\\a.jar;C:\\b.jar:q",".jar.","C:\\libs\\a.jar;C:\\b.jar","no-ext:q"]],"ok":["C:\\libs\\a.jar",".jar","C:\\libs\\a.jar","no-ext:q"],"post":true}
+{"fn":"trimClasspathEntries","args":[["a.jar:q","lib.jar;b.jarx","x.jar/y.jar.jar","a.jar","a.jar"]],"ok":["a.jar","lib.jar","x.jar","a.jar","a.jar"],"post":true}
+{"fn":"trimClasspathEntries","args":[[".jar.:q","a.jarx","a.ja r.jar:q",".JAR.jar"]],"ok":[".jar","a.jar","a.ja r.jar",".JAR.jar"],"post":true}
+{"fn":"trimClasspathEntries","args":[[".JAR:q","ünï.jar:ex"]],"ok":[".JAR:q","ünï.jar"],"post":true}
+{"fn":"trimClasspathEntries","args":[["x.jar/y.jarx","ünï.jar:ex","日本語/x.jar:日本:q",".jar..jar"]],"ok":["x.jar","ünï.jar","日本語/x.jar",".jar"],"post":true}
+{"fn":"trimClasspathEntries","args":[["C:\\libs\\a.jar;C:\\b.jar:q","a.jar:extra:q",".JAR:q"]],"ok":["C:\\libs\\a.jar","a.jar",".JAR:q"],"post":true}
+{"fn":"trimClasspathEntries","args":[[".jar","😀.jar:😀","a.ja r.jar",":q"]],"ok":[".jar","😀.jar","a.ja r.jar",":q"],"post":true}
+{"fn":"trimClasspathEntries","args":[["C:\\libs\\a.jar;C:\\b.jar","C:\\libs\\a.jar;C:\\b.jar","ünï.jar:ex:q"]],"ok":["C:\\libs\\a.jar","C:\\libs\\a.jar","ünï.jar"],"post":true}
+{"fn":"trimClasspathEntries","args":[["x",".JAR",".jar.x","no-ext.jar","😀.jar:😀:q","lib.jar;b.jar"]],"ok":["x",".JAR",".jar","no-ext.jar","😀.jar","lib.jar"],"post":true}
+{"fn":"trimClasspathEntries","args":[[".jarx","a.jarx","C:\\libs\\a.jar;C:\\b.jar.jar",".jar.:q"]],"ok":[".jar","a.jar","C:\\libs\\a.jar",".jar"],"post":true}
+{"fn":"trimClasspathEntries","args":[["😀.jar:😀:q","😀.jar:😀","日本語/x.jar:日本:q","a.jarx"]],"ok":["😀.jar","😀.jar","日本語/x.jar","a.jar"],"post":true}
+{"fn":"trimClasspathEntries","args":[["x","a.jar.jar.jar","a.jar:extra","a.jar.jar","a.ja r.jar","lib.jar;b.jarx"]],"ok":["x","a.jar","a.jar","a.jar","a.ja r.jar","lib.jar"],"post":true}
+{"fn":"trimClasspathEntries","args":[["x.jar/y.jarx","😀.jar:😀.jar","a.jar.jarx"]],"ok":["x.jar","😀.jar","a.jar"],"post":true}
+{"fn":"trimClasspathEntries","args":[["lib.jar;b.jarx","lib.jar;b.jar.jar"]],"ok":["lib.jar","lib.jar"],"post":true}
+{"fn":"trimClasspathEntries","args":[["日本語/x.jar:日本:q","C:\\libs\\a.jar;C:\\b.jar","a.jar.jar","no-ext.jar"]],"ok":["日本語/x.jar","C:\\libs\\a.jar","a.jar","no-ext.jar"],"post":true}
+{"fn":"trimClasspathEntries","args":[[".jar..jar","x.jar/y.jar.jar",".jar.:q","a.jarx"]],"ok":[".jar","x.jar",".jar","a.jar"],"post":true}
+{"fn":"trimClasspathEntries","args":[["no-extx"]],"ok":["no-extx"],"post":true}
+{"fn":"trimClasspathEntries","args":[[":q"]],"ok":[":q"],"post":true}
+{"fn":"trimClasspathEntries","args":[["a.jarxx","a.ja r.jarx","a.jar:q","日本語/x.jar:日本:q","a.jar:extra.jar",".jarx"]],"ok":["a.jar","a.ja r.jar","a.jar","日本語/x.jar","a.jar",".jar"],"post":true}
+{"fn":"trimClasspathEntries","args":[["ünï.jar:ex"]],"ok":["ünï.jar"],"post":true}
+{"fn":"trimClasspathEntries","args":[["ünï.jar:ex.jar"]],"ok":["ünï.jar"],"post":true}
+{"fn":"trimClasspathEntries","args":[[":q","lib.jar;b.jarx","a.jar",".jar.:q","","no-extx"]],"ok":[":q","lib.jar","a.jar",".jar","","no-extx"],"post":true}
+{"fn":"trimClasspathEntries","args":[["x.jar/y.jarx","a.jarxx","C:\\libs\\a.jar;C:\\b.jar"]],"ok":["x.jar","a.jar","C:\\libs\\a.jar"],"post":true}
+{"fn":"trimClasspathEntries","args":[["no-ext.jar","C:\\libs\\a.jar;C:\\b.jar","日本語/x.jar:日本:q","ünï.jar:ex","x","日本語/x.jar:日本x"]],"ok":["no-ext.jar","C:\\libs\\a.jar","日本語/x.jar","ünï.jar","x","日本語/x.jar"],"post":true}

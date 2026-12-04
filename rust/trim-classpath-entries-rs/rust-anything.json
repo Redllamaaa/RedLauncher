@@ -1,0 +1,30 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "app/assets/js/launcherutil/index.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "trim-classpath-entries-rs",
+  "exports": [
+    {
+      "name": "trimClasspathEntries",
+      "file": "app/assets/js/launcherutil/index.js",
+      "line": 4,
+      "params": [
+        {
+          "name": "list",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}
