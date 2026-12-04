@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "RedLauncher",
+  "version": "0.1.0",
+  "identifier": "com.redllamaaa.redlauncher",
+  "build": {
+    "frontendDist": "../web",
+    "beforeBuildCommand": "node scripts/render-views.js",
+    "beforeDevCommand": "node scripts/render-views.js"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "RedLauncher",
+        "width": 980,
+        "height": 552,
+        "decorations": false,
+        "resizable": true,
+        "backgroundColor": "#171614"
+      }
+    ],
+    "security": { "csp": null }
+  },
+  "bundle": { "active": false, "icon": ["../icon.png"] }
+}

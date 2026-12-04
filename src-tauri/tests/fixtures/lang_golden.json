@@ -1,0 +1,7087 @@
+[
+ {
+  "id": "ejs.landing.updateAvailableTooltip",
+  "ph": null,
+  "out": {
+   "s": "Update Available"
+  }
+ },
+ {
+  "id": "ejs.landing.usernamePlaceholder",
+  "ph": null,
+  "out": {
+   "s": "Username"
+  }
+ },
+ {
+  "id": "ejs.landing.usernameEditButton",
+  "ph": null,
+  "out": {
+   "s": "Switch"
+  }
+ },
+ {
+  "id": "ejs.landing.settingsTooltip",
+  "ph": null,
+  "out": {
+   "s": "Settings"
+  }
+ },
+ {
+  "id": "ejs.landing.serverStatus",
+  "ph": null,
+  "out": {
+   "s": "SERVER"
+  }
+ },
+ {
+  "id": "ejs.landing.serverStatusPlaceholder",
+  "ph": null,
+  "out": {
+   "s": "OFFLINE"
+  }
+ },
+ {
+  "id": "ejs.landing.mojangStatus",
+  "ph": null,
+  "out": {
+   "s": "MOJANG STATUS"
+  }
+ },
+ {
+  "id": "ejs.landing.mojangStatusTooltipTitle",
+  "ph": null,
+  "out": {
+   "s": "Services"
+  }
+ },
+ {
+  "id": "ejs.landing.mojangStatusNETitle",
+  "ph": null,
+  "out": {
+   "s": "Non&nbsp;Essential"
+  }
+ },
+ {
+  "id": "ejs.landing.newsButton",
+  "ph": null,
+  "out": {
+   "s": "NEWS"
+  }
+ },
+ {
+  "id": "ejs.landing.launchButton",
+  "ph": null,
+  "out": {
+   "s": "PLAY"
+  }
+ },
+ {
+  "id": "ejs.landing.launchButtonPlaceholder",
+  "ph": null,
+  "out": {
+   "s": "&#8226; No Server Selected"
+  }
+ },
+ {
+  "id": "ejs.landing.launchDetails",
+  "ph": null,
+  "out": {
+   "s": "Please wait.."
+  }
+ },
+ {
+  "id": "ejs.landing.newsNavigationStatus",
+  "ph": null,
+  "out": {
+   "s": "{currentPage} of {totalPages}"
+  }
+ },
+ {
+  "id": "ejs.landing.newsErrorLoadSpan",
+  "ph": null,
+  "out": {
+   "s": "Checking for News.."
+  }
+ },
+ {
+  "id": "ejs.landing.newsErrorFailedSpan",
+  "ph": null,
+  "out": {
+   "s": "Failed to Load News"
+  }
+ },
+ {
+  "id": "ejs.landing.newsErrorRetryButton",
+  "ph": null,
+  "out": {
+   "s": "Try Again"
+  }
+ },
+ {
+  "id": "ejs.landing.newsErrorNoneSpan",
+  "ph": null,
+  "out": {
+   "s": "No News"
+  }
+ },
+ {
+  "id": "ejs.landing.mediaGitHubURL",
+  "ph": null,
+  "out": {
+   "s": "https://github.com/Redllamaaa/RedLauncher"
+  }
+ },
+ {
+  "id": "ejs.landing.mediaXURL",
+  "ph": null,
+  "out": {
+   "s": ""
+  }
+ },
+ {
+  "id": "ejs.landing.mediaInstagramURL",
+  "ph": null,
+  "out": {
+   "s": ""
+  }
+ },
+ {
+  "id": "ejs.landing.mediaYouTubeURL",
+  "ph": null,
+  "out": {
+   "s": ""
+  }
+ },
+ {
+  "id": "ejs.landing.mediaDiscordURL",
+  "ph": null,
+  "out": {
+   "s": "https://discord.gg/3v7n4VtTed"
+  }
+ },
+ {
+  "id": "ejs.login.loginCancelText",
+  "ph": null,
+  "out": {
+   "s": "Cancel"
+  }
+ },
+ {
+  "id": "ejs.login.loginSubheader",
+  "ph": null,
+  "out": {
+   "s": "MINECRAFT LOGIN"
+  }
+ },
+ {
+  "id": "ejs.login.loginEmailError",
+  "ph": null,
+  "out": {
+   "s": "* Invalid Value"
+  }
+ },
+ {
+  "id": "ejs.login.loginEmailPlaceholder",
+  "ph": null,
+  "out": {
+   "s": "EMAIL OR USERNAME"
+  }
+ },
+ {
+  "id": "ejs.login.loginPasswordError",
+  "ph": null,
+  "out": {
+   "s": "* Required"
+  }
+ },
+ {
+  "id": "ejs.login.loginPasswordPlaceholder",
+  "ph": null,
+  "out": {
+   "s": "PASSWORD"
+  }
+ },
+ {
+  "id": "ejs.login.loginForgotPasswordLink",
+  "ph": null,
+  "out": {
+   "s": "https://minecraft.net/password/forgot/"
+  }
+ },
+ {
+  "id": "ejs.login.loginForgotPasswordText",
+  "ph": null,
+  "out": {
+   "s": "forgot password?"
+  }
+ },
+ {
+  "id": "ejs.login.loginRememberMeText",
+  "ph": null,
+  "out": {
+   "s": "remember me?"
+  }
+ },
+ {
+  "id": "ejs.login.loginButtonText",
+  "ph": null,
+  "out": {
+   "s": "LOGIN"
+  }
+ },
+ {
+  "id": "ejs.login.loginNeedAccountLink",
+  "ph": null,
+  "out": {
+   "s": "https://minecraft.net/store/minecraft-java-edition/"
+  }
+ },
+ {
+  "id": "ejs.login.loginNeedAccountText",
+  "ph": null,
+  "out": {
+   "s": "Need an Account?"
+  }
+ },
+ {
+  "id": "ejs.login.loginPasswordDisclaimer1",
+  "ph": null,
+  "out": {
+   "s": "Your password is sent directly to mojang and never stored."
+  }
+ },
+ {
+  "id": "ejs.login.loginPasswordDisclaimer2",
+  "ph": null,
+  "out": {
+   "s": "{appName} is not affiliated with Mojang AB."
+  }
+ },
+ {
+  "id": "ejs.loginOptions.loginOptionsTitle",
+  "ph": null,
+  "out": {
+   "s": "Login Options"
+  }
+ },
+ {
+  "id": "ejs.loginOptions.loginWithMicrosoft",
+  "ph": null,
+  "out": {
+   "s": "Login with Microsoft"
+  }
+ },
+ {
+  "id": "ejs.loginOptions.loginWithMojang",
+  "ph": null,
+  "out": {
+   "s": "Login with Mojang"
+  }
+ },
+ {
+  "id": "ejs.loginOptions.cancelButton",
+  "ph": null,
+  "out": {
+   "s": "Cancel"
+  }
+ },
+ {
+  "id": "ejs.overlay.serverSelectHeader",
+  "ph": null,
+  "out": {
+   "s": "Available Servers"
+  }
+ },
+ {
+  "id": "ejs.overlay.accountSelectHeader",
+  "ph": null,
+  "out": {
+   "s": "Select an Account"
+  }
+ },
+ {
+  "id": "ejs.overlay.accountSelectConfirm",
+  "ph": null,
+  "out": {
+   "s": "Select"
+  }
+ },
+ {
+  "id": "ejs.overlay.accountSelectCancel",
+  "ph": null,
+  "out": {
+   "s": "Cancel"
+  }
+ },
+ {
+  "id": "ejs.overlay.accountSelectManage",
+  "ph": null,
+  "out": {
+   "s": "Manage Accounts"
+  }
+ },
+ {
+  "id": "ejs.settings.closeLauncherOnLaunch",
+  "ph": null,
+  "out": {
+   "s": "Close the launcher when the game is launched."
+  }
+ },
+ {
+  "id": "ejs.settings.navHeaderText",
+  "ph": null,
+  "out": {
+   "s": "Settings"
+  }
+ },
+ {
+  "id": "ejs.settings.navAccount",
+  "ph": null,
+  "out": {
+   "s": "Account"
+  }
+ },
+ {
+  "id": "ejs.settings.navMinecraft",
+  "ph": null,
+  "out": {
+   "s": "Minecraft"
+  }
+ },
+ {
+  "id": "ejs.settings.navMods",
+  "ph": null,
+  "out": {
+   "s": "Mods"
+  }
+ },
+ {
+  "id": "ejs.settings.navJava",
+  "ph": null,
+  "out": {
+   "s": "Java"
+  }
+ },
+ {
+  "id": "ejs.settings.navLauncher",
+  "ph": null,
+  "out": {
+   "s": "Launcher"
+  }
+ },
+ {
+  "id": "ejs.settings.navAbout",
+  "ph": null,
+  "out": {
+   "s": "About"
+  }
+ },
+ {
+  "id": "ejs.settings.navUpdates",
+  "ph": null,
+  "out": {
+   "s": "Updates"
+  }
+ },
+ {
+  "id": "ejs.settings.navDone",
+  "ph": null,
+  "out": {
+   "s": "Done"
+  }
+ },
+ {
+  "id": "ejs.settings.tabAccountHeaderText",
+  "ph": null,
+  "out": {
+   "s": "Account Settings"
+  }
+ },
+ {
+  "id": "ejs.settings.tabAccountHeaderDesc",
+  "ph": null,
+  "out": {
+   "s": "Add new accounts or manage existing ones."
+  }
+ },
+ {
+  "id": "ejs.settings.microsoftAccount",
+  "ph": null,
+  "out": {
+   "s": "Microsoft"
+  }
+ },
+ {
+  "id": "ejs.settings.addMicrosoftAccount",
+  "ph": null,
+  "out": {
+   "s": "+ Add Microsoft Account"
+  }
+ },
+ {
+  "id": "ejs.settings.mojangAccount",
+  "ph": null,
+  "out": {
+   "s": "Mojang"
+  }
+ },
+ {
+  "id": "ejs.settings.addMojangAccount",
+  "ph": null,
+  "out": {
+   "s": "+ Add Mojang Account"
+  }
+ },
+ {
+  "id": "ejs.settings.minecraftTabHeaderText",
+  "ph": null,
+  "out": {
+   "s": "Minecraft Settings"
+  }
+ },
+ {
+  "id": "ejs.settings.minecraftTabHeaderDesc",
+  "ph": null,
+  "out": {
+   "s": "Options related to game launch."
+  }
+ },
+ {
+  "id": "ejs.settings.gameResolutionTitle",
+  "ph": null,
+  "out": {
+   "s": "Game Resolution"
+  }
+ },
+ {
+  "id": "ejs.settings.launchFullscreenTitle",
+  "ph": null,
+  "out": {
+   "s": "Launch in fullscreen."
+  }
+ },
+ {
+  "id": "ejs.settings.autoConnectTitle",
+  "ph": null,
+  "out": {
+   "s": "Automatically connect to the server on launch."
+  }
+ },
+ {
+  "id": "ejs.settings.launchDetachedTitle",
+  "ph": null,
+  "out": {
+   "s": "Launch game process detached from launcher."
+  }
+ },
+ {
+  "id": "ejs.settings.launchDetachedDesc",
+  "ph": null,
+  "out": {
+   "s": "If the game is not detached, closing the launcher will also close the game."
+  }
+ },
+ {
+  "id": "ejs.settings.tabModsHeaderText",
+  "ph": null,
+  "out": {
+   "s": "Mod Settings"
+  }
+ },
+ {
+  "id": "ejs.settings.tabModsHeaderDesc",
+  "ph": null,
+  "out": {
+   "s": "Enable or disable mods."
+  }
+ },
+ {
+  "id": "ejs.settings.switchServerButton",
+  "ph": null,
+  "out": {
+   "s": "Switch"
+  }
+ },
+ {
+  "id": "ejs.settings.requiredMods",
+  "ph": null,
+  "out": {
+   "s": "Required Mods"
+  }
+ },
+ {
+  "id": "ejs.settings.optionalMods",
+  "ph": null,
+  "out": {
+   "s": "Optional Mods"
+  }
+ },
+ {
+  "id": "ejs.settings.dropinMods",
+  "ph": null,
+  "out": {
+   "s": "Drop-in Mods"
+  }
+ },
+ {
+  "id": "ejs.settings.addMods",
+  "ph": null,
+  "out": {
+   "s": "Add Mods"
+  }
+ },
+ {
+  "id": "ejs.settings.dropinRefreshNote",
+  "ph": null,
+  "out": {
+   "s": "(F5 to Refresh)"
+  }
+ },
+ {
+  "id": "ejs.settings.shaderpacks",
+  "ph": null,
+  "out": {
+   "s": "Shaderpacks"
+  }
+ },
+ {
+  "id": "ejs.settings.shaderpackDesc",
+  "ph": null,
+  "out": {
+   "s": "Enable or disable shaders. Please note, shaders will only run smoothly on powerful setups. You may add custom packs here."
+  }
+ },
+ {
+  "id": "ejs.settings.selectShaderpack",
+  "ph": null,
+  "out": {
+   "s": "Select Shaderpack"
+  }
+ },
+ {
+  "id": "ejs.settings.tabJavaHeaderText",
+  "ph": null,
+  "out": {
+   "s": "Java Settings"
+  }
+ },
+ {
+  "id": "ejs.settings.tabJavaHeaderDesc",
+  "ph": null,
+  "out": {
+   "s": "Manage the Java configuration (advanced)."
+  }
+ },
+ {
+  "id": "ejs.settings.memoryTitle",
+  "ph": null,
+  "out": {
+   "s": "Memory"
+  }
+ },
+ {
+  "id": "ejs.settings.maxRAM",
+  "ph": null,
+  "out": {
+   "s": "Maximum RAM"
+  }
+ },
+ {
+  "id": "ejs.settings.minRAM",
+  "ph": null,
+  "out": {
+   "s": "Minimum RAM"
+  }
+ },
+ {
+  "id": "ejs.settings.memoryDesc",
+  "ph": null,
+  "out": {
+   "s": "The recommended minimum RAM is 3 gigabytes. Setting the minimum and maximum values to the same value may reduce lag."
+  }
+ },
+ {
+  "id": "ejs.settings.memoryTotalTitle",
+  "ph": null,
+  "out": {
+   "s": "Total"
+  }
+ },
+ {
+  "id": "ejs.settings.memoryAvailableTitle",
+  "ph": null,
+  "out": {
+   "s": "Available"
+  }
+ },
+ {
+  "id": "ejs.settings.javaExecutableTitle",
+  "ph": null,
+  "out": {
+   "s": "Java Executable"
+  }
+ },
+ {
+  "id": "ejs.settings.javaExecSelDialogTitle",
+  "ph": null,
+  "out": {
+   "s": "Select Java Executable"
+  }
+ },
+ {
+  "id": "ejs.settings.javaExecSelButtonText",
+  "ph": null,
+  "out": {
+   "s": "Choose File"
+  }
+ },
+ {
+  "id": "ejs.settings.javaExecDesc",
+  "ph": null,
+  "out": {
+   "s": "The Java executable is validated before game launch."
+  }
+ },
+ {
+  "id": "ejs.settings.javaPathDesc",
+  "ph": null,
+  "out": {
+   "s": "The path should end with <strong>{pathSuffix}</strong>."
+  }
+ },
+ {
+  "id": "ejs.settings.jvmOptsTitle",
+  "ph": null,
+  "out": {
+   "s": "Additional JVM Options"
+  }
+ },
+ {
+  "id": "ejs.settings.jvmOptsDesc",
+  "ph": null,
+  "out": {
+   "s": "Options to be provided to the JVM at runtime. <em>-Xms</em> and <em>-Xmx</em> should not be included."
+  }
+ },
+ {
+  "id": "ejs.settings.launcherTabHeaderText",
+  "ph": null,
+  "out": {
+   "s": "Launcher Settings"
+  }
+ },
+ {
+  "id": "ejs.settings.launcherTabHeaderDesc",
+  "ph": null,
+  "out": {
+   "s": "Options related to the launcher itself."
+  }
+ },
+ {
+  "id": "ejs.settings.allowPrereleaseTitle",
+  "ph": null,
+  "out": {
+   "s": "Allow Pre-Release Updates."
+  }
+ },
+ {
+  "id": "ejs.settings.allowPrereleaseDesc",
+  "ph": null,
+  "out": {
+   "s": "Pre-Releases include new features which may have not been fully tested or integrated.<br>This will always be true if you are using a pre-release version."
+  }
+ },
+ {
+  "id": "ejs.settings.dataDirectoryTitle",
+  "ph": null,
+  "out": {
+   "s": "Data Directory"
+  }
+ },
+ {
+  "id": "ejs.settings.selectDataDirectory",
+  "ph": null,
+  "out": {
+   "s": "Select Data Directory"
+  }
+ },
+ {
+  "id": "ejs.settings.chooseFolder",
+  "ph": null,
+  "out": {
+   "s": "Choose Folder"
+  }
+ },
+ {
+  "id": "ejs.settings.dataDirectoryDesc",
+  "ph": null,
+  "out": {
+   "s": "All game files and local Java installations will be stored in the data directory.<br>Screenshots and world saves are stored in the instance folder for the corresponding server configuration."
+  }
+ },
+ {
+  "id": "ejs.settings.aboutTabHeaderText",
+  "ph": null,
+  "out": {
+   "s": "About"
+  }
+ },
+ {
+  "id": "ejs.settings.aboutTabHeaderDesc",
+  "ph": null,
+  "out": {
+   "s": "View information and release notes for the current version."
+  }
+ },
+ {
+  "id": "ejs.settings.aboutTitle",
+  "ph": null,
+  "out": {
+   "s": "{appName}"
+  }
+ },
+ {
+  "id": "ejs.settings.stableRelease",
+  "ph": null,
+  "out": {
+   "s": "Stable Release"
+  }
+ },
+ {
+  "id": "ejs.settings.versionText",
+  "ph": null,
+  "out": {
+   "s": "Version "
+  }
+ },
+ {
+  "id": "ejs.settings.sourceGithub",
+  "ph": null,
+  "out": {
+   "s": "Source (GitHub)"
+  }
+ },
+ {
+  "id": "ejs.settings.support",
+  "ph": null,
+  "out": {
+   "s": "Support"
+  }
+ },
+ {
+  "id": "ejs.settings.devToolsConsole",
+  "ph": null,
+  "out": {
+   "s": "DevTools Console"
+  }
+ },
+ {
+  "id": "ejs.settings.releaseNotes",
+  "ph": null,
+  "out": {
+   "s": "Release Notes"
+  }
+ },
+ {
+  "id": "ejs.settings.changelog",
+  "ph": null,
+  "out": {
+   "s": "Changelog"
+  }
+ },
+ {
+  "id": "ejs.settings.noReleaseNotes",
+  "ph": null,
+  "out": {
+   "s": "No Release Notes"
+  }
+ },
+ {
+  "id": "ejs.settings.viewReleaseNotes",
+  "ph": null,
+  "out": {
+   "s": "View Release Notes on GitHub"
+  }
+ },
+ {
+  "id": "ejs.settings.launcherUpdatesHeaderText",
+  "ph": null,
+  "out": {
+   "s": "Launcher Updates"
+  }
+ },
+ {
+  "id": "ejs.settings.launcherUpdatesHeaderDesc",
+  "ph": null,
+  "out": {
+   "s": "Download, install, and review updates for the launcher."
+  }
+ },
+ {
+  "id": "ejs.settings.checkForUpdates",
+  "ph": null,
+  "out": {
+   "s": "Check for Updates"
+  }
+ },
+ {
+  "id": "ejs.settings.whatsNew",
+  "ph": null,
+  "out": {
+   "s": "What's New"
+  }
+ },
+ {
+  "id": "ejs.settings.updateReleaseNotes",
+  "ph": null,
+  "out": {
+   "s": "Update Release Notes"
+  }
+ },
+ {
+  "id": "ejs.settings.sourceGithubLink",
+  "ph": null,
+  "out": {
+   "s": "https://github.com/Redllamaaa/RedLauncher"
+  }
+ },
+ {
+  "id": "ejs.settings.supportLink",
+  "ph": null,
+  "out": {
+   "s": "https://github.com/Redllamaaa/RedLauncher/issues"
+  }
+ },
+ {
+  "id": "ejs.waiting.waitingText",
+  "ph": null,
+  "out": {
+   "s": "Waiting for Microsoft.."
+  }
+ },
+ {
+  "id": "ejs.welcome.continueButton",
+  "ph": null,
+  "out": {
+   "s": "CONTINUE"
+  }
+ },
+ {
+  "id": "ejs.welcome.welcomeHeader",
+  "ph": null,
+  "out": {
+   "s": "WELCOME TO TOTEM CLUB"
+  }
+ },
+ {
+  "id": "ejs.welcome.welcomeDescription",
+  "ph": null,
+  "out": {
+   "s": "Our pirate crew is out to sea on a expedition; Death Hill. On their way there, they find a certain someone in the sea, and decide to let her on board. The crew takes her with them to Death Hill, and together, they all look for the treasure! "
+  }
+ },
+ {
+  "id": "ejs.welcome.welcomeDescCTA",
+  "ph": null,
+  "out": {
+   "s": "You are just a few clicks away from this adventure, on DEATH HILL."
+  }
+ },
+ {
+  "id": "ejs.app.title",
+  "ph": null,
+  "out": {
+   "s": "RedLauncher"
+  }
+ },
+ {
+  "id": "js.discord.waiting",
+  "ph": null,
+  "out": {
+   "s": "Waiting for Client.."
+  }
+ },
+ {
+  "id": "js.discord.state",
+  "ph": null,
+  "out": {
+   "s": "Server: {shortId}"
+  }
+ },
+ {
+  "id": "js.index.microsoftLoginTitle",
+  "ph": null,
+  "out": {
+   "s": "Microsoft Login"
+  }
+ },
+ {
+  "id": "js.index.microsoftLogoutTitle",
+  "ph": null,
+  "out": {
+   "s": "Microsoft Logout"
+  }
+ },
+ {
+  "id": "js.login.login",
+  "ph": null,
+  "out": {
+   "s": "LOGIN"
+  }
+ },
+ {
+  "id": "js.login.loggingIn",
+  "ph": null,
+  "out": {
+   "s": "LOGGING IN"
+  }
+ },
+ {
+  "id": "js.login.success",
+  "ph": null,
+  "out": {
+   "s": "SUCCESS"
+  }
+ },
+ {
+  "id": "js.login.tryAgain",
+  "ph": null,
+  "out": {
+   "s": "Try Again"
+  }
+ },
+ {
+  "id": "js.login.error.invalidValue",
+  "ph": null,
+  "out": {
+   "s": "* Invalid Value"
+  }
+ },
+ {
+  "id": "js.login.error.requiredValue",
+  "ph": null,
+  "out": {
+   "s": "* Required"
+  }
+ },
+ {
+  "id": "js.login.error.unknown.title",
+  "ph": null,
+  "out": {
+   "s": "Unknown Error During Login"
+  }
+ },
+ {
+  "id": "js.login.error.unknown.desc",
+  "ph": null,
+  "out": {
+   "s": "An unknown error has occurred. Please see the console for details."
+  }
+ },
+ {
+  "id": "js.landing.launch.pleaseWait",
+  "ph": null,
+  "out": {
+   "s": "Please wait.."
+  }
+ },
+ {
+  "id": "js.landing.launch.failureTitle",
+  "ph": null,
+  "out": {
+   "s": "Error During Launch"
+  }
+ },
+ {
+  "id": "js.landing.launch.failureText",
+  "ph": null,
+  "out": {
+   "s": "See console (CTRL + Shift + i) for more details."
+  }
+ },
+ {
+  "id": "js.landing.launch.okay",
+  "ph": null,
+  "out": {
+   "s": "Okay"
+  }
+ },
+ {
+  "id": "js.landing.selectedAccount.noAccountSelected",
+  "ph": null,
+  "out": {
+   "s": "No Account Selected"
+  }
+ },
+ {
+  "id": "js.landing.selectedServer.noSelection",
+  "ph": null,
+  "out": {
+   "s": "No Server Selected"
+  }
+ },
+ {
+  "id": "js.landing.selectedServer.loading",
+  "ph": null,
+  "out": {
+   "s": "Loading.."
+  }
+ },
+ {
+  "id": "js.landing.serverStatus.server",
+  "ph": null,
+  "out": {
+   "s": "SERVER"
+  }
+ },
+ {
+  "id": "js.landing.serverStatus.offline",
+  "ph": null,
+  "out": {
+   "s": "OFFLINE"
+  }
+ },
+ {
+  "id": "js.landing.serverStatus.players",
+  "ph": null,
+  "out": {
+   "s": "PLAYERS"
+  }
+ },
+ {
+  "id": "js.landing.systemScan.checking",
+  "ph": null,
+  "out": {
+   "s": "Checking system info.."
+  }
+ },
+ {
+  "id": "js.landing.systemScan.noCompatibleJava",
+  "ph": null,
+  "out": {
+   "s": "No Compatible<br>Java Installation Found"
+  }
+ },
+ {
+  "id": "js.landing.systemScan.installJavaMessage",
+  "ph": null,
+  "out": {
+   "s": "In order to launch Minecraft, you need a 64-bit installation of Java {major}. Would you like us to install a copy?"
+  }
+ },
+ {
+  "id": "js.landing.systemScan.installJava",
+  "ph": null,
+  "out": {
+   "s": "Install Java"
+  }
+ },
+ {
+  "id": "js.landing.systemScan.installJavaManually",
+  "ph": null,
+  "out": {
+   "s": "Install Manually"
+  }
+ },
+ {
+  "id": "js.landing.systemScan.javaDownloadPrepare",
+  "ph": null,
+  "out": {
+   "s": "Preparing Java Download.."
+  }
+ },
+ {
+  "id": "js.landing.systemScan.javaDownloadFailureTitle",
+  "ph": null,
+  "out": {
+   "s": "Error During Java Download"
+  }
+ },
+ {
+  "id": "js.landing.systemScan.javaDownloadFailureText",
+  "ph": null,
+  "out": {
+   "s": "See console (CTRL + Shift + i) for more details."
+  }
+ },
+ {
+  "id": "js.landing.systemScan.javaRequired",
+  "ph": null,
+  "out": {
+   "s": "Java is Required<br>to Launch"
+  }
+ },
+ {
+  "id": "js.landing.systemScan.javaRequiredMessage",
+  "ph": null,
+  "out": {
+   "s": "A valid x64 installation of Java {major} is required to launch.<br><br>Please refer to our <a href=\"https://github.com/Redllamaaa/RedLauncher/wiki/Java-Management#manually-installing-a-valid-version-of-java\">Java Management Guide</a> for instructions on how to manually install Java."
+  }
+ },
+ {
+  "id": "js.landing.systemScan.javaRequiredDismiss",
+  "ph": null,
+  "out": {
+   "s": "I Understand"
+  }
+ },
+ {
+  "id": "js.landing.systemScan.javaRequiredCancel",
+  "ph": null,
+  "out": {
+   "s": "Go Back"
+  }
+ },
+ {
+  "id": "js.landing.downloadJava.findJdkFailure",
+  "ph": null,
+  "out": {
+   "s": "Failed to find OpenJDK distribution."
+  }
+ },
+ {
+  "id": "js.landing.downloadJava.javaDownloadCorruptedError",
+  "ph": null,
+  "out": {
+   "s": "Downloaded JDK has a bad hash, the file may be corrupted."
+  }
+ },
+ {
+  "id": "js.landing.downloadJava.extractingJava",
+  "ph": null,
+  "out": {
+   "s": "Extracting Java"
+  }
+ },
+ {
+  "id": "js.landing.downloadJava.javaInstalled",
+  "ph": null,
+  "out": {
+   "s": "Java Installed!"
+  }
+ },
+ {
+  "id": "js.landing.dlAsync.loadingServerInfo",
+  "ph": null,
+  "out": {
+   "s": "Loading server information.."
+  }
+ },
+ {
+  "id": "js.landing.dlAsync.fatalError",
+  "ph": null,
+  "out": {
+   "s": "Fatal Error"
+  }
+ },
+ {
+  "id": "js.landing.dlAsync.unableToLoadDistributionIndex",
+  "ph": null,
+  "out": {
+   "s": "Could not load a copy of the distribution index. See the console (CTRL + Shift + i) for more details."
+  }
+ },
+ {
+  "id": "js.landing.dlAsync.pleaseWait",
+  "ph": null,
+  "out": {
+   "s": "Please wait.."
+  }
+ },
+ {
+  "id": "js.landing.dlAsync.errorDuringLaunchTitle",
+  "ph": null,
+  "out": {
+   "s": "Error During Launch"
+  }
+ },
+ {
+  "id": "js.landing.dlAsync.seeConsoleForDetails",
+  "ph": null,
+  "out": {
+   "s": "See console (CTRL + Shift + i) for more details."
+  }
+ },
+ {
+  "id": "js.landing.dlAsync.validatingFileIntegrity",
+  "ph": null,
+  "out": {
+   "s": "Validating file integrity.."
+  }
+ },
+ {
+  "id": "js.landing.dlAsync.errorDuringFileVerificationTitle",
+  "ph": null,
+  "out": {
+   "s": "Error During File Verification"
+  }
+ },
+ {
+  "id": "js.landing.dlAsync.downloadingFiles",
+  "ph": null,
+  "out": {
+   "s": "Downloading files.."
+  }
+ },
+ {
+  "id": "js.landing.dlAsync.errorDuringFileDownloadTitle",
+  "ph": null,
+  "out": {
+   "s": "Error During File Download"
+  }
+ },
+ {
+  "id": "js.landing.dlAsync.preparingToLaunch",
+  "ph": null,
+  "out": {
+   "s": "Preparing to launch.."
+  }
+ },
+ {
+  "id": "js.landing.dlAsync.patchingJar",
+  "ph": null,
+  "out": {
+   "s": "Patching game.."
+  }
+ },
+ {
+  "id": "js.landing.dlAsync.launchingGame",
+  "ph": null,
+  "out": {
+   "s": "Launching game.."
+  }
+ },
+ {
+  "id": "js.landing.dlAsync.launchWrapperNotDownloaded",
+  "ph": null,
+  "out": {
+   "s": "The main file, LaunchWrapper, failed to download properly. As a result, the game cannot launch.<br><br>To fix this issue, temporarily turn off your antivirus software and launch the game again.<br><br>If you have time, please <a href=\"https://github.com/Redllamaaa/RedLauncher/issues\">submit an issue</a> and let us know what antivirus software you use. We'll contact them and try to straighten things out."
+  }
+ },
+ {
+  "id": "js.landing.dlAsync.doneEnjoyServer",
+  "ph": null,
+  "out": {
+   "s": "Done. Enjoy the server!"
+  }
+ },
+ {
+  "id": "js.landing.dlAsync.checkConsoleForDetails",
+  "ph": null,
+  "out": {
+   "s": "Please check the console (CTRL + Shift + i) for more details."
+  }
+ },
+ {
+  "id": "js.landing.news.checking",
+  "ph": null,
+  "out": {
+   "s": "Checking for News"
+  }
+ },
+ {
+  "id": "js.landing.discord.loading",
+  "ph": null,
+  "out": {
+   "s": "Loading game.."
+  }
+ },
+ {
+  "id": "js.landing.discord.joining",
+  "ph": null,
+  "out": {
+   "s": "Sailing to Westeros!"
+  }
+ },
+ {
+  "id": "js.landing.discord.joined",
+  "ph": null,
+  "out": {
+   "s": "Exploring the Realm!"
+  }
+ },
+ {
+  "id": "js.overlay.dismiss",
+  "ph": null,
+  "out": {
+   "s": "Dismiss"
+  }
+ },
+ {
+  "id": "js.processbuilder.exit.exitErrorHeader",
+  "ph": null,
+  "out": {
+   "s": "Game exited with an error code"
+  }
+ },
+ {
+  "id": "js.processbuilder.exit.message",
+  "ph": null,
+  "out": {
+   "s": "The game exited abnormally with the exit code: "
+  }
+ },
+ {
+  "id": "js.processbuilder.exit.copyCode",
+  "ph": null,
+  "out": {
+   "s": "Copy exit code"
+  }
+ },
+ {
+  "id": "js.processbuilder.exit.copyCodeText",
+  "ph": null,
+  "out": {
+   "s": "Minecraft exit code "
+  }
+ },
+ {
+  "id": "js.settings.fileSelectors.executables",
+  "ph": null,
+  "out": {
+   "s": "Executables"
+  }
+ },
+ {
+  "id": "js.settings.fileSelectors.allFiles",
+  "ph": null,
+  "out": {
+   "s": "All Files"
+  }
+ },
+ {
+  "id": "js.settings.mstfLogin.errorTitle",
+  "ph": null,
+  "out": {
+   "s": "Something Went Wrong"
+  }
+ },
+ {
+  "id": "js.settings.mstfLogin.errorMessage",
+  "ph": null,
+  "out": {
+   "s": "Microsoft authentication failed. Please try again."
+  }
+ },
+ {
+  "id": "js.settings.mstfLogin.okButton",
+  "ph": null,
+  "out": {
+   "s": "OK"
+  }
+ },
+ {
+  "id": "js.settings.mstfLogout.errorTitle",
+  "ph": null,
+  "out": {
+   "s": "Something Went Wrong"
+  }
+ },
+ {
+  "id": "js.settings.mstfLogout.errorMessage",
+  "ph": null,
+  "out": {
+   "s": "Microsoft logout failed. Please try again."
+  }
+ },
+ {
+  "id": "js.settings.mstfLogout.okButton",
+  "ph": null,
+  "out": {
+   "s": "OK"
+  }
+ },
+ {
+  "id": "js.settings.authAccountSelect.selectButton",
+  "ph": null,
+  "out": {
+   "s": "Select Account"
+  }
+ },
+ {
+  "id": "js.settings.authAccountSelect.selectedButton",
+  "ph": null,
+  "out": {
+   "s": "Selected Account &#10004;"
+  }
+ },
+ {
+  "id": "js.settings.authAccountLogout.lastAccountWarningTitle",
+  "ph": null,
+  "out": {
+   "s": "Warning<br>This is Your Last Account"
+  }
+ },
+ {
+  "id": "js.settings.authAccountLogout.lastAccountWarningMessage",
+  "ph": null,
+  "out": {
+   "s": "In order to use the launcher you must be logged into at least one account. You will need to login again after.<br><br>Are you sure you want to log out?"
+  }
+ },
+ {
+  "id": "js.settings.authAccountLogout.confirmButton",
+  "ph": null,
+  "out": {
+   "s": "I'm Sure"
+  }
+ },
+ {
+  "id": "js.settings.authAccountLogout.cancelButton",
+  "ph": null,
+  "out": {
+   "s": "Cancel"
+  }
+ },
+ {
+  "id": "js.settings.authAccountPopulate.username",
+  "ph": null,
+  "out": {
+   "s": "Username"
+  }
+ },
+ {
+  "id": "js.settings.authAccountPopulate.uuid",
+  "ph": null,
+  "out": {
+   "s": "UUID"
+  }
+ },
+ {
+  "id": "js.settings.authAccountPopulate.selectAccount",
+  "ph": null,
+  "out": {
+   "s": "Select Account"
+  }
+ },
+ {
+  "id": "js.settings.authAccountPopulate.selectedAccount",
+  "ph": null,
+  "out": {
+   "s": "Selected Account ✓"
+  }
+ },
+ {
+  "id": "js.settings.authAccountPopulate.logout",
+  "ph": null,
+  "out": {
+   "s": "Log Out"
+  }
+ },
+ {
+  "id": "js.settings.dropinMods.removeButton",
+  "ph": null,
+  "out": {
+   "s": "Remove"
+  }
+ },
+ {
+  "id": "js.settings.dropinMods.deleteFailedTitle",
+  "ph": null,
+  "out": {
+   "s": "Failed to Delete<br>Drop-in Mod {fullName}"
+  }
+ },
+ {
+  "id": "js.settings.dropinMods.deleteFailedMessage",
+  "ph": null,
+  "out": {
+   "s": "Make sure the file is not in use and try again."
+  }
+ },
+ {
+  "id": "js.settings.dropinMods.failedToggleTitle",
+  "ph": null,
+  "out": {
+   "s": "Failed to Toggle<br>One or More Drop-in Mods"
+  }
+ },
+ {
+  "id": "js.settings.dropinMods.okButton",
+  "ph": null,
+  "out": {
+   "s": "Okay"
+  }
+ },
+ {
+  "id": "js.settings.serverListing.mainServer",
+  "ph": null,
+  "out": {
+   "s": "Main Server"
+  }
+ },
+ {
+  "id": "js.settings.java.selectedJava",
+  "ph": null,
+  "out": {
+   "s": "Selected: Java {version} ({vendor})"
+  }
+ },
+ {
+  "id": "js.settings.java.invalidSelection",
+  "ph": null,
+  "out": {
+   "s": "Invalid Selection"
+  }
+ },
+ {
+  "id": "js.settings.java.requiresJava",
+  "ph": null,
+  "out": {
+   "s": "Requires Java {major} x64."
+  }
+ },
+ {
+  "id": "js.settings.java.availableOptions",
+  "ph": null,
+  "out": {
+   "s": "Available Options for Java {major} (HotSpot VM)"
+  }
+ },
+ {
+  "id": "js.settings.about.preReleaseTitle",
+  "ph": null,
+  "out": {
+   "s": "Pre-release"
+  }
+ },
+ {
+  "id": "js.settings.about.stableReleaseTitle",
+  "ph": null,
+  "out": {
+   "s": "Stable Release"
+  }
+ },
+ {
+  "id": "js.settings.about.releaseNotesFailed",
+  "ph": null,
+  "out": {
+   "s": "Failed to load release notes."
+  }
+ },
+ {
+  "id": "js.settings.updates.newReleaseTitle",
+  "ph": null,
+  "out": {
+   "s": "New Release Available"
+  }
+ },
+ {
+  "id": "js.settings.updates.newPreReleaseTitle",
+  "ph": null,
+  "out": {
+   "s": "New Pre-release Available"
+  }
+ },
+ {
+  "id": "js.settings.updates.downloadingButton",
+  "ph": null,
+  "out": {
+   "s": "Downloading.."
+  }
+ },
+ {
+  "id": "js.settings.updates.downloadButton",
+  "ph": null,
+  "out": {
+   "s": "Download from GitHub<span style=\"font-size: 10px;color: gray;text-shadow: none !important;\">Close the launcher and run the dmg to update.</span>"
+  }
+ },
+ {
+  "id": "js.settings.updates.latestVersionTitle",
+  "ph": null,
+  "out": {
+   "s": "You Are Running the Latest Version"
+  }
+ },
+ {
+  "id": "js.settings.updates.checkForUpdatesButton",
+  "ph": null,
+  "out": {
+   "s": "Check for Updates"
+  }
+ },
+ {
+  "id": "js.settings.updates.checkingForUpdatesButton",
+  "ph": null,
+  "out": {
+   "s": "Checking for Updates.."
+  }
+ },
+ {
+  "id": "js.settings.msftLogin.errorTitle",
+  "ph": null,
+  "out": {
+   "s": "Microsoft Login Failed"
+  }
+ },
+ {
+  "id": "js.settings.msftLogin.errorMessage",
+  "ph": null,
+  "out": {
+   "s": "We were unable to authenticate your Microsoft account. Please try again."
+  }
+ },
+ {
+  "id": "js.settings.msftLogin.okButton",
+  "ph": null,
+  "out": {
+   "s": "OK"
+  }
+ },
+ {
+  "id": "js.uibinder.startup.fatalErrorTitle",
+  "ph": null,
+  "out": {
+   "s": "Fatal Error: Unable to Load Distribution Index"
+  }
+ },
+ {
+  "id": "js.uibinder.startup.fatalErrorMessage",
+  "ph": null,
+  "out": {
+   "s": "A connection could not be established to our servers to download the distribution index. No local copies were available to load. <br><br>The distribution index is an essential file which provides the latest server information. The launcher is unable to start without it. Ensure you are connected to the internet and relaunch the application."
+  }
+ },
+ {
+  "id": "js.uibinder.startup.closeButton",
+  "ph": null,
+  "out": {
+   "s": "Close"
+  }
+ },
+ {
+  "id": "js.uibinder.validateAccount.failedMessageTitle",
+  "ph": null,
+  "out": {
+   "s": "Failed to Refresh Login"
+  }
+ },
+ {
+  "id": "js.uibinder.validateAccount.failedMessage",
+  "ph": null,
+  "out": {
+   "s": "We were unable to refresh the login for <strong>{account}</strong>. Please select another account or login again."
+  }
+ },
+ {
+  "id": "js.uibinder.validateAccount.failedMessageSelectAnotherAccount",
+  "ph": null,
+  "out": {
+   "s": "We were unable to refresh the login for <strong>{account}</strong>. Please login again."
+  }
+ },
+ {
+  "id": "js.uibinder.validateAccount.loginButton",
+  "ph": null,
+  "out": {
+   "s": "Login"
+  }
+ },
+ {
+  "id": "js.uibinder.validateAccount.selectAnotherAccountButton",
+  "ph": null,
+  "out": {
+   "s": "Select Another Account"
+  }
+ },
+ {
+  "id": "js.uicore.autoUpdate.checkingForUpdateButton",
+  "ph": null,
+  "out": {
+   "s": "Checking for Updates..."
+  }
+ },
+ {
+  "id": "js.uicore.autoUpdate.installNowButton",
+  "ph": null,
+  "out": {
+   "s": "Install Now"
+  }
+ },
+ {
+  "id": "js.uicore.autoUpdate.checkForUpdatesButton",
+  "ph": null,
+  "out": {
+   "s": "Check for Updates"
+  }
+ },
+ {
+  "id": "js.auth.microsoft.error.noProfileTitle",
+  "ph": null,
+  "out": {
+   "s": "Error During Login:<br>Profile Not Set Up"
+  }
+ },
+ {
+  "id": "js.auth.microsoft.error.noProfileDesc",
+  "ph": null,
+  "out": {
+   "s": "Your Microsoft account does not yet have a Minecraft profile set up. If you have recently purchased the game or redeemed it through Xbox Game Pass, you have to set up your profile on <a href=\"https://minecraft.net/\">Minecraft.net</a>.<br><br>If you have not yet purchased the game, you can also do that on <a href=\"https://minecraft.net/\">Minecraft.net</a>."
+  }
+ },
+ {
+  "id": "js.auth.microsoft.error.noXboxAccountTitle",
+  "ph": null,
+  "out": {
+   "s": "Error During Login:<br>No Xbox Account"
+  }
+ },
+ {
+  "id": "js.auth.microsoft.error.noXboxAccountDesc",
+  "ph": null,
+  "out": {
+   "s": "Your Microsoft account has no Xbox account associated with it."
+  }
+ },
+ {
+  "id": "js.auth.microsoft.error.xblBannedTitle",
+  "ph": null,
+  "out": {
+   "s": "Error During Login:<br>Xbox Live Unavailable"
+  }
+ },
+ {
+  "id": "js.auth.microsoft.error.xblBannedDesc",
+  "ph": null,
+  "out": {
+   "s": "Your Microsoft account is from a country where Xbox Live is not available or banned."
+  }
+ },
+ {
+  "id": "js.auth.microsoft.error.under18Title",
+  "ph": null,
+  "out": {
+   "s": "Error During Login:<br>Parental Approval Required"
+  }
+ },
+ {
+  "id": "js.auth.microsoft.error.under18Desc",
+  "ph": null,
+  "out": {
+   "s": "Accounts for users under the age of 18 must be added to a Family by an adult."
+  }
+ },
+ {
+  "id": "js.auth.microsoft.error.unknownTitle",
+  "ph": null,
+  "out": {
+   "s": "Unknown Error During Login"
+  }
+ },
+ {
+  "id": "js.auth.microsoft.error.unknownDesc",
+  "ph": null,
+  "out": {
+   "s": "An unknown error has occurred. Please see the console for details."
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.methodNotAllowedTitle",
+  "ph": null,
+  "out": {
+   "s": "Internal Error:<br>Method Not Allowed"
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.methodNotAllowedDesc",
+  "ph": null,
+  "out": {
+   "s": "Method not allowed. Please report this error."
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.notFoundTitle",
+  "ph": null,
+  "out": {
+   "s": "Internal Error:<br>Not Found"
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.notFoundDesc",
+  "ph": null,
+  "out": {
+   "s": "The authentication endpoint was not found. Please report this issue."
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.accountMigratedTitle",
+  "ph": null,
+  "out": {
+   "s": "Error During Login:<br>Account Migrated"
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.accountMigratedDesc",
+  "ph": null,
+  "out": {
+   "s": "You've attempted to login with a migrated account. Try again using the account email as the username."
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.invalidCredentialsTitle",
+  "ph": null,
+  "out": {
+   "s": "Error During Login:<br>Invalid Credentials"
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.invalidCredentialsDesc",
+  "ph": null,
+  "out": {
+   "s": "The email or password you've entered is incorrect. Please try again."
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.tooManyAttemptsTitle",
+  "ph": null,
+  "out": {
+   "s": "Error During Login:<br>Too Many Attempts"
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.tooManyAttemptsDesc",
+  "ph": null,
+  "out": {
+   "s": "There have been too many login attempts with this account recently. Please try again later."
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.invalidTokenTitle",
+  "ph": null,
+  "out": {
+   "s": "Error During Login:<br>Invalid Token"
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.invalidTokenDesc",
+  "ph": null,
+  "out": {
+   "s": "The provided access token is invalid."
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.tokenHasProfileTitle",
+  "ph": null,
+  "out": {
+   "s": "Error During Login:<br>Token Has Profile"
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.tokenHasProfileDesc",
+  "ph": null,
+  "out": {
+   "s": "Access token already has a profile assigned. Selecting profiles is not implemented yet."
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.credentialsMissingTitle",
+  "ph": null,
+  "out": {
+   "s": "Error During Login:<br>Credentials Missing"
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.credentialsMissingDesc",
+  "ph": null,
+  "out": {
+   "s": "Username/password was not submitted or password is less than 3 characters."
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.invalidSaltVersionTitle",
+  "ph": null,
+  "out": {
+   "s": "Error During Login:<br>Invalid Salt Version"
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.invalidSaltVersionDesc",
+  "ph": null,
+  "out": {
+   "s": "Invalid salt version."
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.unsupportedMediaTypeTitle",
+  "ph": null,
+  "out": {
+   "s": "Internal Error:<br>Unsupported Media Type"
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.unsupportedMediaTypeDesc",
+  "ph": null,
+  "out": {
+   "s": "Unsupported media type. Please report this error."
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.accountGoneTitle",
+  "ph": null,
+  "out": {
+   "s": "Error During Login:<br>Account Migrated"
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.accountGoneDesc",
+  "ph": null,
+  "out": {
+   "s": "Account has been migrated to a Microsoft account. Please log in with Microsoft."
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.unreachableTitle",
+  "ph": null,
+  "out": {
+   "s": "Error During Login:<br>Unreachable"
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.unreachableDesc",
+  "ph": null,
+  "out": {
+   "s": "Unable to reach the authentication servers. Ensure that they are online and you are connected to the internet."
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.gameNotPurchasedTitle",
+  "ph": null,
+  "out": {
+   "s": "Error During Login:<br>Game Not Purchased"
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.gameNotPurchasedDesc",
+  "ph": null,
+  "out": {
+   "s": "The account you are trying to login with has not purchased a copy of Minecraft. You may purchase a copy on <a href=\"https://minecraft.net/\">Minecraft.net</a>"
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.unknownErrorTitle",
+  "ph": null,
+  "out": {
+   "s": "Unknown Error During Login"
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.unknownErrorDesc",
+  "ph": null,
+  "out": {
+   "s": "An unknown error has occurred. Please see the console for details."
+  }
+ },
+ {
+  "id": "ejs.landing.updateAvailableTooltip",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Update Available"
+  }
+ },
+ {
+  "id": "ejs.landing.usernamePlaceholder",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Username"
+  }
+ },
+ {
+  "id": "ejs.landing.usernameEditButton",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Switch"
+  }
+ },
+ {
+  "id": "ejs.landing.settingsTooltip",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Settings"
+  }
+ },
+ {
+  "id": "ejs.landing.serverStatus",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "SERVER"
+  }
+ },
+ {
+  "id": "ejs.landing.serverStatusPlaceholder",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "OFFLINE"
+  }
+ },
+ {
+  "id": "ejs.landing.mojangStatus",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "MOJANG STATUS"
+  }
+ },
+ {
+  "id": "ejs.landing.mojangStatusTooltipTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Services"
+  }
+ },
+ {
+  "id": "ejs.landing.mojangStatusNETitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Non&nbsp;Essential"
+  }
+ },
+ {
+  "id": "ejs.landing.newsButton",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "NEWS"
+  }
+ },
+ {
+  "id": "ejs.landing.launchButton",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "PLAY"
+  }
+ },
+ {
+  "id": "ejs.landing.launchButtonPlaceholder",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "&#8226; No Server Selected"
+  }
+ },
+ {
+  "id": "ejs.landing.launchDetails",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Please wait.."
+  }
+ },
+ {
+  "id": "ejs.landing.newsNavigationStatus",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "1 of 9"
+  }
+ },
+ {
+  "id": "ejs.landing.newsErrorLoadSpan",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Checking for News.."
+  }
+ },
+ {
+  "id": "ejs.landing.newsErrorFailedSpan",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Failed to Load News"
+  }
+ },
+ {
+  "id": "ejs.landing.newsErrorRetryButton",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Try Again"
+  }
+ },
+ {
+  "id": "ejs.landing.newsErrorNoneSpan",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "No News"
+  }
+ },
+ {
+  "id": "ejs.landing.mediaGitHubURL",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "https://github.com/Redllamaaa/RedLauncher"
+  }
+ },
+ {
+  "id": "ejs.landing.mediaXURL",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": ""
+  }
+ },
+ {
+  "id": "ejs.landing.mediaInstagramURL",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": ""
+  }
+ },
+ {
+  "id": "ejs.landing.mediaYouTubeURL",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": ""
+  }
+ },
+ {
+  "id": "ejs.landing.mediaDiscordURL",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "https://discord.gg/3v7n4VtTed"
+  }
+ },
+ {
+  "id": "ejs.login.loginCancelText",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Cancel"
+  }
+ },
+ {
+  "id": "ejs.login.loginSubheader",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "MINECRAFT LOGIN"
+  }
+ },
+ {
+  "id": "ejs.login.loginEmailError",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "* Invalid Value"
+  }
+ },
+ {
+  "id": "ejs.login.loginEmailPlaceholder",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "EMAIL OR USERNAME"
+  }
+ },
+ {
+  "id": "ejs.login.loginPasswordError",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "* Required"
+  }
+ },
+ {
+  "id": "ejs.login.loginPasswordPlaceholder",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "PASSWORD"
+  }
+ },
+ {
+  "id": "ejs.login.loginForgotPasswordLink",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "https://minecraft.net/password/forgot/"
+  }
+ },
+ {
+  "id": "ejs.login.loginForgotPasswordText",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "forgot password?"
+  }
+ },
+ {
+  "id": "ejs.login.loginRememberMeText",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "remember me?"
+  }
+ },
+ {
+  "id": "ejs.login.loginButtonText",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "LOGIN"
+  }
+ },
+ {
+  "id": "ejs.login.loginNeedAccountLink",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "https://minecraft.net/store/minecraft-java-edition/"
+  }
+ },
+ {
+  "id": "ejs.login.loginNeedAccountText",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Need an Account?"
+  }
+ },
+ {
+  "id": "ejs.login.loginPasswordDisclaimer1",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Your password is sent directly to mojang and never stored."
+  }
+ },
+ {
+  "id": "ejs.login.loginPasswordDisclaimer2",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "{appName}App$ is not affiliated with Mojang AB."
+  }
+ },
+ {
+  "id": "ejs.loginOptions.loginOptionsTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Login Options"
+  }
+ },
+ {
+  "id": "ejs.loginOptions.loginWithMicrosoft",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Login with Microsoft"
+  }
+ },
+ {
+  "id": "ejs.loginOptions.loginWithMojang",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Login with Mojang"
+  }
+ },
+ {
+  "id": "ejs.loginOptions.cancelButton",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Cancel"
+  }
+ },
+ {
+  "id": "ejs.overlay.serverSelectHeader",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Available Servers"
+  }
+ },
+ {
+  "id": "ejs.overlay.accountSelectHeader",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Select an Account"
+  }
+ },
+ {
+  "id": "ejs.overlay.accountSelectConfirm",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Select"
+  }
+ },
+ {
+  "id": "ejs.overlay.accountSelectCancel",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Cancel"
+  }
+ },
+ {
+  "id": "ejs.overlay.accountSelectManage",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Manage Accounts"
+  }
+ },
+ {
+  "id": "ejs.settings.closeLauncherOnLaunch",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Close the launcher when the game is launched."
+  }
+ },
+ {
+  "id": "ejs.settings.navHeaderText",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Settings"
+  }
+ },
+ {
+  "id": "ejs.settings.navAccount",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Account"
+  }
+ },
+ {
+  "id": "ejs.settings.navMinecraft",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Minecraft"
+  }
+ },
+ {
+  "id": "ejs.settings.navMods",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Mods"
+  }
+ },
+ {
+  "id": "ejs.settings.navJava",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Java"
+  }
+ },
+ {
+  "id": "ejs.settings.navLauncher",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Launcher"
+  }
+ },
+ {
+  "id": "ejs.settings.navAbout",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "About"
+  }
+ },
+ {
+  "id": "ejs.settings.navUpdates",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Updates"
+  }
+ },
+ {
+  "id": "ejs.settings.navDone",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Done"
+  }
+ },
+ {
+  "id": "ejs.settings.tabAccountHeaderText",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Account Settings"
+  }
+ },
+ {
+  "id": "ejs.settings.tabAccountHeaderDesc",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Add new accounts or manage existing ones."
+  }
+ },
+ {
+  "id": "ejs.settings.microsoftAccount",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Microsoft"
+  }
+ },
+ {
+  "id": "ejs.settings.addMicrosoftAccount",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "+ Add Microsoft Account"
+  }
+ },
+ {
+  "id": "ejs.settings.mojangAccount",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Mojang"
+  }
+ },
+ {
+  "id": "ejs.settings.addMojangAccount",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "+ Add Mojang Account"
+  }
+ },
+ {
+  "id": "ejs.settings.minecraftTabHeaderText",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Minecraft Settings"
+  }
+ },
+ {
+  "id": "ejs.settings.minecraftTabHeaderDesc",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Options related to game launch."
+  }
+ },
+ {
+  "id": "ejs.settings.gameResolutionTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Game Resolution"
+  }
+ },
+ {
+  "id": "ejs.settings.launchFullscreenTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Launch in fullscreen."
+  }
+ },
+ {
+  "id": "ejs.settings.autoConnectTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Automatically connect to the server on launch."
+  }
+ },
+ {
+  "id": "ejs.settings.launchDetachedTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Launch game process detached from launcher."
+  }
+ },
+ {
+  "id": "ejs.settings.launchDetachedDesc",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "If the game is not detached, closing the launcher will also close the game."
+  }
+ },
+ {
+  "id": "ejs.settings.tabModsHeaderText",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Mod Settings"
+  }
+ },
+ {
+  "id": "ejs.settings.tabModsHeaderDesc",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Enable or disable mods."
+  }
+ },
+ {
+  "id": "ejs.settings.switchServerButton",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Switch"
+  }
+ },
+ {
+  "id": "ejs.settings.requiredMods",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Required Mods"
+  }
+ },
+ {
+  "id": "ejs.settings.optionalMods",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Optional Mods"
+  }
+ },
+ {
+  "id": "ejs.settings.dropinMods",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Drop-in Mods"
+  }
+ },
+ {
+  "id": "ejs.settings.addMods",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Add Mods"
+  }
+ },
+ {
+  "id": "ejs.settings.dropinRefreshNote",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "(F5 to Refresh)"
+  }
+ },
+ {
+  "id": "ejs.settings.shaderpacks",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Shaderpacks"
+  }
+ },
+ {
+  "id": "ejs.settings.shaderpackDesc",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Enable or disable shaders. Please note, shaders will only run smoothly on powerful setups. You may add custom packs here."
+  }
+ },
+ {
+  "id": "ejs.settings.selectShaderpack",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Select Shaderpack"
+  }
+ },
+ {
+  "id": "ejs.settings.tabJavaHeaderText",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Java Settings"
+  }
+ },
+ {
+  "id": "ejs.settings.tabJavaHeaderDesc",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Manage the Java configuration (advanced)."
+  }
+ },
+ {
+  "id": "ejs.settings.memoryTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Memory"
+  }
+ },
+ {
+  "id": "ejs.settings.maxRAM",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Maximum RAM"
+  }
+ },
+ {
+  "id": "ejs.settings.minRAM",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Minimum RAM"
+  }
+ },
+ {
+  "id": "ejs.settings.memoryDesc",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "The recommended minimum RAM is 3 gigabytes. Setting the minimum and maximum values to the same value may reduce lag."
+  }
+ },
+ {
+  "id": "ejs.settings.memoryTotalTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Total"
+  }
+ },
+ {
+  "id": "ejs.settings.memoryAvailableTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Available"
+  }
+ },
+ {
+  "id": "ejs.settings.javaExecutableTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Java Executable"
+  }
+ },
+ {
+  "id": "ejs.settings.javaExecSelDialogTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Select Java Executable"
+  }
+ },
+ {
+  "id": "ejs.settings.javaExecSelButtonText",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Choose File"
+  }
+ },
+ {
+  "id": "ejs.settings.javaExecDesc",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "The Java executable is validated before game launch."
+  }
+ },
+ {
+  "id": "ejs.settings.javaPathDesc",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "The path should end with <strong>/p</strong>."
+  }
+ },
+ {
+  "id": "ejs.settings.jvmOptsTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Additional JVM Options"
+  }
+ },
+ {
+  "id": "ejs.settings.jvmOptsDesc",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Options to be provided to the JVM at runtime. <em>-Xms</em> and <em>-Xmx</em> should not be included."
+  }
+ },
+ {
+  "id": "ejs.settings.launcherTabHeaderText",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Launcher Settings"
+  }
+ },
+ {
+  "id": "ejs.settings.launcherTabHeaderDesc",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Options related to the launcher itself."
+  }
+ },
+ {
+  "id": "ejs.settings.allowPrereleaseTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Allow Pre-Release Updates."
+  }
+ },
+ {
+  "id": "ejs.settings.allowPrereleaseDesc",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Pre-Releases include new features which may have not been fully tested or integrated.<br>This will always be true if you are using a pre-release version."
+  }
+ },
+ {
+  "id": "ejs.settings.dataDirectoryTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Data Directory"
+  }
+ },
+ {
+  "id": "ejs.settings.selectDataDirectory",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Select Data Directory"
+  }
+ },
+ {
+  "id": "ejs.settings.chooseFolder",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Choose Folder"
+  }
+ },
+ {
+  "id": "ejs.settings.dataDirectoryDesc",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "All game files and local Java installations will be stored in the data directory.<br>Screenshots and world saves are stored in the instance folder for the corresponding server configuration."
+  }
+ },
+ {
+  "id": "ejs.settings.aboutTabHeaderText",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "About"
+  }
+ },
+ {
+  "id": "ejs.settings.aboutTabHeaderDesc",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "View information and release notes for the current version."
+  }
+ },
+ {
+  "id": "ejs.settings.aboutTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "{appName}App$"
+  }
+ },
+ {
+  "id": "ejs.settings.stableRelease",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Stable Release"
+  }
+ },
+ {
+  "id": "ejs.settings.versionText",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Version "
+  }
+ },
+ {
+  "id": "ejs.settings.sourceGithub",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Source (GitHub)"
+  }
+ },
+ {
+  "id": "ejs.settings.support",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Support"
+  }
+ },
+ {
+  "id": "ejs.settings.devToolsConsole",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "DevTools Console"
+  }
+ },
+ {
+  "id": "ejs.settings.releaseNotes",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Release Notes"
+  }
+ },
+ {
+  "id": "ejs.settings.changelog",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Changelog"
+  }
+ },
+ {
+  "id": "ejs.settings.noReleaseNotes",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "No Release Notes"
+  }
+ },
+ {
+  "id": "ejs.settings.viewReleaseNotes",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "View Release Notes on GitHub"
+  }
+ },
+ {
+  "id": "ejs.settings.launcherUpdatesHeaderText",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Launcher Updates"
+  }
+ },
+ {
+  "id": "ejs.settings.launcherUpdatesHeaderDesc",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Download, install, and review updates for the launcher."
+  }
+ },
+ {
+  "id": "ejs.settings.checkForUpdates",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Check for Updates"
+  }
+ },
+ {
+  "id": "ejs.settings.whatsNew",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "What's New"
+  }
+ },
+ {
+  "id": "ejs.settings.updateReleaseNotes",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Update Release Notes"
+  }
+ },
+ {
+  "id": "ejs.settings.sourceGithubLink",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "https://github.com/Redllamaaa/RedLauncher"
+  }
+ },
+ {
+  "id": "ejs.settings.supportLink",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "https://github.com/Redllamaaa/RedLauncher/issues"
+  }
+ },
+ {
+  "id": "ejs.waiting.waitingText",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Waiting for Microsoft.."
+  }
+ },
+ {
+  "id": "ejs.welcome.continueButton",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "CONTINUE"
+  }
+ },
+ {
+  "id": "ejs.welcome.welcomeHeader",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "WELCOME TO TOTEM CLUB"
+  }
+ },
+ {
+  "id": "ejs.welcome.welcomeDescription",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Our pirate crew is out to sea on a expedition; Death Hill. On their way there, they find a certain someone in the sea, and decide to let her on board. The crew takes her with them to Death Hill, and together, they all look for the treasure! "
+  }
+ },
+ {
+  "id": "ejs.welcome.welcomeDescCTA",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "You are just a few clicks away from this adventure, on DEATH HILL."
+  }
+ },
+ {
+  "id": "ejs.app.title",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "RedLauncher"
+  }
+ },
+ {
+  "id": "js.discord.waiting",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Waiting for Client.."
+  }
+ },
+ {
+  "id": "js.discord.state",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Server: Server: "
+  }
+ },
+ {
+  "id": "js.index.microsoftLoginTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Microsoft Login"
+  }
+ },
+ {
+  "id": "js.index.microsoftLogoutTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Microsoft Logout"
+  }
+ },
+ {
+  "id": "js.login.login",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "LOGIN"
+  }
+ },
+ {
+  "id": "js.login.loggingIn",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "LOGGING IN"
+  }
+ },
+ {
+  "id": "js.login.success",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "SUCCESS"
+  }
+ },
+ {
+  "id": "js.login.tryAgain",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Try Again"
+  }
+ },
+ {
+  "id": "js.login.error.invalidValue",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "* Invalid Value"
+  }
+ },
+ {
+  "id": "js.login.error.requiredValue",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "* Required"
+  }
+ },
+ {
+  "id": "js.login.error.unknown.title",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Unknown Error During Login"
+  }
+ },
+ {
+  "id": "js.login.error.unknown.desc",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "An unknown error has occurred. Please see the console for details."
+  }
+ },
+ {
+  "id": "js.landing.launch.pleaseWait",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Please wait.."
+  }
+ },
+ {
+  "id": "js.landing.launch.failureTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Error During Launch"
+  }
+ },
+ {
+  "id": "js.landing.launch.failureText",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "See console (CTRL + Shift + i) for more details."
+  }
+ },
+ {
+  "id": "js.landing.launch.okay",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Okay"
+  }
+ },
+ {
+  "id": "js.landing.selectedAccount.noAccountSelected",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "No Account Selected"
+  }
+ },
+ {
+  "id": "js.landing.selectedServer.noSelection",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "No Server Selected"
+  }
+ },
+ {
+  "id": "js.landing.selectedServer.loading",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Loading.."
+  }
+ },
+ {
+  "id": "js.landing.serverStatus.server",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "SERVER"
+  }
+ },
+ {
+  "id": "js.landing.serverStatus.offline",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "OFFLINE"
+  }
+ },
+ {
+  "id": "js.landing.serverStatus.players",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "PLAYERS"
+  }
+ },
+ {
+  "id": "js.landing.systemScan.checking",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Checking system info.."
+  }
+ },
+ {
+  "id": "js.landing.systemScan.noCompatibleJava",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "No Compatible<br>Java Installation Found"
+  }
+ },
+ {
+  "id": "js.landing.systemScan.installJavaMessage",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "In order to launch Minecraft, you need a 64-bit installation of Java 21. Would you like us to install a copy?"
+  }
+ },
+ {
+  "id": "js.landing.systemScan.installJava",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Install Java"
+  }
+ },
+ {
+  "id": "js.landing.systemScan.installJavaManually",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Install Manually"
+  }
+ },
+ {
+  "id": "js.landing.systemScan.javaDownloadPrepare",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Preparing Java Download.."
+  }
+ },
+ {
+  "id": "js.landing.systemScan.javaDownloadFailureTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Error During Java Download"
+  }
+ },
+ {
+  "id": "js.landing.systemScan.javaDownloadFailureText",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "See console (CTRL + Shift + i) for more details."
+  }
+ },
+ {
+  "id": "js.landing.systemScan.javaRequired",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Java is Required<br>to Launch"
+  }
+ },
+ {
+  "id": "js.landing.systemScan.javaRequiredMessage",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "A valid x64 installation of Java 21 is required to launch.<br><br>Please refer to our <a href=\"https://github.com/Redllamaaa/RedLauncher/wiki/Java-Management#manually-installing-a-valid-version-of-java\">Java Management Guide</a> for instructions on how to manually install Java."
+  }
+ },
+ {
+  "id": "js.landing.systemScan.javaRequiredDismiss",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "I Understand"
+  }
+ },
+ {
+  "id": "js.landing.systemScan.javaRequiredCancel",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Go Back"
+  }
+ },
+ {
+  "id": "js.landing.downloadJava.findJdkFailure",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Failed to find OpenJDK distribution."
+  }
+ },
+ {
+  "id": "js.landing.downloadJava.javaDownloadCorruptedError",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Downloaded JDK has a bad hash, the file may be corrupted."
+  }
+ },
+ {
+  "id": "js.landing.downloadJava.extractingJava",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Extracting Java"
+  }
+ },
+ {
+  "id": "js.landing.downloadJava.javaInstalled",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Java Installed!"
+  }
+ },
+ {
+  "id": "js.landing.dlAsync.loadingServerInfo",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Loading server information.."
+  }
+ },
+ {
+  "id": "js.landing.dlAsync.fatalError",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Fatal Error"
+  }
+ },
+ {
+  "id": "js.landing.dlAsync.unableToLoadDistributionIndex",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Could not load a copy of the distribution index. See the console (CTRL + Shift + i) for more details."
+  }
+ },
+ {
+  "id": "js.landing.dlAsync.pleaseWait",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Please wait.."
+  }
+ },
+ {
+  "id": "js.landing.dlAsync.errorDuringLaunchTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Error During Launch"
+  }
+ },
+ {
+  "id": "js.landing.dlAsync.seeConsoleForDetails",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "See console (CTRL + Shift + i) for more details."
+  }
+ },
+ {
+  "id": "js.landing.dlAsync.validatingFileIntegrity",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Validating file integrity.."
+  }
+ },
+ {
+  "id": "js.landing.dlAsync.errorDuringFileVerificationTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Error During File Verification"
+  }
+ },
+ {
+  "id": "js.landing.dlAsync.downloadingFiles",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Downloading files.."
+  }
+ },
+ {
+  "id": "js.landing.dlAsync.errorDuringFileDownloadTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Error During File Download"
+  }
+ },
+ {
+  "id": "js.landing.dlAsync.preparingToLaunch",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Preparing to launch.."
+  }
+ },
+ {
+  "id": "js.landing.dlAsync.patchingJar",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Patching game.."
+  }
+ },
+ {
+  "id": "js.landing.dlAsync.launchingGame",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Launching game.."
+  }
+ },
+ {
+  "id": "js.landing.dlAsync.launchWrapperNotDownloaded",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "The main file, LaunchWrapper, failed to download properly. As a result, the game cannot launch.<br><br>To fix this issue, temporarily turn off your antivirus software and launch the game again.<br><br>If you have time, please <a href=\"https://github.com/Redllamaaa/RedLauncher/issues\">submit an issue</a> and let us know what antivirus software you use. We'll contact them and try to straighten things out."
+  }
+ },
+ {
+  "id": "js.landing.dlAsync.doneEnjoyServer",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Done. Enjoy the server!"
+  }
+ },
+ {
+  "id": "js.landing.dlAsync.checkConsoleForDetails",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Please check the console (CTRL + Shift + i) for more details."
+  }
+ },
+ {
+  "id": "js.landing.news.checking",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Checking for News"
+  }
+ },
+ {
+  "id": "js.landing.discord.loading",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Loading game.."
+  }
+ },
+ {
+  "id": "js.landing.discord.joining",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Sailing to Westeros!"
+  }
+ },
+ {
+  "id": "js.landing.discord.joined",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Exploring the Realm!"
+  }
+ },
+ {
+  "id": "js.overlay.dismiss",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Dismiss"
+  }
+ },
+ {
+  "id": "js.processbuilder.exit.exitErrorHeader",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Game exited with an error code"
+  }
+ },
+ {
+  "id": "js.processbuilder.exit.message",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "The game exited abnormally with the exit code: "
+  }
+ },
+ {
+  "id": "js.processbuilder.exit.copyCode",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Copy exit code"
+  }
+ },
+ {
+  "id": "js.processbuilder.exit.copyCodeText",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Minecraft exit code "
+  }
+ },
+ {
+  "id": "js.settings.fileSelectors.executables",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Executables"
+  }
+ },
+ {
+  "id": "js.settings.fileSelectors.allFiles",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "All Files"
+  }
+ },
+ {
+  "id": "js.settings.mstfLogin.errorTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Something Went Wrong"
+  }
+ },
+ {
+  "id": "js.settings.mstfLogin.errorMessage",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Microsoft authentication failed. Please try again."
+  }
+ },
+ {
+  "id": "js.settings.mstfLogin.okButton",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "OK"
+  }
+ },
+ {
+  "id": "js.settings.mstfLogout.errorTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Something Went Wrong"
+  }
+ },
+ {
+  "id": "js.settings.mstfLogout.errorMessage",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Microsoft logout failed. Please try again."
+  }
+ },
+ {
+  "id": "js.settings.mstfLogout.okButton",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "OK"
+  }
+ },
+ {
+  "id": "js.settings.authAccountSelect.selectButton",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Select Account"
+  }
+ },
+ {
+  "id": "js.settings.authAccountSelect.selectedButton",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Selected Account &#10004;"
+  }
+ },
+ {
+  "id": "js.settings.authAccountLogout.lastAccountWarningTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Warning<br>This is Your Last Account"
+  }
+ },
+ {
+  "id": "js.settings.authAccountLogout.lastAccountWarningMessage",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "In order to use the launcher you must be logged into at least one account. You will need to login again after.<br><br>Are you sure you want to log out?"
+  }
+ },
+ {
+  "id": "js.settings.authAccountLogout.confirmButton",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "I'm Sure"
+  }
+ },
+ {
+  "id": "js.settings.authAccountLogout.cancelButton",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Cancel"
+  }
+ },
+ {
+  "id": "js.settings.authAccountPopulate.username",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Username"
+  }
+ },
+ {
+  "id": "js.settings.authAccountPopulate.uuid",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "UUID"
+  }
+ },
+ {
+  "id": "js.settings.authAccountPopulate.selectAccount",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Select Account"
+  }
+ },
+ {
+  "id": "js.settings.authAccountPopulate.selectedAccount",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Selected Account ✓"
+  }
+ },
+ {
+  "id": "js.settings.authAccountPopulate.logout",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Log Out"
+  }
+ },
+ {
+  "id": "js.settings.dropinMods.removeButton",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Remove"
+  }
+ },
+ {
+  "id": "js.settings.dropinMods.deleteFailedTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Failed to Delete<br>Drop-in Mod n$1"
+  }
+ },
+ {
+  "id": "js.settings.dropinMods.deleteFailedMessage",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Make sure the file is not in use and try again."
+  }
+ },
+ {
+  "id": "js.settings.dropinMods.failedToggleTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Failed to Toggle<br>One or More Drop-in Mods"
+  }
+ },
+ {
+  "id": "js.settings.dropinMods.okButton",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Okay"
+  }
+ },
+ {
+  "id": "js.settings.serverListing.mainServer",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Main Server"
+  }
+ },
+ {
+  "id": "js.settings.java.selectedJava",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Selected: Java 1.2 (V)"
+  }
+ },
+ {
+  "id": "js.settings.java.invalidSelection",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Invalid Selection"
+  }
+ },
+ {
+  "id": "js.settings.java.requiresJava",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Requires Java 21 x64."
+  }
+ },
+ {
+  "id": "js.settings.java.availableOptions",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Available Options for Java 21 (HotSpot VM)"
+  }
+ },
+ {
+  "id": "js.settings.about.preReleaseTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Pre-release"
+  }
+ },
+ {
+  "id": "js.settings.about.stableReleaseTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Stable Release"
+  }
+ },
+ {
+  "id": "js.settings.about.releaseNotesFailed",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Failed to load release notes."
+  }
+ },
+ {
+  "id": "js.settings.updates.newReleaseTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "New Release Available"
+  }
+ },
+ {
+  "id": "js.settings.updates.newPreReleaseTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "New Pre-release Available"
+  }
+ },
+ {
+  "id": "js.settings.updates.downloadingButton",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Downloading.."
+  }
+ },
+ {
+  "id": "js.settings.updates.downloadButton",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Download from GitHub<span style=\"font-size: 10px;color: gray;text-shadow: none !important;\">Close the launcher and run the dmg to update.</span>"
+  }
+ },
+ {
+  "id": "js.settings.updates.latestVersionTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "You Are Running the Latest Version"
+  }
+ },
+ {
+  "id": "js.settings.updates.checkForUpdatesButton",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Check for Updates"
+  }
+ },
+ {
+  "id": "js.settings.updates.checkingForUpdatesButton",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Checking for Updates.."
+  }
+ },
+ {
+  "id": "js.settings.msftLogin.errorTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Microsoft Login Failed"
+  }
+ },
+ {
+  "id": "js.settings.msftLogin.errorMessage",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "We were unable to authenticate your Microsoft account. Please try again."
+  }
+ },
+ {
+  "id": "js.settings.msftLogin.okButton",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "OK"
+  }
+ },
+ {
+  "id": "js.uibinder.startup.fatalErrorTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Fatal Error: Unable to Load Distribution Index"
+  }
+ },
+ {
+  "id": "js.uibinder.startup.fatalErrorMessage",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "A connection could not be established to our servers to download the distribution index. No local copies were available to load. <br><br>The distribution index is an essential file which provides the latest server information. The launcher is unable to start without it. Ensure you are connected to the internet and relaunch the application."
+  }
+ },
+ {
+  "id": "js.uibinder.startup.closeButton",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Close"
+  }
+ },
+ {
+  "id": "js.uibinder.validateAccount.failedMessageTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Failed to Refresh Login"
+  }
+ },
+ {
+  "id": "js.uibinder.validateAccount.failedMessage",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "We were unable to refresh the login for <strong>Acc</strong>. Please select another account or login again."
+  }
+ },
+ {
+  "id": "js.uibinder.validateAccount.failedMessageSelectAnotherAccount",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "We were unable to refresh the login for <strong>Acc</strong>. Please login again."
+  }
+ },
+ {
+  "id": "js.uibinder.validateAccount.loginButton",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Login"
+  }
+ },
+ {
+  "id": "js.uibinder.validateAccount.selectAnotherAccountButton",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Select Another Account"
+  }
+ },
+ {
+  "id": "js.uicore.autoUpdate.checkingForUpdateButton",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Checking for Updates..."
+  }
+ },
+ {
+  "id": "js.uicore.autoUpdate.installNowButton",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Install Now"
+  }
+ },
+ {
+  "id": "js.uicore.autoUpdate.checkForUpdatesButton",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Check for Updates"
+  }
+ },
+ {
+  "id": "js.auth.microsoft.error.noProfileTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Error During Login:<br>Profile Not Set Up"
+  }
+ },
+ {
+  "id": "js.auth.microsoft.error.noProfileDesc",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Your Microsoft account does not yet have a Minecraft profile set up. If you have recently purchased the game or redeemed it through Xbox Game Pass, you have to set up your profile on <a href=\"https://minecraft.net/\">Minecraft.net</a>.<br><br>If you have not yet purchased the game, you can also do that on <a href=\"https://minecraft.net/\">Minecraft.net</a>."
+  }
+ },
+ {
+  "id": "js.auth.microsoft.error.noXboxAccountTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Error During Login:<br>No Xbox Account"
+  }
+ },
+ {
+  "id": "js.auth.microsoft.error.noXboxAccountDesc",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Your Microsoft account has no Xbox account associated with it."
+  }
+ },
+ {
+  "id": "js.auth.microsoft.error.xblBannedTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Error During Login:<br>Xbox Live Unavailable"
+  }
+ },
+ {
+  "id": "js.auth.microsoft.error.xblBannedDesc",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Your Microsoft account is from a country where Xbox Live is not available or banned."
+  }
+ },
+ {
+  "id": "js.auth.microsoft.error.under18Title",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Error During Login:<br>Parental Approval Required"
+  }
+ },
+ {
+  "id": "js.auth.microsoft.error.under18Desc",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Accounts for users under the age of 18 must be added to a Family by an adult."
+  }
+ },
+ {
+  "id": "js.auth.microsoft.error.unknownTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Unknown Error During Login"
+  }
+ },
+ {
+  "id": "js.auth.microsoft.error.unknownDesc",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "An unknown error has occurred. Please see the console for details."
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.methodNotAllowedTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Internal Error:<br>Method Not Allowed"
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.methodNotAllowedDesc",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Method not allowed. Please report this error."
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.notFoundTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Internal Error:<br>Not Found"
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.notFoundDesc",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "The authentication endpoint was not found. Please report this issue."
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.accountMigratedTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Error During Login:<br>Account Migrated"
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.accountMigratedDesc",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "You've attempted to login with a migrated account. Try again using the account email as the username."
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.invalidCredentialsTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Error During Login:<br>Invalid Credentials"
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.invalidCredentialsDesc",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "The email or password you've entered is incorrect. Please try again."
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.tooManyAttemptsTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Error During Login:<br>Too Many Attempts"
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.tooManyAttemptsDesc",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "There have been too many login attempts with this account recently. Please try again later."
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.invalidTokenTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Error During Login:<br>Invalid Token"
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.invalidTokenDesc",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "The provided access token is invalid."
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.tokenHasProfileTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Error During Login:<br>Token Has Profile"
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.tokenHasProfileDesc",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Access token already has a profile assigned. Selecting profiles is not implemented yet."
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.credentialsMissingTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Error During Login:<br>Credentials Missing"
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.credentialsMissingDesc",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Username/password was not submitted or password is less than 3 characters."
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.invalidSaltVersionTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Error During Login:<br>Invalid Salt Version"
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.invalidSaltVersionDesc",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Invalid salt version."
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.unsupportedMediaTypeTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Internal Error:<br>Unsupported Media Type"
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.unsupportedMediaTypeDesc",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Unsupported media type. Please report this error."
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.accountGoneTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Error During Login:<br>Account Migrated"
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.accountGoneDesc",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Account has been migrated to a Microsoft account. Please log in with Microsoft."
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.unreachableTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Error During Login:<br>Unreachable"
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.unreachableDesc",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Unable to reach the authentication servers. Ensure that they are online and you are connected to the internet."
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.gameNotPurchasedTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Error During Login:<br>Game Not Purchased"
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.gameNotPurchasedDesc",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "The account you are trying to login with has not purchased a copy of Minecraft. You may purchase a copy on <a href=\"https://minecraft.net/\">Minecraft.net</a>"
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.unknownErrorTitle",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "Unknown Error During Login"
+  }
+ },
+ {
+  "id": "js.auth.mojang.error.unknownErrorDesc",
+  "ph": {
+   "account": "Acc",
+   "appName": "$&App$$",
+   "currentPage": "1",
+   "fullName": "n$1",
+   "major": "21",
+   "pathSuffix": "/p",
+   "shortId": "$`",
+   "totalPages": "9",
+   "vendor": "V",
+   "version": "1.2"
+  },
+  "out": {
+   "s": "An unknown error has occurred. Please see the console for details."
+  }
+ },
+ {
+  "id": "nope",
+  "ph": null,
+  "out": {
+   "undef": true
+  }
+ },
+ {
+  "id": "ejs.nope",
+  "ph": null,
+  "out": {
+   "undef": true
+  }
+ },
+ {
+  "id": "",
+  "ph": null,
+  "out": {
+   "undef": true
+  }
+ },
+ {
+  "id": "ejs",
+  "ph": null,
+  "out": {
+   "other": true
+  }
+ },
+ {
+  "id": "ejs.app.title.x.y",
+  "ph": null,
+  "out": {
+   "throws": "TypeError"
+  }
+ }
+]
