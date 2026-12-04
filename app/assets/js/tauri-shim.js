@@ -14,8 +14,16 @@
     if (r.err !== undefined) throw new TypeError(r.err);
     return r.undef ? undefined : r.v;
   }
+  // For calls that touch the network or disk: asynchronous, so the UI does not freeze.
+  async function rpcAsync(endpoint, body) {
+    const res = await fetch(`${base}/${endpoint}`, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(body) });
+    const r = await res.json();
+    if (r.err !== undefined) throw new Error(r.err);
+    return r.undef ? undefined : r.v;
+  }
   const log = (msg) => { try { rpc("log", { msg }); } catch (_) { /* ignore */ } };
   window.addEventListener("error", (e) => log(`renderer error: ${e.message} @ ${e.filename}:${e.lineno}`));
+  window.addEventListener("unhandledrejection", (e) => log(`unhandled rejection: ${e.reason && e.reason.stack ? e.reason.stack.split("\n").slice(0, 4).join(" | ") : e.reason}`));
   log("shim start");
   const proxy = (endpoint) => new Proxy({}, {
     get: (_, op) => (typeof op === "string" ? (...args) => rpc(endpoint, { op, args }) : undefined),
@@ -56,7 +64,11 @@
     on(channel, fn) { (listeners[channel] ||= []).push(fn); return ipcRenderer; },
     once(channel, fn) { const w = (...a) => { ipcRenderer.removeListener(channel, w); fn(...a); }; return ipcRenderer.on(channel, w); },
     removeListener(channel, fn) { listeners[channel] = (listeners[channel] || []).filter((f) => f !== fn); return ipcRenderer; },
-    send(channel, ...args) { log(`ipcRenderer.send(${channel}) not handled yet: ${JSON.stringify(args)}`); },
+    send(channel, ...args) {
+      // The main process relayed this one from the preloader back to the renderer.
+      if (channel === "distributionIndexDone") { setTimeout(() => (listeners[channel] || []).forEach((fn) => fn({}, ...args)), 0); return; }
+      log(`ipcRenderer.send(${channel}) not handled yet: ${JSON.stringify(args)}`);
+    },
     async invoke(channel, ...args) {
       if (channel === "TRASH_ITEM") {
         const i = args[0].lastIndexOf("/");
@@ -132,7 +144,10 @@
   }
   class HeliosDistribution {
     constructor(rawDistribution, commonDir, instanceDir) {
-      const model = rpc("distro_call", { op: "build", args: [rawDistribution, commonDir, instanceDir] });
+      this._init(rpc("distro_call", { op: "build", args: [rawDistribution, commonDir, instanceDir] }));
+    }
+    static fromModel(model) { const d = Object.create(HeliosDistribution.prototype); d._init(model); return d; }
+    _init(model) {
       this.rawDistribution = model.rawDistribution;
       this.mainServerIndex = model.mainServerIndex;
       this.servers = model.servers.map((x) => new HeliosServer(x));
@@ -154,13 +169,20 @@
     },
   });
   const stubModule = (name) => new Proxy({}, { get: (_, k) => (typeof k === "string" && k !== "then" ? notPorted(`${name}.${k}`) : undefined) });
-  // DistributionAPI: fetching and caching the index is next; only its trivial state is real.
+  // DistributionAPI: loading, the disk cache and the fallbacks live in Rust (`distroapi.rs`). Like the
+  // original it caches the loaded distribution, so repeat calls cost nothing.
   class DistributionAPI {
     constructor(launcherDirectory, commonDir, instanceDir, remoteUrl, devMode) { Object.assign(this, { launcherDirectory, commonDir, instanceDir, remoteUrl, devMode }); }
+    _call(op) {
+      const { launcherDirectory, commonDir, instanceDir, remoteUrl, devMode } = this;
+      return rpcAsync("distro_api", { op, params: { launcherDirectory, commonDir, instanceDir, remoteUrl, devMode } });
+    }
+    async _wrap(op) { const model = await this._call(op); this.distribution = model ? HeliosDistribution.fromModel(model) : model; return this.distribution; }
     toggleDevMode(dev) { this.devMode = dev; }
     isDevMode() { return this.devMode; }
-    async getDistribution() { throw new Error("DistributionAPI.getDistribution is not ported to Rust yet"); }
-    async refreshDistributionOrFallback() { throw new Error("DistributionAPI.refreshDistributionOrFallback is not ported to Rust yet"); }
+    async getDistribution() { return this.distribution !== undefined ? this.distribution : this._wrap("getDistribution"); }
+    async getDistributionLocalLoadOnly() { return this.distribution !== undefined ? this.distribution : this._wrap("getDistributionLocalLoadOnly"); }
+    async refreshDistributionOrFallback() { return this._wrap("refreshDistributionOrFallback"); }
   }
 
   const heliosCommon = {
@@ -183,6 +205,8 @@
     isdev: rpc("app", { op: "isDev" }),
     path: { join: (...parts) => rpc("path", { args: parts }) },
     url: { URL: window.URL },
+    os: proxy("os"),
+    semver: proxy("semver"),
     jquery,
     electron: { ipcRenderer, shell, webFrame, clipboard },
     "@electron/remote": remote,
@@ -190,7 +214,7 @@
     "helios-core/common": common,
     "helios-distribution-types": distributionTypes,
     // Node modules the not-yet-ported renderer code asks for.
-    ...Object.fromEntries(["fs", "fs-extra", "os", "child_process", "crypto", "adm-zip", "semver", "discord-rpc-patch", "toml", "lodash.merge"].map((n) => [n, stubModule(n)])),
+    ...Object.fromEntries(["fs", "fs-extra", "child_process", "crypto", "adm-zip", "discord-rpc-patch", "toml", "lodash.merge"].map((n) => [n, stubModule(n)])),
     ...Object.fromEntries(["helios-core/mojang", "helios-core/microsoft", "helios-core/dl", "helios-core/java"].map((n) => [n, stubModule(n)])),
   };
 
@@ -220,6 +244,24 @@
   } catch (e) {
     log(`shim self-check FAILED: ${e}`);
   }
+
+  // What preloader.js did under Electron before the page ran: point the DistributionAPI at the data
+  // directories, load (and cache) the distribution index, pick a default server, then announce it.
+  // (The clean-up of the natives temp folder is not ported yet: it needs fs/os.)
+  document.addEventListener("DOMContentLoaded", () => {
+    const { DistroAPI } = window.require("./assets/js/distromanager");
+    DistroAPI.commonDir = ConfigManager.getCommonDirectory();
+    DistroAPI.instanceDir = ConfigManager.getInstanceDirectory();
+    const onDistroLoad = (data) => {
+      if (data != null && (ConfigManager.getSelectedServer() == null || data.getServerById(ConfigManager.getSelectedServer()) == null)) {
+        ConfigManager.setSelectedServer(data.getMainServer().rawServer.id);
+        ConfigManager.save();
+      }
+      ipcRenderer.send("distributionIndexDone", data != null);
+    };
+    log(`preload: DOMContentLoaded, readyState=${document.readyState}, listeners=${((listeners.distributionIndexDone) || []).length}`);
+    DistroAPI.getDistribution().then((d) => { log(`preload: distribution loaded: ${d ? d.servers.length + " servers" : d}`); onDistroLoad(d); }).catch((err) => { log(`Failed to load the distribution index: ${err}`); onDistroLoad(null); });
+  });
 
   // Debug builds only (the log endpoint is a no-op in release): what the page looks like a moment
   // after startup, since there is no devtools-free way to see it from the terminal.
