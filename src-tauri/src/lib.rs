@@ -5,6 +5,7 @@ pub mod dropin;
 pub mod lang;
 pub mod java;
 pub mod maven;
+pub mod mojangrest;
 pub mod mojangutils;
 pub mod semverutil;
 pub mod serverstatus;
