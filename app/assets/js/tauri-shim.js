@@ -191,7 +191,16 @@
     async refreshDistributionOrFallback() { return this._wrap("refreshDistributionOrFallback"); }
   }
 
+  // helios-core/mojang: only the status page is ported (the auth calls and getServerStatus are not).
+  const MojangRestAPI = {
+    status: (url) => rpcAsync("mojang_rest", { op: "status", args: url === undefined ? [] : [url] }),
+    getDefaultStatuses: () => rpc("mojang_rest", { op: "getDefaultStatuses", args: [] }),
+    statusToHex: (s) => rpc("mojang_rest", { op: "statusToHex", args: [s] }),
+    ...Object.fromEntries(["authenticate", "validate", "refresh", "invalidate"].map((k) => [k, notPorted(`MojangRestAPI.${k}`)])),
+  };
+  const MojangErrorCode = Object.fromEntries(["ERROR_METHOD_NOT_ALLOWED", "ERROR_NOT_FOUND", "ERROR_USER_MIGRATED", "ERROR_INVALID_CREDENTIALS", "ERROR_RATELIMIT", "ERROR_INVALID_TOKEN", "ERROR_ACCESS_TOKEN_HAS_PROFILE", "ERROR_CREDENTIALS_MISSING", "ERROR_INVALID_SALT_VERSION", "ERROR_UNSUPPORTED_MEDIA_TYPE", "ERROR_GONE", "ERROR_UNREACHABLE", "ERROR_NOT_PAID", "UNKNOWN"].map((k, i) => [k, i]));
   const heliosCommon = {
+    RestResponseStatus: { SUCCESS: 0, ERROR: 1 },
     MavenUtil, HeliosDistribution, HeliosServer, HeliosModule, DistributionAPI,
     getMojangOS: (...a) => mojangUtils.getMojangOS(...a),
     validateLibraryRules: (...a) => mojangUtils.validateLibraryRules(...a),
@@ -219,10 +228,11 @@
     "helios-core": { LoggerUtil: { getLogger: logger } },
     "helios-core/common": common,
     "helios-core/java": javaGuard,
+    "helios-core/mojang": { MojangRestAPI, MojangErrorCode, getServerStatus: notPorted("getServerStatus") },
     "helios-distribution-types": distributionTypes,
     // Node modules the not-yet-ported renderer code asks for.
     ...Object.fromEntries(["fs", "fs-extra", "child_process", "crypto", "adm-zip", "discord-rpc-patch", "toml", "lodash.merge"].map((n) => [n, stubModule(n)])),
-    ...Object.fromEntries(["helios-core/mojang", "helios-core/microsoft", "helios-core/dl"].map((n) => [n, stubModule(n)])),
+    ...Object.fromEntries(["helios-core/microsoft", "helios-core/dl"].map((n) => [n, stubModule(n)])),
   };
 
   // The app's own CommonJS modules that are not ported yet are wrapped at build time into

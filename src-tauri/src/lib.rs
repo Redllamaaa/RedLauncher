@@ -18,6 +18,7 @@ use tauri::Manager;
 struct AppState {
     config: Mutex<config::ConfigManager>,
     distro: Mutex<distroapi::DistributionApi>,
+    mojang: Mutex<mojangrest::MojangRest>,
     lang: lang::Lang,
 }
 
@@ -143,6 +144,15 @@ fn rlsync(app: &tauri::AppHandle, path: &str, body: &[u8]) -> serde_json::Value 
         }
         // Runs `java` and does network and disk work: the renderer calls this with an async `fetch`.
         "/java_call" => java::call(&java::Env { platform: node_platform().into(), arch: node_arch().into() }, op, &args),
+        // `status` hits the network, so the renderer calls it with an async `fetch`; the rest are pure.
+        "/mojang_rest" => match op {
+            "status" => {
+                let state = app.state::<AppState>();
+                let mut api = state.mojang.lock().map_err(|e| e.to_string())?;
+                mojangrest::call(&mut api, op, &args)
+            }
+            _ => mojangrest::call(&mut mojangrest::MojangRest::default(), op, &args),
+        },
         "/maven_call" => maven::call(op, &args),
         "/mojang_call" => mojangutils::call(op, node_platform(), &args),
         "/distro_call" => match op {
@@ -263,7 +273,7 @@ pub fn run() {
             sys.refresh_memory();
             let mut cm = config::ConfigManager::new(&launcher_dir(app.handle())?, &sys_root(), sys.total_memory());
             cm.load()?;
-            app.manage(AppState { config: Mutex::new(cm), distro: Mutex::new(distroapi::DistributionApi::default()), lang: lang::Lang::setup().map_err(|e| format!("{e:?}"))? });
+            app.manage(AppState { config: Mutex::new(cm), distro: Mutex::new(distroapi::DistributionApi::default()), mojang: Mutex::new(mojangrest::MojangRest::default()), lang: lang::Lang::setup().map_err(|e| format!("{e:?}"))? });
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![config_call, config_save, config_snapshot, lang_query, get_server_status])
