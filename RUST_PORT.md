@@ -28,3 +28,10 @@ Size: 5,761 lines in the repo (no tests) plus ~3,600 lines of compiled `helios-c
 - Auth and download code needs recorded or mocked network responses, not live calls.
 - `distribution.json` is read remotely from `master`; the Rust parser must stay compatible with it.
 - Per-module gates pass before moving on; a module stays off until it matches every recorded case.
+
+## Status
+
+Ported and golden-tested against Node: langloader, serverstatus, configmanager, dropinmodutil, maven/mojang utils,
+distribution model, DistributionAPI, `semver.prerelease`/`satisfies`, helios-core `java` (validation, discovery,
+ranking; JDK download/extract and `loadMojangLauncherData` are ported but only unit-tested, no Node golden).
+Debug smoke test: the renderer boots to the welcome view. Next: `helios-core/mojang` (status, auth), `dl`, `microsoft`.
