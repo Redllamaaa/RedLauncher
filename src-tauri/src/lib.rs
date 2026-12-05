@@ -9,6 +9,7 @@ pub mod mojangrest;
 pub mod mojangutils;
 pub mod semverutil;
 pub mod serverstatus;
+pub mod statusping;
 
 use std::collections::HashMap;
 use std::path::PathBuf;
@@ -153,6 +154,8 @@ fn rlsync(app: &tauri::AppHandle, path: &str, body: &[u8]) -> serde_json::Value 
             }
             _ => mojangrest::call(&mut mojangrest::MojangRest::default(), op, &args),
         },
+        // Opens a socket to the game server: called with an async `fetch`.
+        "/server_status" => statusping::call(op, &args),
         "/maven_call" => maven::call(op, &args),
         "/mojang_call" => mojangutils::call(op, node_platform(), &args),
         "/distro_call" => match op {

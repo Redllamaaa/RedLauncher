@@ -191,7 +191,7 @@
     async refreshDistributionOrFallback() { return this._wrap("refreshDistributionOrFallback"); }
   }
 
-  // helios-core/mojang: only the status page is ported (the auth calls and getServerStatus are not).
+  // helios-core/mojang: the status page and getServerStatus are ported (the auth calls are not).
   const MojangRestAPI = {
     status: (url) => rpcAsync("mojang_rest", { op: "status", args: url === undefined ? [] : [url] }),
     getDefaultStatuses: () => rpc("mojang_rest", { op: "getDefaultStatuses", args: [] }),
@@ -228,7 +228,7 @@
     "helios-core": { LoggerUtil: { getLogger: logger } },
     "helios-core/common": common,
     "helios-core/java": javaGuard,
-    "helios-core/mojang": { MojangRestAPI, MojangErrorCode, getServerStatus: notPorted("getServerStatus") },
+    "helios-core/mojang": { MojangRestAPI, MojangErrorCode, getServerStatus: (protocol, hostname, port) => rpcAsync("server_status", { op: "getServerStatus", args: [protocol, hostname, port] }) },
     "helios-distribution-types": distributionTypes,
     // Node modules the not-yet-ported renderer code asks for.
     ...Object.fromEntries(["fs", "fs-extra", "child_process", "crypto", "adm-zip", "discord-rpc-patch", "toml", "lodash.merge"].map((n) => [n, stubModule(n)])),
