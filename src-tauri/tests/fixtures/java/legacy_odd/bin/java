@@ -1,0 +1,12 @@
+#!/bin/sh
+cat >&2 <<'EOF2'
+Property settings:
+    java.version = 1.8.0
+    java.vendor = Eclipse Adoptium
+    sun.arch.data.model = 64
+    os.arch = amd64
+    java.library.path = /usr/lib
+        /lib
+
+openjdk version
+EOF2

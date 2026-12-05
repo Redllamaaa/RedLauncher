@@ -1,0 +1,7 @@
+#!/bin/sh
+cat >&2 <<'EOF2'
+Property settings:
+    java.version = 17.0.1
+    sun.arch.data.model = 64
+    java.vendor = A = B
+EOF2

@@ -3,6 +3,7 @@ pub mod distribution;
 pub mod distroapi;
 pub mod dropin;
 pub mod lang;
+pub mod java;
 pub mod maven;
 pub mod mojangutils;
 pub mod semverutil;

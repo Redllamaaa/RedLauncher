@@ -10,3 +10,12 @@ fn matches_node_semver_prerelease() {
     }
     assert!(cases.len() > 40);
 }
+
+#[test]
+fn matches_node_semver_satisfies() {
+    let cases: Vec<Value> = serde_json::from_str(include_str!("fixtures/satisfies_golden.json")).unwrap();
+    for c in &cases {
+        let (v, r) = (c["v"].as_str().unwrap(), c["r"].as_str().unwrap());
+        assert_eq!(redlauncher_lib::semverutil::satisfies(v, r), c["s"].as_bool().unwrap(), "satisfies({v:?}, {r:?})");
+    }
+}
