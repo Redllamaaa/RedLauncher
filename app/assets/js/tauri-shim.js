@@ -31,6 +31,12 @@
 
   // ---- ported modules ----
   const ConfigManager = proxy("config_call");
+  // helios-core/java: running `java` and the JDK download/extract are async (`java_call`), the path helpers sync.
+  const javaCall = (op) => (...args) => rpcAsync("java_call", { op, args });
+  const javaGuard = {
+    ...Object.fromEntries(["validateSelectedJvm", "discoverBestJvmInstallation", "latestOpenJDK", "extractJdk", "loadMojangLauncherData"].map((op) => [op, javaCall(op)])),
+    ...Object.fromEntries(["javaExecFromRoot", "ensureJavaDirIsRoot", "isJavaExecPath"].map((op) => [op, (...args) => rpc("java_call", { op, args })])),
+  };
   const lang = (id, ph) => rpc("lang_query", { id, ph: ph || null });
   const LangLoader = {
     query: lang,
@@ -212,10 +218,11 @@
     "@electron/remote": remote,
     "helios-core": { LoggerUtil: { getLogger: logger } },
     "helios-core/common": common,
+    "helios-core/java": javaGuard,
     "helios-distribution-types": distributionTypes,
     // Node modules the not-yet-ported renderer code asks for.
     ...Object.fromEntries(["fs", "fs-extra", "child_process", "crypto", "adm-zip", "discord-rpc-patch", "toml", "lodash.merge"].map((n) => [n, stubModule(n)])),
-    ...Object.fromEntries(["helios-core/mojang", "helios-core/microsoft", "helios-core/dl", "helios-core/java"].map((n) => [n, stubModule(n)])),
+    ...Object.fromEntries(["helios-core/mojang", "helios-core/microsoft", "helios-core/dl"].map((n) => [n, stubModule(n)])),
   };
 
   // The app's own CommonJS modules that are not ported yet are wrapped at build time into

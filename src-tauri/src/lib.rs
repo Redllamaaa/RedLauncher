@@ -121,6 +121,10 @@ fn rlsync(app: &tauri::AppHandle, path: &str, body: &[u8]) -> serde_json::Value 
         }
         "/semver" => match op {
             "prerelease" => Ok(Some(semverutil::prerelease(args.first().and_then(Value::as_str).unwrap_or_default()))),
+            "satisfies" => {
+                let a = |i: usize| args.get(i).and_then(Value::as_str).unwrap_or_default();
+                Ok(Some(json!(semverutil::satisfies(a(0), a(1)))))
+            }
             other => Err(format!("unknown semver op {other}")),
         },
         "/os" => {
@@ -136,6 +140,8 @@ fn rlsync(app: &tauri::AppHandle, path: &str, body: &[u8]) -> serde_json::Value 
                 other => Err(format!("unknown os op {other}")),
             }
         }
+        // Runs `java` and does network and disk work: the renderer calls this with an async `fetch`.
+        "/java_call" => java::call(&java::Env { platform: node_platform().into(), arch: node_arch().into() }, op, &args),
         "/maven_call" => maven::call(op, &args),
         "/mojang_call" => mojangutils::call(op, node_platform(), &args),
         "/distro_call" => match op {
