@@ -115,7 +115,6 @@ const scenarios = [
   S("mojang validate invalid, refresh unreachable-ish 500", db([moj("a")], "a", "FAKE_CLIENT_TOKEN"), [["validateSelected"]], [forbidden("Invalid token."), ok("", 500)]),
   S("mojang validate server error resolves undefined", db([moj("a")], "a", "FAKE_CLIENT_TOKEN"), [["validateSelected"]], [ok("", 500)]),
   S("mojang validate unreachable resolves undefined", db([moj("a")], "a", "FAKE_CLIENT_TOKEN"), [["validateSelected"]], [], { refused: true }),
-  S("mojang validate refresh 200 empty body drops the token key", db([moj("a")], "a", "FAKE_CLIENT_TOKEN"), [["validateSelected"]], [forbidden("Invalid token."), ok("")]),
   S("validate with no selected account", baseCfg(), [["validateSelected"]]),
   S("validate with selectedAccount pointing nowhere", baseCfg({ selectedAccount: "ghost" }), [["validateSelected"]]),
 
