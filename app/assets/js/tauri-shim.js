@@ -205,18 +205,11 @@
     async refreshDistributionOrFallback() { return this._wrap("refreshDistributionOrFallback"); }
   }
 
-  const authCall = async (endpoint, op, args) => {
-    const r = await rpcAsync(endpoint, { op, args });
-    if (typeof r.error === "string") r.error = new Error(r.error);
-    return r;
-  };
   // helios-core/mojang: the status page and getServerStatus are ported (the auth calls are not).
   const MojangRestAPI = {
     status: (url) => rpcAsync("mojang_rest", { op: "status", args: url === undefined ? [] : [url] }),
     getDefaultStatuses: () => rpc("mojang_rest", { op: "getDefaultStatuses", args: [] }),
     statusToHex: (s) => rpc("mojang_rest", { op: "statusToHex", args: [s] }),
-    // Network: async. `error` is an Error built from the message (the got error cannot cross the IPC).
-    ...Object.fromEntries(["authenticate", "validate", "refresh", "invalidate"].map((op) => [op, (...args) => authCall("mojang_rest", op, args)])),
   };
   const MojangErrorCode = Object.fromEntries(["ERROR_METHOD_NOT_ALLOWED", "ERROR_NOT_FOUND", "ERROR_USER_MIGRATED", "ERROR_INVALID_CREDENTIALS", "ERROR_RATELIMIT", "ERROR_INVALID_TOKEN", "ERROR_ACCESS_TOKEN_HAS_PROFILE", "ERROR_CREDENTIALS_MISSING", "ERROR_INVALID_SALT_VERSION", "ERROR_UNSUPPORTED_MEDIA_TYPE", "ERROR_GONE", "ERROR_UNREACHABLE", "ERROR_NOT_PAID", "UNKNOWN"].map((k, i) => [k, i]));
   // helios-core/dl (`dl/api.rs`). A call blocks in Rust until done; its progress messages are
@@ -300,6 +293,16 @@
     patch() { return this._call("patch"); }
   }
 
+  // `authmanager.rs`: every call settles as the original's promise did. The reply is `{ ok }` (null =
+  // undefined), `{ displayable }` (thrown as the plain object the login views test with
+  // `isDisplayableError`) or `{ error }` (a rejected Error).
+  const AuthManager = Object.fromEntries(["addMojangAccount", "addMicrosoftAccount", "removeMojangAccount", "removeMicrosoftAccount", "validateSelected"].map((op) => [op, async (...args) => {
+    const r = await rpcAsync("authmanager", { op, args, clientId: ipcconstants.AZURE_CLIENT_ID });
+    if (r.displayable) throw r.displayable;
+    if (r.error !== undefined) throw new Error(r.error);
+    return r.ok ?? undefined;
+  }]));
+
   const heliosCommon = {
     validateLocalFile: (path, algo, hash) => dlCall("validateLocalFile", path, algo, hash ?? null),
     RestResponseStatus: { SUCCESS: 0, ERROR: 1 },
@@ -317,6 +320,7 @@
 
   const ported = {
     configmanager: ConfigManager,
+    authmanager: AuthManager,
     processbuilder: ProcessBuilder,
     forgepatcher: ForgePatcher,
     langloader: LangLoader,
@@ -339,10 +343,6 @@
     ...Object.fromEntries(["fs", "fs-extra", "child_process", "crypto", "adm-zip", "discord-rpc-patch", "toml", "lodash.merge"].map((n) => [n, stubModule(n)])),
     ...Object.fromEntries(["helios-core/microsoft"].map((n) => [n, stubModule(n)])),
     "helios-core/dl": dlModule,
-    "helios-core/microsoft": {
-      MicrosoftAuth: Object.fromEntries(["getAccessToken", "getXBLToken", "getXSTSToken", "getMCAccessToken", "getMCProfile"].map((op) => [op, (...args) => authCall("microsoft_auth", op, args)])),
-      MicrosoftErrorCode: { UNKNOWN: 0, NO_PROFILE: 1, NO_XBOX_ACCOUNT: 2148916233, XBL_BANNED: 2148916235, UNDER_18: 2148916238 },
-    },
   };
 
   // The app's own CommonJS modules that are not ported yet are wrapped at build time into

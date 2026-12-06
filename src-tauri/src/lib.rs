@@ -1,3 +1,4 @@
+pub mod authmanager;
 pub mod config;
 pub mod authhttp;
 pub mod dl;
@@ -160,12 +161,15 @@ fn rlsync(app: &tauri::AppHandle, path: &str, body: &[u8]) -> serde_json::Value 
                 let mut api = state.mojang.lock().map_err(|e| e.to_string())?;
                 mojangrest::call(&mut api, op, &args)
             }
-            // Network: async `fetch` too.
-            "authenticate" | "validate" | "refresh" | "invalidate" => mojangrest::auth_call(mojangrest::AUTH_ENDPOINT, op, &args),
             _ => mojangrest::call(&mut mojangrest::MojangRest::default(), op, &args),
         },
-        // helios-core MicrosoftAuth: network, async `fetch`.
-        "/microsoft_auth" => microsoft::call(&microsoft::Endpoints::default(), op, &args),
+        // Network (never holds the config lock across a request): async `fetch`.
+        "/authmanager" => {
+            let state = app.state::<AppState>();
+            let now = || std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0.0, |d| d.as_millis() as f64);
+            let env = authmanager::Env { cfg: &state.config, lang: &state.lang, ms: &microsoft::Endpoints::default(), mojang: mojangrest::AUTH_ENDPOINT, client_id: req["clientId"].as_str().unwrap_or_default(), now: &now };
+            authmanager::call(&env, op, &args)
+        }
         // Blocks until the login/logout window is done: async `fetch`.
         "/msft_window" => {
             let title = app.state::<AppState>().lang.query(&format!("js.index.microsoft{}Title", if op == "login" { "Login" } else { "Logout" }), None).ok().flatten().unwrap_or_default();
