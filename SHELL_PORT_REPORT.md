@@ -7,7 +7,7 @@ Golden: semver ordering (what the plugin uses) vs node-semver `gt` (`tests/recor
 Untested: live update check/download/install, signing, `latest.json` generation, Discord socket (payload test is hand-written, `discord-rpc-patch` is not installed), real trash on a desktop (test tolerates a trashless box), CI workflow, the bundles themselves, the renderer wiring in the running app. I had to `mkdir web` (gitignored) so `generate_context!` compiles; `scripts/render-views.js` needs `npm ci`.
 
 Before the first release (yours to do):
-1. Add GitHub secret `TAURI_SIGNING_PRIVATE_KEY` = contents of `updater.key` in the shared notes folder (generated without a password; the matching pubkey is in `tauri.conf.json`). Keep the key out of the repo; if you rather make your own pair, `cargo tauri signer generate` and replace `plugins.updater.pubkey`.
+1. The updater pubkey is yours (set in `tauri.conf.json`); the matching private key must be the GitHub secret `TAURI_SIGNING_PRIVATE_KEY` (+ `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` if it has one). The keypair I generated earlier is obsolete.
 2. The first Tauri release must be newer than 2.1.9, and Electron installs will not auto-update into it (different updater/format): users install it once by hand.
 3. Prereleases are not offered (updater endpoint is `releases/latest`).
 4. `npm run dist`/electron-builder still exist; delete once the Tauri build is trusted.

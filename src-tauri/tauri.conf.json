@@ -55,7 +55,7 @@
   },
   "plugins": {
     "updater": {
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDE0MzUzNzlCN0Y2NjJEODMKUldTRExXWi9temMxRkd6NnhBb3VOd3JWL2l2ZXc4TDI4bWV5OHhxcjdHWWNucStZNC9GanNpNWUK",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDU5MzMzQkFBRDAxNUY5ODYKUldTRytSWFFxanN6V2Q5WlhSWWtOS2VrR3I4TldkOExPOWpZd1ZkREVNc3MzREhxS3J4ZkJFcVAK",
       "endpoints": [
         "https://github.com/Redllamaaa/RedLauncherOLD/releases/latest/download/latest.json"
       ],
