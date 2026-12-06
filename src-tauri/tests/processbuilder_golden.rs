@@ -120,3 +120,28 @@ fn replays_node_recording() {
         let _ = fs::remove_dir_all(&dir);
     }
 }
+
+/// Not recorded from Node (the original has no such rule): a manifest that unpacks natives into
+/// `${natives_directory}/java` gets the natives jars on the classpath.
+#[test]
+fn natives_jars_join_the_classpath_when_the_game_unpacks_them() {
+    let fixture: Value = serde_json::from_str(include_str!("fixtures/processbuilder_golden.json")).unwrap();
+    let s = fixture["scenarios"].as_array().unwrap().iter().find(|s| s["name"] == "fabric 1.20.1 linux").unwrap();
+    let dir = std::env::temp_dir().join(format!("pbnat-rs-{}", std::process::id()));
+    let _ = fs::remove_dir_all(&dir);
+    for (rel, spec) in s["files"].as_object().unwrap() {
+        let p = dir.join("common").join(rel);
+        fs::create_dir_all(p.parent().unwrap()).unwrap();
+        fs::write(&p, spec.as_str().map(|t| t.as_bytes().to_vec()).unwrap_or_else(|| b64(spec["b64"].as_str().unwrap()))).unwrap();
+    }
+    let cp_of = |input: &Value| {
+        let args = processbuilder::build(input).unwrap();
+        let a = args.as_array().unwrap();
+        a[a.iter().position(|x| x == "-cp").unwrap() + 1].as_str().unwrap().to_string()
+    };
+    let mut input = input_of(s, dir.to_str().unwrap());
+    assert!(!cp_of(&input).contains("natives-"), "recorded behaviour: natives are only extracted");
+    input["vanillaManifest"] = serde_json::from_str(&input["vanillaManifest"].to_string().replace("${natives_directory}", "${natives_directory}/java")).unwrap();
+    assert!(cp_of(&input).contains("natives-linux.jar"), "natives jars on the classpath");
+    let _ = fs::remove_dir_all(&dir);
+}
