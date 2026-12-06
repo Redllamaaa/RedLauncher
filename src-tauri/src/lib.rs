@@ -15,6 +15,7 @@ pub mod mojangrest;
 pub mod msftwindow;
 pub mod mojangutils;
 pub mod semverutil;
+pub mod shell;
 pub mod serverstatus;
 pub mod statusping;
 
@@ -30,6 +31,8 @@ struct AppState {
     lang: lang::Lang,
     dl: dl::api::State,
     pb: processbuilder::State,
+    discord: shell::Discord,
+    updater: shell::Updater,
 }
 
 /// The renderer's `ConfigManager.<op>(...args)`. JS `undefined` comes back as `null`.
@@ -200,6 +203,27 @@ fn rlsync(app: &tauri::AppHandle, path: &str, body: &[u8]) -> serde_json::Value 
             Ok(Some(json!(config::path_join_all(&parts))))
         }
         "/window" => window_call(app, op, &args),
+        "/discord" => {
+            let d = &app.state::<AppState>().discord;
+            match op {
+                "init" => d.init(args.first().cloned().unwrap_or_default(), args.get(1).and_then(Value::as_str).unwrap_or_default().to_string()),
+                "updateDetails" => d.update_details(args.first().cloned().unwrap_or_default()),
+                "shutdown" => d.shutdown(),
+                other => return Err(format!("unknown discord op {other}")),
+            }
+            Ok(None)
+        }
+        // Network: async `fetch`. `check` -> `{version, releaseNotes}` or null, then `download`, then `install` (restarts).
+        "/updater" => {
+            let u = &app.state::<AppState>().updater;
+            match op {
+                "check" => u.check(app).map(Some),
+                "download" => u.download().map(|_| None),
+                "install" => u.install(app).map(|_| None),
+                other => Err(format!("unknown updater op {other}")),
+            }
+        }
+        "/trash" => Ok(Some(shell::trash_item(args.first().and_then(Value::as_str).ok_or("TypeError")?))),
         "/shell" => {
             let target = args.first().and_then(Value::as_str).ok_or("TypeError")?;
             // Electron: openPath resolves to "" on success or an error message.
@@ -283,6 +307,7 @@ fn window_call(app: &tauri::AppHandle, op: &str, args: &[serde_json::Value]) -> 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .register_asynchronous_uri_scheme_protocol("rlsync", |ctx, request, responder| {
             let app = ctx.app_handle().clone();
             // Only the launcher's own page may use this: the Microsoft login window shows remote content.
@@ -310,7 +335,7 @@ pub fn run() {
             sys.refresh_memory();
             let mut cm = config::ConfigManager::new(&launcher_dir(app.handle())?, &sys_root(), sys.total_memory());
             cm.load()?;
-            app.manage(AppState { config: Mutex::new(cm), distro: Mutex::new(distroapi::DistributionApi::default()), mojang: Mutex::new(mojangrest::MojangRest::default()), lang: lang::Lang::setup().map_err(|e| format!("{e:?}"))?, dl: Default::default(), pb: Default::default() });
+            app.manage(AppState { config: Mutex::new(cm), distro: Mutex::new(distroapi::DistributionApi::default()), mojang: Mutex::new(mojangrest::MojangRest::default()), lang: lang::Lang::setup().map_err(|e| format!("{e:?}"))?, dl: Default::default(), pb: Default::default(), discord: Default::default(), updater: Default::default() });
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![config_call, config_save, config_snapshot, lang_query, get_server_status])
