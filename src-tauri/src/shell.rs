@@ -17,29 +17,40 @@ pub fn trash_item(path: &str) -> Value {
     }
 }
 
-// ---- update check (`electron-updater`, GitHub provider) ----
+// ---- auto update (`tauri-plugin-updater`, signed `latest.json` on the GitHub release) ----
 
-pub const RELEASES_URL: &str = "https://api.github.com/repos/Redllamaaa/RedLauncherOLD/releases";
-
-/// electron-updater's rule: newest non-draft release (prereleases only when allowed) that is
-/// strictly newer than `current`. Returns `{version, url}`. ponytail: no download/install, the
-/// renderer opens `url`; real in-place updates need `tauri-plugin-updater` + a signing key.
-pub fn pick_update(releases: &Value, current: &str, allow_pre: bool) -> Option<Value> {
-    let cur = semver::Version::parse(current).ok()?;
-    releases
-        .as_array()?
-        .iter()
-        .filter(|r| !r["draft"].as_bool().unwrap_or(false) && (allow_pre || !r["prerelease"].as_bool().unwrap_or(false)))
-        .filter_map(|r| Some((semver::Version::parse(r["tag_name"].as_str()?.trim_start_matches('v')).ok()?, r)))
-        .filter(|(v, _)| *v > cur)
-        .max_by(|a, b| a.0.cmp(&b.0))
-        .map(|(v, r)| json!({ "version": v.to_string(), "url": r["html_url"] }))
+/// What `check` found, kept for `download` then `install`.
+#[derive(Default)]
+pub struct Updater {
+    found: Mutex<Option<tauri_plugin_updater::Update>>,
+    bytes: Mutex<Option<Vec<u8>>>,
 }
 
-pub fn check_update(current: &str, allow_pre: bool) -> R<Option<Value>> {
-    let agent: ureq::Agent = ureq::Agent::config_builder().timeout_global(Some(std::time::Duration::from_secs(30))).build().into();
-    let body: Value = agent.get(RELEASES_URL).header("Accept", "application/vnd.github+json").call().map_err(|e| e.to_string())?.body_mut().read_json().map_err(|e| e.to_string())?;
-    Ok(pick_update(&body, current, allow_pre))
+impl Updater {
+    /// `{version, releaseNotes}` or null. ponytail: the endpoint is `releases/latest`, which has no
+    /// prereleases, so "allow prerelease" does nothing; add a second endpoint if it is needed.
+    pub fn check(&self, app: &tauri::AppHandle) -> R<Value> {
+        use tauri_plugin_updater::UpdaterExt;
+        let u = tauri::async_runtime::block_on(app.updater().map_err(|e| e.to_string())?.check()).map_err(|e| e.to_string())?;
+        let info = u.as_ref().map_or(Value::Null, |u| json!({ "version": u.version, "releaseNotes": u.body }));
+        *self.found.lock().unwrap() = u;
+        Ok(info)
+    }
+
+    pub fn download(&self) -> R<()> {
+        let u = self.found.lock().unwrap().clone().ok_or("no update checked")?;
+        let b = tauri::async_runtime::block_on(u.download(|_, _| {}, || {})).map_err(|e| e.to_string())?;
+        *self.bytes.lock().unwrap() = Some(b);
+        Ok(())
+    }
+
+    /// Installs the downloaded update, then restarts (on Windows the installer ends the app itself).
+    pub fn install(&self, app: &tauri::AppHandle) -> R<()> {
+        let (u, b) = (self.found.lock().unwrap().clone(), self.bytes.lock().unwrap().take());
+        let (u, b) = u.zip(b).ok_or("no downloaded update")?;
+        u.install(b).map_err(|e| e.to_string())?;
+        app.restart()
+    }
 }
 
 // ---- Discord rich presence (`discordwrapper.js` + discord-rpc over IPC) ----
