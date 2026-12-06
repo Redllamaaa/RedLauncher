@@ -34,4 +34,4 @@ Size: 5,761 lines in the repo (no tests) plus ~3,600 lines of compiled `helios-c
 Ported and golden-tested against Node: langloader, serverstatus, configmanager, dropinmodutil, maven/mojang utils,
 distribution model, DistributionAPI, `semver.prerelease`/`satisfies`, helios-core `java` (validation, discovery,
 ranking; JDK download/extract and `loadMojangLauncherData` are ported but only unit-tested, no Node golden).
-Debug smoke test: the renderer boots to the welcome view. Next: `helios-core/mojang` (status, auth), `dl`, `microsoft`.
+Debug smoke test: the renderer boots to the welcome view. `helios-core/dl` (hash validation, download engine, Mojang and distribution index processors, full repair; `dl_call` shim) is on `feat/port-helios-dl`, golden-tested against Node (54 scenarios) but not yet run in the app. Next: run a real launch through it, then `processbuilder`, `forgepatcher`, `authmanager`.
