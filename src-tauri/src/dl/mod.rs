@@ -1,7 +1,6 @@
 //! Port of helios-core's `dl` (`dist/dl/`): hash validation, the download engine, the Mojang and
 //! distribution index processors and the full-repair flow. Checked against the Node original in
 //! `tests/dl_golden.rs`. Differences are listed in `RUST_PORT.md`.
-pub mod api;
 pub mod distro;
 pub mod engine;
 pub mod fileutil;
@@ -62,7 +61,9 @@ pub enum Kind {
     Read(String),
     /// `AssetGuardError`.
     Guard,
-    /// Anything else (a JS `TypeError`, a file system error, ...).
+    /// A JS `TypeError` (reading a property of `undefined`).
+    Type,
+    /// Anything else (a file system error, ...).
     Other,
 }
 
@@ -76,6 +77,9 @@ pub struct DlError {
 impl DlError {
     pub fn guard(m: impl Into<String>) -> Self {
         Self { kind: Kind::Guard, message: m.into() }
+    }
+    pub fn type_error(m: impl Into<String>) -> Self {
+        Self { kind: Kind::Type, message: m.into() }
     }
     pub fn other(m: impl Into<String>) -> Self {
         Self { kind: Kind::Other, message: m.into() }
@@ -95,6 +99,7 @@ impl DlError {
             Kind::NoResponse(_) => "RequestError",
             Kind::Read(_) => "ReadError",
             Kind::Guard => "AssetGuardError",
+            Kind::Type => "TypeError",
             Kind::Other => "Error",
         }
     }

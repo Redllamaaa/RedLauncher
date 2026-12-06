@@ -1454,16 +1454,6 @@
        "code": null,
        "status": null
       }
-     },
-     {
-      "op": "validate",
-      "ok": false,
-      "error": {
-       "name": "TypeError",
-       "message": "Cannot read properties of undefined (reading 'objects')",
-       "code": null,
-       "status": null
-      }
      }
     ],
     "requests": {
@@ -1552,16 +1542,6 @@
       "error": {
        "name": "AssetGuardError",
        "message": "Failed to download 12 asset index.",
-       "code": null,
-       "status": null
-      }
-     },
-     {
-      "op": "validate",
-      "ok": false,
-      "error": {
-       "name": "TypeError",
-       "message": "Cannot read properties of undefined (reading 'objects')",
        "code": null,
        "status": null
       }
@@ -1667,16 +1647,6 @@
        "code": null,
        "status": null
       }
-     },
-     {
-      "op": "validate",
-      "ok": false,
-      "error": {
-       "name": "TypeError",
-       "message": "Cannot read properties of undefined (reading 'objects')",
-       "code": null,
-       "status": null
-      }
      }
     ],
     "requests": {
@@ -1767,16 +1737,6 @@
       "error": {
        "name": "AssetGuardError",
        "message": "Failed to download 1.20.1 json index.",
-       "code": null,
-       "status": null
-      }
-     },
-     {
-      "op": "validate",
-      "ok": false,
-      "error": {
-       "name": "TypeError",
-       "message": "Cannot read properties of undefined (reading 'objects')",
        "code": null,
        "status": null
       }
@@ -1871,16 +1831,6 @@
       "error": {
        "name": "AssetGuardError",
        "message": "Failed to download 12 asset index.",
-       "code": null,
-       "status": null
-      }
-     },
-     {
-      "op": "validate",
-      "ok": false,
-      "error": {
-       "name": "TypeError",
-       "message": "Cannot read properties of undefined (reading 'objects')",
        "code": null,
        "status": null
       }
@@ -1986,16 +1936,6 @@
       "error": {
        "name": "AssetGuardError",
        "message": "Failure while loading {dir}/common/versions/1.19/1.19.json.",
-       "code": null,
-       "status": null
-      }
-     },
-     {
-      "op": "validate",
-      "ok": false,
-      "error": {
-       "name": "TypeError",
-       "message": "Cannot read properties of undefined (reading 'objects')",
        "code": null,
        "status": null
       }
@@ -4167,7 +4107,7 @@
     ],
     "files": {
      "common/libraries/net/minecraftforge/forge/1.12.2-14.23.5.2847/forge-1.12.2-14.23.5.2847.jar": {
-      "b64": "UEsDBBQAAAgIAEeThV2DFtyMAwAAAAEAAAAJAAAAb3RoZXIudHh0qwAAUEsDBBQAAAgIAEeThV1l+a9yLwAAAC0AAAAMAAAAdmVyc2lvbi5qc29uq1bKTFGyUjLUMzTSM9JNyy9KT9U1NNEzMtYz1TOyMDNQ0lHKyUwqVrKKNoytBQBQSwECFAMUAAAICABHk4VdgxbcjAMAAAABAAAACQAAAAAAAAAAAAAApIEAAAAAb3RoZXIudHh0UEsBAhQDFAAACAgAR5OFXWX5r3IvAAAALQAAAAwAAAAAAAAAAAAAAKSBKgAAAHZlcnNpb24uanNvblBLBQYAAAAAAgACAHEAAACDAAAAAAA="
+      "b64": "UEsDBBQAAAgIAAAAIVCDFtyMAwAAAAEAAAAJAAAAb3RoZXIudHh0qwAAUEsDBBQAAAgIAAAAIVBl+a9yLwAAAC0AAAAMAAAAdmVyc2lvbi5qc29uq1bKTFGyUjLUMzTSM9JNyy9KT9U1NNEzMtYz1TOyMDNQ0lHKyUwqVrKKNoytBQBQSwECFAMUAAAICAAAACFQgxbcjAMAAAABAAAACQAAAAAAAAAAAAAApIEAAAAAb3RoZXIudHh0UEsBAhQDFAAACAgAAAAhUGX5r3IvAAAALQAAAAwAAAAAAAAAAAAAAKSBKgAAAHZlcnNpb24uanNvblBLBQYAAAAAAgACAHEAAACDAAAAAAA="
      }
     },
     "server": {},
@@ -4216,7 +4156,7 @@
     ],
     "requests": {},
     "files": {
-     "common/libraries/net/minecraftforge/forge/1.12.2-14.23.5.2847/forge-1.12.2-14.23.5.2847.jar": "b64:UEsDBBQAAAgIAEeThV2DFtyMAwAAAAEAAAAJAAAAb3RoZXIudHh0qwAAUEsDBBQAAAgIAEeThV1l+a9yLwAAAC0AAAAMAAAAdmVyc2lvbi5qc29uq1bKTFGyUjLUMzTSM9JNyy9KT9U1NNEzMtYz1TOyMDNQ0lHKyUwqVrKKNoytBQBQSwECFAMUAAAICABHk4VdgxbcjAMAAAABAAAACQAAAAAAAAAAAAAApIEAAAAAb3RoZXIudHh0UEsBAhQDFAAACAgAR5OFXWX5r3IvAAAALQAAAAwAAAAAAAAAAAAAAKSBKgAAAHZlcnNpb24uanNvblBLBQYAAAAAAgACAHEAAACDAAAAAAA=",
+     "common/libraries/net/minecraftforge/forge/1.12.2-14.23.5.2847/forge-1.12.2-14.23.5.2847.jar": "b64:UEsDBBQAAAgIAAAAIVCDFtyMAwAAAAEAAAAJAAAAb3RoZXIudHh0qwAAUEsDBBQAAAgIAAAAIVBl+a9yLwAAAC0AAAAMAAAAdmVyc2lvbi5qc29uq1bKTFGyUjLUMzTSM9JNyy9KT9U1NNEzMtYz1TOyMDNQ0lHKyUwqVrKKNoytBQBQSwECFAMUAAAICAAAACFQgxbcjAMAAAABAAAACQAAAAAAAAAAAAAApIEAAAAAb3RoZXIudHh0UEsBAhQDFAAACAgAAAAhUGX5r3IvAAAALQAAAAwAAAAAAAAAAAAAAKSBKgAAAHZlcnNpb24uanNvblBLBQYAAAAAAgACAHEAAACDAAAAAAA=",
      "common/versions/1.12.2-forge-14.23.5.2860/1.12.2-forge-14.23.5.2860.json": "{\"id\":\"1.12.2-forge-14.23.5.2860\",\"libs\":[1]}\n"
     }
    }
@@ -4232,7 +4172,7 @@
     ],
     "files": {
      "common/libraries/net/minecraftforge/forge/1.12.2-14.23.4.2860/forge-1.12.2-14.23.4.2860.jar": {
-      "b64": "UEsDBBQAAAgIAEeThV2DFtyMAwAAAAEAAAAJAAAAb3RoZXIudHh0qwAAUEsDBBQAAAgIAEeThV1l+a9yLwAAAC0AAAAMAAAAdmVyc2lvbi5qc29uq1bKTFGyUjLUMzTSM9JNyy9KT9U1NNEzMtYz1TOyMDNQ0lHKyUwqVrKKNoytBQBQSwECFAMUAAAICABHk4VdgxbcjAMAAAABAAAACQAAAAAAAAAAAAAApIEAAAAAb3RoZXIudHh0UEsBAhQDFAAACAgAR5OFXWX5r3IvAAAALQAAAAwAAAAAAAAAAAAAAKSBKgAAAHZlcnNpb24uanNvblBLBQYAAAAAAgACAHEAAACDAAAAAAA="
+      "b64": "UEsDBBQAAAgIAAAAIVCDFtyMAwAAAAEAAAAJAAAAb3RoZXIudHh0qwAAUEsDBBQAAAgIAAAAIVBl+a9yLwAAAC0AAAAMAAAAdmVyc2lvbi5qc29uq1bKTFGyUjLUMzTSM9JNyy9KT9U1NNEzMtYz1TOyMDNQ0lHKyUwqVrKKNoytBQBQSwECFAMUAAAICAAAACFQgxbcjAMAAAABAAAACQAAAAAAAAAAAAAApIEAAAAAb3RoZXIudHh0UEsBAhQDFAAACAgAAAAhUGX5r3IvAAAALQAAAAwAAAAAAAAAAAAAAKSBKgAAAHZlcnNpb24uanNvblBLBQYAAAAAAgACAHEAAACDAAAAAAA="
      }
     },
     "server": {},
@@ -4281,7 +4221,7 @@
     ],
     "requests": {},
     "files": {
-     "common/libraries/net/minecraftforge/forge/1.12.2-14.23.4.2860/forge-1.12.2-14.23.4.2860.jar": "b64:UEsDBBQAAAgIAEeThV2DFtyMAwAAAAEAAAAJAAAAb3RoZXIudHh0qwAAUEsDBBQAAAgIAEeThV1l+a9yLwAAAC0AAAAMAAAAdmVyc2lvbi5qc29uq1bKTFGyUjLUMzTSM9JNyy9KT9U1NNEzMtYz1TOyMDNQ0lHKyUwqVrKKNoytBQBQSwECFAMUAAAICABHk4VdgxbcjAMAAAABAAAACQAAAAAAAAAAAAAApIEAAAAAb3RoZXIudHh0UEsBAhQDFAAACAgAR5OFXWX5r3IvAAAALQAAAAwAAAAAAAAAAAAAAKSBKgAAAHZlcnNpb24uanNvblBLBQYAAAAAAgACAHEAAACDAAAAAAA=",
+     "common/libraries/net/minecraftforge/forge/1.12.2-14.23.4.2860/forge-1.12.2-14.23.4.2860.jar": "b64:UEsDBBQAAAgIAAAAIVCDFtyMAwAAAAEAAAAJAAAAb3RoZXIudHh0qwAAUEsDBBQAAAgIAAAAIVBl+a9yLwAAAC0AAAAMAAAAdmVyc2lvbi5qc29uq1bKTFGyUjLUMzTSM9JNyy9KT9U1NNEzMtYz1TOyMDNQ0lHKyUwqVrKKNoytBQBQSwECFAMUAAAICAAAACFQgxbcjAMAAAABAAAACQAAAAAAAAAAAAAApIEAAAAAb3RoZXIudHh0UEsBAhQDFAAACAgAAAAhUGX5r3IvAAAALQAAAAwAAAAAAAAAAAAAAKSBKgAAAHZlcnNpb24uanNvblBLBQYAAAAAAgACAHEAAACDAAAAAAA=",
      "common/versions/1.12.2-forge-14.23.5.2860/1.12.2-forge-14.23.5.2860.json": "{\"id\":\"1.12.2-forge-14.23.5.2860\",\"libs\":[1]}\n"
     }
    }
@@ -4297,7 +4237,7 @@
     ],
     "files": {
      "common/libraries/net/minecraftforge/forge/1.12.2-14.23.5.2848/forge-1.12.2-14.23.5.2848.jar": {
-      "b64": "UEsDBBQAAAgIAEeThV2DFtyMAwAAAAEAAAAJAAAAb3RoZXIudHh0qwAAUEsDBBQAAAgIAEeThV1l+a9yLwAAAC0AAAAMAAAAdmVyc2lvbi5qc29uq1bKTFGyUjLUMzTSM9JNyy9KT9U1NNEzMtYz1TOyMDNQ0lHKyUwqVrKKNoytBQBQSwECFAMUAAAICABHk4VdgxbcjAMAAAABAAAACQAAAAAAAAAAAAAApIEAAAAAb3RoZXIudHh0UEsBAhQDFAAACAgAR5OFXWX5r3IvAAAALQAAAAwAAAAAAAAAAAAAAKSBKgAAAHZlcnNpb24uanNvblBLBQYAAAAAAgACAHEAAACDAAAAAAA="
+      "b64": "UEsDBBQAAAgIAAAAIVCDFtyMAwAAAAEAAAAJAAAAb3RoZXIudHh0qwAAUEsDBBQAAAgIAAAAIVBl+a9yLwAAAC0AAAAMAAAAdmVyc2lvbi5qc29uq1bKTFGyUjLUMzTSM9JNyy9KT9U1NNEzMtYz1TOyMDNQ0lHKyUwqVrKKNoytBQBQSwECFAMUAAAICAAAACFQgxbcjAMAAAABAAAACQAAAAAAAAAAAAAApIEAAAAAb3RoZXIudHh0UEsBAhQDFAAACAgAAAAhUGX5r3IvAAAALQAAAAwAAAAAAAAAAAAAAKSBKgAAAHZlcnNpb24uanNvblBLBQYAAAAAAgACAHEAAACDAAAAAAA="
      }
     },
     "server": {},
@@ -4346,7 +4286,7 @@
     ],
     "requests": {},
     "files": {
-     "common/libraries/net/minecraftforge/forge/1.12.2-14.23.5.2848/forge-1.12.2-14.23.5.2848.jar": "b64:UEsDBBQAAAgIAEeThV2DFtyMAwAAAAEAAAAJAAAAb3RoZXIudHh0qwAAUEsDBBQAAAgIAEeThV1l+a9yLwAAAC0AAAAMAAAAdmVyc2lvbi5qc29uq1bKTFGyUjLUMzTSM9JNyy9KT9U1NNEzMtYz1TOyMDNQ0lHKyUwqVrKKNoytBQBQSwECFAMUAAAICABHk4VdgxbcjAMAAAABAAAACQAAAAAAAAAAAAAApIEAAAAAb3RoZXIudHh0UEsBAhQDFAAACAgAR5OFXWX5r3IvAAAALQAAAAwAAAAAAAAAAAAAAKSBKgAAAHZlcnNpb24uanNvblBLBQYAAAAAAgACAHEAAACDAAAAAAA="
+     "common/libraries/net/minecraftforge/forge/1.12.2-14.23.5.2848/forge-1.12.2-14.23.5.2848.jar": "b64:UEsDBBQAAAgIAAAAIVCDFtyMAwAAAAEAAAAJAAAAb3RoZXIudHh0qwAAUEsDBBQAAAgIAAAAIVBl+a9yLwAAAC0AAAAMAAAAdmVyc2lvbi5qc29uq1bKTFGyUjLUMzTSM9JNyy9KT9U1NNEzMtYz1TOyMDNQ0lHKyUwqVrKKNoytBQBQSwECFAMUAAAICAAAACFQgxbcjAMAAAABAAAACQAAAAAAAAAAAAAApIEAAAAAb3RoZXIudHh0UEsBAhQDFAAACAgAAAAhUGX5r3IvAAAALQAAAAwAAAAAAAAAAAAAAKSBKgAAAHZlcnNpb24uanNvblBLBQYAAAAAAgACAHEAAACDAAAAAAA="
     }
    }
   },
@@ -4361,7 +4301,7 @@
     ],
     "files": {
      "common/libraries/net/minecraftforge/forge/1.12.2-14.24.0.1/forge-1.12.2-14.24.0.1.jar": {
-      "b64": "UEsDBBQAAAgIAEeThV2DFtyMAwAAAAEAAAAJAAAAb3RoZXIudHh0qwAAUEsDBBQAAAgIAEeThV1l+a9yLwAAAC0AAAAMAAAAdmVyc2lvbi5qc29uq1bKTFGyUjLUMzTSM9JNyy9KT9U1NNEzMtYz1TOyMDNQ0lHKyUwqVrKKNoytBQBQSwECFAMUAAAICABHk4VdgxbcjAMAAAABAAAACQAAAAAAAAAAAAAApIEAAAAAb3RoZXIudHh0UEsBAhQDFAAACAgAR5OFXWX5r3IvAAAALQAAAAwAAAAAAAAAAAAAAKSBKgAAAHZlcnNpb24uanNvblBLBQYAAAAAAgACAHEAAACDAAAAAAA="
+      "b64": "UEsDBBQAAAgIAAAAIVCDFtyMAwAAAAEAAAAJAAAAb3RoZXIudHh0qwAAUEsDBBQAAAgIAAAAIVBl+a9yLwAAAC0AAAAMAAAAdmVyc2lvbi5qc29uq1bKTFGyUjLUMzTSM9JNyy9KT9U1NNEzMtYz1TOyMDNQ0lHKyUwqVrKKNoytBQBQSwECFAMUAAAICAAAACFQgxbcjAMAAAABAAAACQAAAAAAAAAAAAAApIEAAAAAb3RoZXIudHh0UEsBAhQDFAAACAgAAAAhUGX5r3IvAAAALQAAAAwAAAAAAAAAAAAAAKSBKgAAAHZlcnNpb24uanNvblBLBQYAAAAAAgACAHEAAACDAAAAAAA="
      }
     },
     "server": {},
@@ -4410,7 +4350,7 @@
     ],
     "requests": {},
     "files": {
-     "common/libraries/net/minecraftforge/forge/1.12.2-14.24.0.1/forge-1.12.2-14.24.0.1.jar": "b64:UEsDBBQAAAgIAEeThV2DFtyMAwAAAAEAAAAJAAAAb3RoZXIudHh0qwAAUEsDBBQAAAgIAEeThV1l+a9yLwAAAC0AAAAMAAAAdmVyc2lvbi5qc29uq1bKTFGyUjLUMzTSM9JNyy9KT9U1NNEzMtYz1TOyMDNQ0lHKyUwqVrKKNoytBQBQSwECFAMUAAAICABHk4VdgxbcjAMAAAABAAAACQAAAAAAAAAAAAAApIEAAAAAb3RoZXIudHh0UEsBAhQDFAAACAgAR5OFXWX5r3IvAAAALQAAAAwAAAAAAAAAAAAAAKSBKgAAAHZlcnNpb24uanNvblBLBQYAAAAAAgACAHEAAACDAAAAAAA="
+     "common/libraries/net/minecraftforge/forge/1.12.2-14.24.0.1/forge-1.12.2-14.24.0.1.jar": "b64:UEsDBBQAAAgIAAAAIVCDFtyMAwAAAAEAAAAJAAAAb3RoZXIudHh0qwAAUEsDBBQAAAgIAAAAIVBl+a9yLwAAAC0AAAAMAAAAdmVyc2lvbi5qc29uq1bKTFGyUjLUMzTSM9JNyy9KT9U1NNEzMtYz1TOyMDNQ0lHKyUwqVrKKNoytBQBQSwECFAMUAAAICAAAACFQgxbcjAMAAAABAAAACQAAAAAAAAAAAAAApIEAAAAAb3RoZXIudHh0UEsBAhQDFAAACAgAAAAhUGX5r3IvAAAALQAAAAwAAAAAAAAAAAAAAKSBKgAAAHZlcnNpb24uanNvblBLBQYAAAAAAgACAHEAAACDAAAAAAA="
     }
    }
   },
@@ -4425,7 +4365,7 @@
     ],
     "files": {
      "common/libraries/net/minecraftforge/forge/1.12.2-14.23/forge-1.12.2-14.23.jar": {
-      "b64": "UEsDBBQAAAgIAEeThV2DFtyMAwAAAAEAAAAJAAAAb3RoZXIudHh0qwAAUEsDBBQAAAgIAEeThV1l+a9yLwAAAC0AAAAMAAAAdmVyc2lvbi5qc29uq1bKTFGyUjLUMzTSM9JNyy9KT9U1NNEzMtYz1TOyMDNQ0lHKyUwqVrKKNoytBQBQSwECFAMUAAAICABHk4VdgxbcjAMAAAABAAAACQAAAAAAAAAAAAAApIEAAAAAb3RoZXIudHh0UEsBAhQDFAAACAgAR5OFXWX5r3IvAAAALQAAAAwAAAAAAAAAAAAAAKSBKgAAAHZlcnNpb24uanNvblBLBQYAAAAAAgACAHEAAACDAAAAAAA="
+      "b64": "UEsDBBQAAAgIAAAAIVCDFtyMAwAAAAEAAAAJAAAAb3RoZXIudHh0qwAAUEsDBBQAAAgIAAAAIVBl+a9yLwAAAC0AAAAMAAAAdmVyc2lvbi5qc29uq1bKTFGyUjLUMzTSM9JNyy9KT9U1NNEzMtYz1TOyMDNQ0lHKyUwqVrKKNoytBQBQSwECFAMUAAAICAAAACFQgxbcjAMAAAABAAAACQAAAAAAAAAAAAAApIEAAAAAb3RoZXIudHh0UEsBAhQDFAAACAgAAAAhUGX5r3IvAAAALQAAAAwAAAAAAAAAAAAAAKSBKgAAAHZlcnNpb24uanNvblBLBQYAAAAAAgACAHEAAACDAAAAAAA="
      }
     },
     "server": {},
@@ -4474,7 +4414,7 @@
     ],
     "requests": {},
     "files": {
-     "common/libraries/net/minecraftforge/forge/1.12.2-14.23/forge-1.12.2-14.23.jar": "b64:UEsDBBQAAAgIAEeThV2DFtyMAwAAAAEAAAAJAAAAb3RoZXIudHh0qwAAUEsDBBQAAAgIAEeThV1l+a9yLwAAAC0AAAAMAAAAdmVyc2lvbi5qc29uq1bKTFGyUjLUMzTSM9JNyy9KT9U1NNEzMtYz1TOyMDNQ0lHKyUwqVrKKNoytBQBQSwECFAMUAAAICABHk4VdgxbcjAMAAAABAAAACQAAAAAAAAAAAAAApIEAAAAAb3RoZXIudHh0UEsBAhQDFAAACAgAR5OFXWX5r3IvAAAALQAAAAwAAAAAAAAAAAAAAKSBKgAAAHZlcnNpb24uanNvblBLBQYAAAAAAgACAHEAAACDAAAAAAA=",
+     "common/libraries/net/minecraftforge/forge/1.12.2-14.23/forge-1.12.2-14.23.jar": "b64:UEsDBBQAAAgIAAAAIVCDFtyMAwAAAAEAAAAJAAAAb3RoZXIudHh0qwAAUEsDBBQAAAgIAAAAIVBl+a9yLwAAAC0AAAAMAAAAdmVyc2lvbi5qc29uq1bKTFGyUjLUMzTSM9JNyy9KT9U1NNEzMtYz1TOyMDNQ0lHKyUwqVrKKNoytBQBQSwECFAMUAAAICAAAACFQgxbcjAMAAAABAAAACQAAAAAAAAAAAAAApIEAAAAAb3RoZXIudHh0UEsBAhQDFAAACAgAAAAhUGX5r3IvAAAALQAAAAwAAAAAAAAAAAAAAKSBKgAAAHZlcnNpb24uanNvblBLBQYAAAAAAgACAHEAAACDAAAAAAA=",
      "common/versions/1.12.2-forge-14.23.5.2860/1.12.2-forge-14.23.5.2860.json": "{\"id\":\"1.12.2-forge-14.23.5.2860\",\"libs\":[1]}\n"
     }
    }
@@ -4998,14 +4938,9 @@
     },
     "lastProgress": 3,
     "monotonic": true,
-    "requests": {
-     "/a": 1,
-     "/nope": 1
-    },
-    "files": {
-     "q/a": "aaa",
-     "q/b": ""
-    }
+    "skipFiles": true,
+    "requests": null,
+    "files": null
    }
   },
   {
@@ -5549,9 +5484,9 @@
      "/m0": 1,
      "/m2": 1,
      "/m1": 1,
-     "/m3": 1,
-     "/m5": 1,
      "/m4": 1,
+     "/m5": 1,
+     "/m3": 1,
      "/m15": 1,
      "/m6": 1,
      "/m16": 1,
@@ -5563,27 +5498,27 @@
      "/m19": 1,
      "/m11": 1,
      "/m20": 1,
-     "/m8": 1,
-     "/m21": 1,
-     "/m22": 1,
      "/m12": 1,
-     "/m24": 1,
-     "/m23": 1,
+     "/m22": 1,
+     "/m21": 1,
      "/m13": 1,
+     "/m23": 1,
+     "/m24": 1,
+     "/m14": 1,
      "/m25": 1,
      "/m26": 1,
-     "/m14": 1,
+     "/m8": 1,
      "/m27": 1,
      "/m28": 1,
      "/m29": 1,
      "/m30": 1,
      "/m31": 1,
      "/m32": 1,
-     "/m34": 1,
      "/m33": 1,
      "/m35": 1,
-     "/m37": 1,
+     "/m34": 1,
      "/m36": 1,
+     "/m37": 1,
      "/m38": 1,
      "/m39": 1
     },
@@ -5837,7 +5772,7 @@
      },
      {
       "response": "downloadProgress",
-      "percent": 61
+      "percent": 62
      },
      {
       "response": "downloadProgress",
@@ -5845,7 +5780,7 @@
      },
      {
       "response": "downloadProgress",
-      "percent": 68
+      "percent": 69
      },
      {
       "response": "downloadProgress",
@@ -5865,7 +5800,7 @@
      },
      {
       "response": "downloadProgress",
-      "percent": 97
+      "percent": 94
      },
      {
       "response": "downloadProgress",
@@ -5875,7 +5810,6 @@
       "response": "downloadComplete"
      }
     ],
-    "sleeps": 0,
     "requests": {
      "/manifest.json": 1,
      "/v/1.20.1.json": 1,
@@ -5883,15 +5817,15 @@
      "/log/client-1.12.xml": 1,
      "/mods/vm": 1,
      "/client.jar": 1,
-     "/assets/25/25363e98eb50cc813f0d3eff743f34908419b557": 1,
+     "/assets/11/1142dfbf22bb034f48de9a8bfbd4b3582386aed7": 1,
      "/assets/e2/e2512172abf8cc9f67fdd49eb6cacf2df71bbad3": 1,
      "/mods/f1": 1,
-     "/assets/11/1142dfbf22bb034f48de9a8bfbd4b3582386aed7": 1,
+     "/assets/25/25363e98eb50cc813f0d3eff743f34908419b557": 1,
      "/lib/a/lib1/1/lib1-1.jar": 1,
      "/mods/net.minecraftforge%3Aforge%3A1.20.1-47.2.0": 1,
      "/lib/e/nat64/1/nat64-1-natives-linux-64.jar": 1,
-     "/lib/d/nat/1/nat-1-natives-linux.jar": 1,
-     "/mods/g%3Alib%3A1": 1
+     "/mods/g%3Alib%3A1": 1,
+     "/lib/d/nat/1/nat-1-natives-linux.jar": 1
     },
     "files": {
      "common/assets/indexes/12.json": "{\"objects\":{\"icons/a.png\":{\"hash\":\"e2512172abf8cc9f67fdd49eb6cacf2df71bbad3\",\"size\":4},\"sounds/b.ogg\":{\"hash\":\"25363e98eb50cc813f0d3eff743f34908419b557\",\"size\":6},\"lang/c.json\":{\"hash\":\"1142dfbf22bb034f48de9a8bfbd4b3582386aed7\",\"size\":7}}}",
@@ -6131,7 +6065,6 @@
       "response": "downloadComplete"
      }
     ],
-    "sleeps": 0,
     "requests": {
      "/manifest.json": 1
     },
@@ -6346,7 +6279,6 @@
       "invalidCount": 12
      }
     ],
-    "sleeps": 0,
     "requests": {
      "/manifest.json": 1,
      "/v/1.20.1.json": 1,
@@ -6530,7 +6462,6 @@
       "response": "downloadComplete"
      }
     ],
-    "sleeps": 0,
     "requests": {},
     "files": {
      "launcher/distribution.json": "{\"version\":\"1.0.0\",\"rss\":\"x\",\"servers\":[{\"id\":\"srv-1.20.1\",\"name\":\"S\",\"description\":\"d\",\"icon\":\"i\",\"version\":\"1.0.0\",\"address\":\"localhost:25565\",\"minecraftVersion\":\"1.20.1\",\"mainServer\":true,\"autoconnect\":false,\"modules\":[{\"id\":\"net.minecraftforge:forge:1.20.1-47.2.0\",\"name\":\"net.minecraftforge:forge:1.20.1-47.2.0\",\"type\":\"ForgeHosted\",\"artifact\":{\"size\":5,\"MD5\":\"373eec3a38a08ce26a2005b4f767a02e\",\"url\":\"{base}/mods/net.minecraftforge%3Aforge%3A1.20.1-47.2.0\"},\"subModules\":[{\"id\":\"1.20.1-forge-47.2.0\",\"name\":\"vm\",\"type\":\"VersionManifest\",\"artifact\":{\"size\":44,\"MD5\":\"6fd5c303e6d01d58a40c2b8e93e34c6a\",\"url\":\"{base}/mods/vm\"}}]},{\"id\":\"g:lib:1\",\"name\":\"g:lib:1\",\"type\":\"Library\",\"artifact\":{\"size\":3,\"MD5\":\"476cc63d8fb2a5319b2594ef984f0254\",\"url\":\"{base}/mods/g%3Alib%3A1\"}},{\"id\":\"f1\",\"name\":\"f1\",\"type\":\"File\",\"artifact\":{\"size\":4,\"MD5\":\"9fc5887c030f7a3e19821ebec457e719\",\"url\":\"{base}/mods/f1\",\"path\":\"config/f1.txt\"}}]}]}"
@@ -6746,33 +6677,9 @@
       "errorMessage": "Response code 404 (Not Found)"
      }
     ],
-    "sleeps": 0,
-    "requests": {
-     "/manifest.json": 1,
-     "/v/1.20.1.json": 1,
-     "/idx/12.json": 1,
-     "/log/client-1.12.xml": 1,
-     "/mods/vm": 1,
-     "/client.jar": 1,
-     "/assets/e2/e2512172abf8cc9f67fdd49eb6cacf2df71bbad3": 1,
-     "/assets/25/25363e98eb50cc813f0d3eff743f34908419b557": 1,
-     "/mods/f1": 1,
-     "/assets/11/1142dfbf22bb034f48de9a8bfbd4b3582386aed7": 1
-    },
-    "files": {
-     "common/assets/indexes/12.json": "{\"objects\":{\"icons/a.png\":{\"hash\":\"e2512172abf8cc9f67fdd49eb6cacf2df71bbad3\",\"size\":4},\"sounds/b.ogg\":{\"hash\":\"25363e98eb50cc813f0d3eff743f34908419b557\",\"size\":6},\"lang/c.json\":{\"hash\":\"1142dfbf22bb034f48de9a8bfbd4b3582386aed7\",\"size\":7}}}",
-     "common/assets/log_configs/client-1.12.xml": "<Configuration/>",
-     "common/assets/objects/11/1142dfbf22bb034f48de9a8bfbd4b3582386aed7": "",
-     "common/assets/objects/25/25363e98eb50cc813f0d3eff743f34908419b557": "",
-     "common/assets/objects/e2/e2512172abf8cc9f67fdd49eb6cacf2df71bbad3": "AAAA",
-     "common/libraries/e/nat64/1/nat64-1-natives-linux-64.jar": "",
-     "common/libraries/net/minecraftforge/forge/1.20.1-47.2.0/forge-1.20.1-47.2.0.jar": "",
-     "common/versions/1.20.1-forge-47.2.0/1.20.1-forge-47.2.0.json": "{\"id\":\"1.20.1-forge-47.2.0\",\"mainClass\":\"x\"}",
-     "common/versions/1.20.1/1.20.1.jar": "jar-client",
-     "common/versions/1.20.1/1.20.1.json": "{\"id\":\"1.20.1\",\"assetIndex\":{\"id\":\"12\",\"sha1\":\"8a56a9daae044bb0a0cd108776274594d31dffcd\",\"size\":239,\"totalSize\":1,\"url\":\"{base}/idx/12.json\"},\"downloads\":{\"client\":{\"sha1\":\"f133c15b2db34dd8cc7ad324751e0aa86cf5e2f4\",\"size\":10,\"url\":\"{base}/client.jar\"}},\"libraries\":[{\"name\":\"a:lib1:1\",\"downloads\":{\"artifact\":{\"path\":\"a/lib1/1/lib1-1.jar\",\"sha1\":\"2ac5021d8641c7ff75ff78f121b60ad8b1402231\",\"size\":8,\"url\":\"{base}/lib/a/lib1/1/lib1-1.jar\"}}},{\"name\":\"b:win:1\",\"rules\":[{\"action\":\"allow\",\"os\":{\"name\":\"windows\"}}],\"downloads\":{\"artifact\":{\"path\":\"b/win/1/win-1.jar\",\"sha1\":\"dc984f7cef20b51f4ea0b54e0a9d1a6ff0f36e6c\",\"size\":7,\"url\":\"{base}/lib/b/win/1/win-1.jar\"}}},{\"name\":\"c:nolinux:1\",\"rules\":[{\"action\":\"disallow\",\"os\":{\"name\":\"linux\"}}],\"downloads\":{\"artifact\":{\"path\":\"c/nolinux/1/nolinux-1.jar\",\"sha1\":\"27e2a8c750b7e3366a73f87aa89375506fa717dd\",\"size\":11,\"url\":\"{base}/lib/c/nolinux/1/nolinux-1.jar\"}}},{\"name\":\"d:nat:1\",\"natives\":{\"linux\":\"natives-linux\",\"windows\":\"natives-windows\"},\"downloads\":{\"classifiers\":{\"natives-linux\":{\"path\":\"d/nat/1/nat-1-natives-linux.jar\",\"sha1\":\"1e92803b38c1bca5284bf09971a981be0a2fa093\",\"size\":7,\"url\":\"{base}/lib/d/nat/1/nat-1-natives-linux.jar\"}}}},{\"name\":\"e:nat64:1\",\"natives\":{\"linux\":\"natives-linux-${arch}\"},\"downloads\":{\"classifiers\":{\"natives-linux-64\":{\"path\":\"e/nat64/1/nat64-1-natives-linux-64.jar\",\"sha1\":\"e2beb13f4092dc26c268abad7f3ac13903fe7dcb\",\"size\":9,\"url\":\"{base}/lib/e/nat64/1/nat64-1-natives-linux-64.jar\"}}}},{\"name\":\"f:osx:1\",\"natives\":{\"osx\":\"natives-osx\"},\"downloads\":{\"classifiers\":{\"natives-osx\":{\"path\":\"f/osx/1/osx-1.jar\",\"sha1\":\"97c6dc8447508e03e8a7e4cd3263c11934179766\",\"size\":7,\"url\":\"{base}/lib/f/osx/1/osx-1.jar\"}}}}],\"logging\":{\"client\":{\"file\":{\"id\":\"client-1.12.xml\",\"sha1\":\"d47f0f4efcaf988463eedca71720263288fb6cc2\",\"size\":16,\"url\":\"{base}/log/client-1.12.xml\"}}}}",
-     "instances/srv-1.20.1/config/f1.txt": "",
-     "launcher/distribution.json": "{\"version\":\"1.0.0\",\"rss\":\"x\",\"servers\":[{\"id\":\"srv-1.20.1\",\"name\":\"S\",\"description\":\"d\",\"icon\":\"i\",\"version\":\"1.0.0\",\"address\":\"localhost:25565\",\"minecraftVersion\":\"1.20.1\",\"mainServer\":true,\"autoconnect\":false,\"modules\":[{\"id\":\"net.minecraftforge:forge:1.20.1-47.2.0\",\"name\":\"net.minecraftforge:forge:1.20.1-47.2.0\",\"type\":\"ForgeHosted\",\"artifact\":{\"size\":5,\"MD5\":\"373eec3a38a08ce26a2005b4f767a02e\",\"url\":\"{base}/mods/net.minecraftforge%3Aforge%3A1.20.1-47.2.0\"},\"subModules\":[{\"id\":\"1.20.1-forge-47.2.0\",\"name\":\"vm\",\"type\":\"VersionManifest\",\"artifact\":{\"size\":44,\"MD5\":\"6fd5c303e6d01d58a40c2b8e93e34c6a\",\"url\":\"{base}/mods/vm\"}}]},{\"id\":\"g:lib:1\",\"name\":\"g:lib:1\",\"type\":\"Library\",\"artifact\":{\"size\":3,\"MD5\":\"476cc63d8fb2a5319b2594ef984f0254\",\"url\":\"{base}/mods/g%3Alib%3A1\"}},{\"id\":\"f1\",\"name\":\"f1\",\"type\":\"File\",\"artifact\":{\"size\":4,\"MD5\":\"9fc5887c030f7a3e19821ebec457e719\",\"url\":\"{base}/mods/f1\",\"path\":\"config/f1.txt\"}}]}]}"
-    }
+    "skipFiles": true,
+    "requests": null,
+    "files": null
    }
   },
   {
@@ -6939,14 +6846,6 @@
    "out": {
     "messages": [
      {
-      "response": "downloadProgress",
-      "percent": 63
-     },
-     {
-      "response": "downloadProgress",
-      "percent": 69
-     },
-     {
       "response": "validateProgress",
       "percent": 20
      },
@@ -6988,7 +6887,7 @@
      },
      {
       "response": "downloadProgress",
-      "percent": 66
+      "percent": 64
      },
      {
       "response": "downloadProgress",
@@ -7013,38 +6912,9 @@
       "errorMessage": "connect ECONNREFUSED 127.0.0.1:1"
      }
     ],
-    "sleeps": 80,
-    "requests": {
-     "/manifest.json": 1,
-     "/v/1.20.1.json": 1,
-     "/idx/12.json": 1,
-     "/log/client-1.12.xml": 1,
-     "/mods/vm": 1,
-     "/client.jar": 1,
-     "/mods/f1": 1,
-     "/lib/a/lib1/1/lib1-1.jar": 1,
-     "/mods/net.minecraftforge%3Aforge%3A1.20.1-47.2.0": 1,
-     "/lib/d/nat/1/nat-1-natives-linux.jar": 1,
-     "/mods/g%3Alib%3A1": 1,
-     "/lib/e/nat64/1/nat64-1-natives-linux-64.jar": 1
-    },
-    "files": {
-     "common/assets/indexes/12.json": "{\"objects\":{\"icons/a.png\":{\"hash\":\"e2512172abf8cc9f67fdd49eb6cacf2df71bbad3\",\"size\":4},\"sounds/b.ogg\":{\"hash\":\"25363e98eb50cc813f0d3eff743f34908419b557\",\"size\":6},\"lang/c.json\":{\"hash\":\"1142dfbf22bb034f48de9a8bfbd4b3582386aed7\",\"size\":7}}}",
-     "common/assets/log_configs/client-1.12.xml": "<Configuration/>",
-     "common/assets/objects/11/1142dfbf22bb034f48de9a8bfbd4b3582386aed7": "",
-     "common/assets/objects/25/25363e98eb50cc813f0d3eff743f34908419b557": "",
-     "common/assets/objects/e2/e2512172abf8cc9f67fdd49eb6cacf2df71bbad3": "",
-     "common/libraries/a/lib1/1/lib1-1.jar": "jar-lib1",
-     "common/libraries/d/nat/1/nat-1-natives-linux.jar": "jar-nat",
-     "common/libraries/e/nat64/1/nat64-1-natives-linux-64.jar": "jar-nat64",
-     "common/libraries/g/lib/1/lib-1.jar": "LIB",
-     "common/libraries/net/minecraftforge/forge/1.20.1-47.2.0/forge-1.20.1-47.2.0.jar": "FORGE",
-     "common/versions/1.20.1-forge-47.2.0/1.20.1-forge-47.2.0.json": "{\"id\":\"1.20.1-forge-47.2.0\",\"mainClass\":\"x\"}",
-     "common/versions/1.20.1/1.20.1.jar": "jar-client",
-     "common/versions/1.20.1/1.20.1.json": "{\"id\":\"1.20.1\",\"assetIndex\":{\"id\":\"12\",\"sha1\":\"8a56a9daae044bb0a0cd108776274594d31dffcd\",\"size\":239,\"totalSize\":1,\"url\":\"{base}/idx/12.json\"},\"downloads\":{\"client\":{\"sha1\":\"f133c15b2db34dd8cc7ad324751e0aa86cf5e2f4\",\"size\":10,\"url\":\"{base}/client.jar\"}},\"libraries\":[{\"name\":\"a:lib1:1\",\"downloads\":{\"artifact\":{\"path\":\"a/lib1/1/lib1-1.jar\",\"sha1\":\"2ac5021d8641c7ff75ff78f121b60ad8b1402231\",\"size\":8,\"url\":\"{base}/lib/a/lib1/1/lib1-1.jar\"}}},{\"name\":\"b:win:1\",\"rules\":[{\"action\":\"allow\",\"os\":{\"name\":\"windows\"}}],\"downloads\":{\"artifact\":{\"path\":\"b/win/1/win-1.jar\",\"sha1\":\"dc984f7cef20b51f4ea0b54e0a9d1a6ff0f36e6c\",\"size\":7,\"url\":\"{base}/lib/b/win/1/win-1.jar\"}}},{\"name\":\"c:nolinux:1\",\"rules\":[{\"action\":\"disallow\",\"os\":{\"name\":\"linux\"}}],\"downloads\":{\"artifact\":{\"path\":\"c/nolinux/1/nolinux-1.jar\",\"sha1\":\"27e2a8c750b7e3366a73f87aa89375506fa717dd\",\"size\":11,\"url\":\"{base}/lib/c/nolinux/1/nolinux-1.jar\"}}},{\"name\":\"d:nat:1\",\"natives\":{\"linux\":\"natives-linux\",\"windows\":\"natives-windows\"},\"downloads\":{\"classifiers\":{\"natives-linux\":{\"path\":\"d/nat/1/nat-1-natives-linux.jar\",\"sha1\":\"1e92803b38c1bca5284bf09971a981be0a2fa093\",\"size\":7,\"url\":\"{base}/lib/d/nat/1/nat-1-natives-linux.jar\"}}}},{\"name\":\"e:nat64:1\",\"natives\":{\"linux\":\"natives-linux-${arch}\"},\"downloads\":{\"classifiers\":{\"natives-linux-64\":{\"path\":\"e/nat64/1/nat64-1-natives-linux-64.jar\",\"sha1\":\"e2beb13f4092dc26c268abad7f3ac13903fe7dcb\",\"size\":9,\"url\":\"{base}/lib/e/nat64/1/nat64-1-natives-linux-64.jar\"}}}},{\"name\":\"f:osx:1\",\"natives\":{\"osx\":\"natives-osx\"},\"downloads\":{\"classifiers\":{\"natives-osx\":{\"path\":\"f/osx/1/osx-1.jar\",\"sha1\":\"97c6dc8447508e03e8a7e4cd3263c11934179766\",\"size\":7,\"url\":\"{base}/lib/f/osx/1/osx-1.jar\"}}}}],\"logging\":{\"client\":{\"file\":{\"id\":\"client-1.12.xml\",\"sha1\":\"d47f0f4efcaf988463eedca71720263288fb6cc2\",\"size\":16,\"url\":\"{base}/log/client-1.12.xml\"}}}}",
-     "instances/srv-1.20.1/config/f1.txt": "FILE",
-     "launcher/distribution.json": "{\"version\":\"1.0.0\",\"rss\":\"x\",\"servers\":[{\"id\":\"srv-1.20.1\",\"name\":\"S\",\"description\":\"d\",\"icon\":\"i\",\"version\":\"1.0.0\",\"address\":\"localhost:25565\",\"minecraftVersion\":\"1.20.1\",\"mainServer\":true,\"autoconnect\":false,\"modules\":[{\"id\":\"net.minecraftforge:forge:1.20.1-47.2.0\",\"name\":\"net.minecraftforge:forge:1.20.1-47.2.0\",\"type\":\"ForgeHosted\",\"artifact\":{\"size\":5,\"MD5\":\"373eec3a38a08ce26a2005b4f767a02e\",\"url\":\"{base}/mods/net.minecraftforge%3Aforge%3A1.20.1-47.2.0\"},\"subModules\":[{\"id\":\"1.20.1-forge-47.2.0\",\"name\":\"vm\",\"type\":\"VersionManifest\",\"artifact\":{\"size\":44,\"MD5\":\"6fd5c303e6d01d58a40c2b8e93e34c6a\",\"url\":\"{base}/mods/vm\"}}]},{\"id\":\"g:lib:1\",\"name\":\"g:lib:1\",\"type\":\"Library\",\"artifact\":{\"size\":3,\"MD5\":\"476cc63d8fb2a5319b2594ef984f0254\",\"url\":\"{base}/mods/g%3Alib%3A1\"}},{\"id\":\"f1\",\"name\":\"f1\",\"type\":\"File\",\"artifact\":{\"size\":4,\"MD5\":\"9fc5887c030f7a3e19821ebec457e719\",\"url\":\"{base}/mods/f1\",\"path\":\"config/f1.txt\"}}]}]}"
-    }
+    "skipFiles": true,
+    "requests": null,
+    "files": null
    }
   },
   {
@@ -7161,9 +7031,9 @@
       "errorMessage": "FATAL: Unable to load distribution from local disk."
      }
     ],
-    "sleeps": 0,
-    "requests": {},
-    "files": {}
+    "skipFiles": true,
+    "requests": null,
+    "files": null
    }
   },
   {
@@ -7341,11 +7211,9 @@
       "errorMessage": "Cannot read properties of null (reading 'rawServer')"
      }
     ],
-    "sleeps": 0,
-    "requests": {},
-    "files": {
-     "launcher/distribution.json": "{\"version\":\"1.0.0\",\"rss\":\"x\",\"servers\":[{\"id\":\"srv-1.20.1\",\"name\":\"S\",\"description\":\"d\",\"icon\":\"i\",\"version\":\"1.0.0\",\"address\":\"localhost:25565\",\"minecraftVersion\":\"1.20.1\",\"mainServer\":true,\"autoconnect\":false,\"modules\":[{\"id\":\"net.minecraftforge:forge:1.20.1-47.2.0\",\"name\":\"net.minecraftforge:forge:1.20.1-47.2.0\",\"type\":\"ForgeHosted\",\"artifact\":{\"size\":5,\"MD5\":\"373eec3a38a08ce26a2005b4f767a02e\",\"url\":\"{base}/mods/net.minecraftforge%3Aforge%3A1.20.1-47.2.0\"},\"subModules\":[{\"id\":\"1.20.1-forge-47.2.0\",\"name\":\"vm\",\"type\":\"VersionManifest\",\"artifact\":{\"size\":44,\"MD5\":\"6fd5c303e6d01d58a40c2b8e93e34c6a\",\"url\":\"{base}/mods/vm\"}}]},{\"id\":\"g:lib:1\",\"name\":\"g:lib:1\",\"type\":\"Library\",\"artifact\":{\"size\":3,\"MD5\":\"476cc63d8fb2a5319b2594ef984f0254\",\"url\":\"{base}/mods/g%3Alib%3A1\"}},{\"id\":\"f1\",\"name\":\"f1\",\"type\":\"File\",\"artifact\":{\"size\":4,\"MD5\":\"9fc5887c030f7a3e19821ebec457e719\",\"url\":\"{base}/mods/f1\",\"path\":\"config/f1.txt\"}}]}]}"
-    }
+    "skipFiles": true,
+    "requests": null,
+    "files": null
    }
   },
   {
@@ -7566,7 +7434,7 @@
      },
      {
       "response": "downloadProgress",
-      "percent": 60
+      "percent": 61
      },
      {
       "response": "downloadProgress",
@@ -7574,7 +7442,7 @@
      },
      {
       "response": "downloadProgress",
-      "percent": 68
+      "percent": 70
      },
      {
       "response": "downloadProgress",
@@ -7582,11 +7450,11 @@
      },
      {
       "response": "downloadProgress",
-      "percent": 81
+      "percent": 80
      },
      {
       "response": "downloadProgress",
-      "percent": 85
+      "percent": 84
      },
      {
       "response": "downloadProgress",
@@ -7594,7 +7462,7 @@
      },
      {
       "response": "downloadProgress",
-      "percent": 97
+      "percent": 94
      },
      {
       "response": "downloadProgress",
@@ -7604,21 +7472,20 @@
       "response": "downloadComplete"
      }
     ],
-    "sleeps": 0,
     "requests": {
      "/manifest.json": 1,
      "/log/client-1.12.xml": 1,
      "/mods/vm": 1,
      "/client.jar": 1,
-     "/assets/e2/e2512172abf8cc9f67fdd49eb6cacf2df71bbad3": 1,
      "/assets/25/25363e98eb50cc813f0d3eff743f34908419b557": 1,
-     "/mods/f1": 1,
+     "/assets/e2/e2512172abf8cc9f67fdd49eb6cacf2df71bbad3": 1,
      "/assets/11/1142dfbf22bb034f48de9a8bfbd4b3582386aed7": 1,
-     "/lib/e/nat64/1/nat64-1-natives-linux-64.jar": 1,
-     "/mods/net.minecraftforge%3Aforge%3A1.20.1-47.2.0": 1,
+     "/mods/f1": 1,
      "/lib/a/lib1/1/lib1-1.jar": 1,
-     "/lib/d/nat/1/nat-1-natives-linux.jar": 1,
-     "/mods/g%3Alib%3A1": 1
+     "/mods/net.minecraftforge%3Aforge%3A1.20.1-47.2.0": 1,
+     "/lib/e/nat64/1/nat64-1-natives-linux-64.jar": 1,
+     "/mods/g%3Alib%3A1": 1,
+     "/lib/d/nat/1/nat-1-natives-linux.jar": 1
     },
     "files": {
      "common/assets/indexes/12.json": "{\"objects\":{\"icons/a.png\":{\"hash\":\"e2512172abf8cc9f67fdd49eb6cacf2df71bbad3\",\"size\":4},\"sounds/b.ogg\":{\"hash\":\"25363e98eb50cc813f0d3eff743f34908419b557\",\"size\":6},\"lang/c.json\":{\"hash\":\"1142dfbf22bb034f48de9a8bfbd4b3582386aed7\",\"size\":7}}}",
@@ -7845,7 +7712,7 @@
      },
      {
       "response": "downloadProgress",
-      "percent": 77
+      "percent": 75
      },
      {
       "response": "downloadProgress",
@@ -7861,7 +7728,7 @@
      },
      {
       "response": "downloadProgress",
-      "percent": 93
+      "percent": 95
      },
      {
       "response": "downloadProgress",
@@ -7883,7 +7750,6 @@
       "response": "downloadComplete"
      }
     ],
-    "sleeps": 0,
     "requests": {
      "/manifest.json": 1,
      "/v/1.20.1.json": 1,
@@ -7891,12 +7757,12 @@
      "/log/client-1.12.xml": 1,
      "/mods/vm": 1,
      "/client.jar": 1,
-     "/assets/25/25363e98eb50cc813f0d3eff743f34908419b557": 1,
      "/assets/e2/e2512172abf8cc9f67fdd49eb6cacf2df71bbad3": 1,
+     "/assets/25/25363e98eb50cc813f0d3eff743f34908419b557": 1,
      "/assets/11/1142dfbf22bb034f48de9a8bfbd4b3582386aed7": 1,
      "/mods/f1": 1,
-     "/mods/net.minecraftforge%3Aforge%3A1.20.1-47.2.0": 1,
      "/lib/a/lib1/1/lib1-1.jar": 1,
+     "/mods/net.minecraftforge%3Aforge%3A1.20.1-47.2.0": 1,
      "/lib/d/nat/1/nat-1-natives-linux.jar": 1,
      "/lib/e/nat64/1/nat64-1-natives-linux-64.jar": 1,
      "/mods/g%3Alib%3A1": 1
@@ -8093,7 +7959,7 @@
      },
      {
       "response": "downloadProgress",
-      "percent": 55
+      "percent": 52
      },
      {
       "response": "downloadProgress",
@@ -8101,11 +7967,11 @@
      },
      {
       "response": "downloadProgress",
-      "percent": 71
+      "percent": 72
      },
      {
       "response": "downloadProgress",
-      "percent": 84
+      "percent": 85
      },
      {
       "response": "downloadProgress",
@@ -8122,35 +7988,9 @@
       "errorMessage": "No mod loader found!"
      }
     ],
-    "sleeps": 0,
-    "requests": {
-     "/manifest.json": 1,
-     "/v/1.20.1.json": 1,
-     "/idx/12.json": 1,
-     "/log/client-1.12.xml": 1,
-     "/client.jar": 1,
-     "/assets/11/1142dfbf22bb034f48de9a8bfbd4b3582386aed7": 1,
-     "/assets/25/25363e98eb50cc813f0d3eff743f34908419b557": 1,
-     "/assets/e2/e2512172abf8cc9f67fdd49eb6cacf2df71bbad3": 1,
-     "/lib/d/nat/1/nat-1-natives-linux.jar": 1,
-     "/lib/e/nat64/1/nat64-1-natives-linux-64.jar": 1,
-     "/lib/a/lib1/1/lib1-1.jar": 1,
-     "/mods/g%3Alib%3A1": 1
-    },
-    "files": {
-     "common/assets/indexes/12.json": "{\"objects\":{\"icons/a.png\":{\"hash\":\"e2512172abf8cc9f67fdd49eb6cacf2df71bbad3\",\"size\":4},\"sounds/b.ogg\":{\"hash\":\"25363e98eb50cc813f0d3eff743f34908419b557\",\"size\":6},\"lang/c.json\":{\"hash\":\"1142dfbf22bb034f48de9a8bfbd4b3582386aed7\",\"size\":7}}}",
-     "common/assets/log_configs/client-1.12.xml": "<Configuration/>",
-     "common/assets/objects/11/1142dfbf22bb034f48de9a8bfbd4b3582386aed7": "{\"c\":1}",
-     "common/assets/objects/25/25363e98eb50cc813f0d3eff743f34908419b557": "BBBBBB",
-     "common/assets/objects/e2/e2512172abf8cc9f67fdd49eb6cacf2df71bbad3": "AAAA",
-     "common/libraries/a/lib1/1/lib1-1.jar": "jar-lib1",
-     "common/libraries/d/nat/1/nat-1-natives-linux.jar": "jar-nat",
-     "common/libraries/e/nat64/1/nat64-1-natives-linux-64.jar": "jar-nat64",
-     "common/libraries/g/lib/1/lib-1.jar": "LIB",
-     "common/versions/1.20.1/1.20.1.jar": "jar-client",
-     "common/versions/1.20.1/1.20.1.json": "{\"id\":\"1.20.1\",\"assetIndex\":{\"id\":\"12\",\"sha1\":\"8a56a9daae044bb0a0cd108776274594d31dffcd\",\"size\":239,\"totalSize\":1,\"url\":\"{base}/idx/12.json\"},\"downloads\":{\"client\":{\"sha1\":\"f133c15b2db34dd8cc7ad324751e0aa86cf5e2f4\",\"size\":10,\"url\":\"{base}/client.jar\"}},\"libraries\":[{\"name\":\"a:lib1:1\",\"downloads\":{\"artifact\":{\"path\":\"a/lib1/1/lib1-1.jar\",\"sha1\":\"2ac5021d8641c7ff75ff78f121b60ad8b1402231\",\"size\":8,\"url\":\"{base}/lib/a/lib1/1/lib1-1.jar\"}}},{\"name\":\"b:win:1\",\"rules\":[{\"action\":\"allow\",\"os\":{\"name\":\"windows\"}}],\"downloads\":{\"artifact\":{\"path\":\"b/win/1/win-1.jar\",\"sha1\":\"dc984f7cef20b51f4ea0b54e0a9d1a6ff0f36e6c\",\"size\":7,\"url\":\"{base}/lib/b/win/1/win-1.jar\"}}},{\"name\":\"c:nolinux:1\",\"rules\":[{\"action\":\"disallow\",\"os\":{\"name\":\"linux\"}}],\"downloads\":{\"artifact\":{\"path\":\"c/nolinux/1/nolinux-1.jar\",\"sha1\":\"27e2a8c750b7e3366a73f87aa89375506fa717dd\",\"size\":11,\"url\":\"{base}/lib/c/nolinux/1/nolinux-1.jar\"}}},{\"name\":\"d:nat:1\",\"natives\":{\"linux\":\"natives-linux\",\"windows\":\"natives-windows\"},\"downloads\":{\"classifiers\":{\"natives-linux\":{\"path\":\"d/nat/1/nat-1-natives-linux.jar\",\"sha1\":\"1e92803b38c1bca5284bf09971a981be0a2fa093\",\"size\":7,\"url\":\"{base}/lib/d/nat/1/nat-1-natives-linux.jar\"}}}},{\"name\":\"e:nat64:1\",\"natives\":{\"linux\":\"natives-linux-${arch}\"},\"downloads\":{\"classifiers\":{\"natives-linux-64\":{\"path\":\"e/nat64/1/nat64-1-natives-linux-64.jar\",\"sha1\":\"e2beb13f4092dc26c268abad7f3ac13903fe7dcb\",\"size\":9,\"url\":\"{base}/lib/e/nat64/1/nat64-1-natives-linux-64.jar\"}}}},{\"name\":\"f:osx:1\",\"natives\":{\"osx\":\"natives-osx\"},\"downloads\":{\"classifiers\":{\"natives-osx\":{\"path\":\"f/osx/1/osx-1.jar\",\"sha1\":\"97c6dc8447508e03e8a7e4cd3263c11934179766\",\"size\":7,\"url\":\"{base}/lib/f/osx/1/osx-1.jar\"}}}}],\"logging\":{\"client\":{\"file\":{\"id\":\"client-1.12.xml\",\"sha1\":\"d47f0f4efcaf988463eedca71720263288fb6cc2\",\"size\":16,\"url\":\"{base}/log/client-1.12.xml\"}}}}",
-     "launcher/distribution.json": "{\"version\":\"1.0.0\",\"rss\":\"x\",\"servers\":[{\"id\":\"srv-1.20.1\",\"name\":\"S\",\"description\":\"d\",\"icon\":\"i\",\"version\":\"1.0.0\",\"address\":\"localhost:25565\",\"minecraftVersion\":\"1.20.1\",\"mainServer\":true,\"autoconnect\":false,\"modules\":[{\"id\":\"g:lib:1\",\"name\":\"g:lib:1\",\"type\":\"Library\",\"artifact\":{\"size\":3,\"MD5\":\"476cc63d8fb2a5319b2594ef984f0254\",\"url\":\"{base}/mods/g%3Alib%3A1\"}}]}]}"
-    }
+    "skipFiles": true,
+    "requests": null,
+    "files": null
    }
   }
  ]

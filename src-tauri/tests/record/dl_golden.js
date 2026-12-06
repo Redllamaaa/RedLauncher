@@ -17,6 +17,9 @@ const { FullRepairReceiver } = require(D + '/dl/receivers/FullRepairReceiver')
 const { validateLocalFile } = require(D + '/common/util/FileUtils')
 const { HeliosDistribution } = require(D + '/common/distribution/DistributionFactory')
 
+// Downloads that outlive a failed queue reject later: the original only logs those (ReceiverExecutor).
+process.on('unhandledRejection', () => {})
+
 let sleeps = 0
 NodeUtil.sleep = () => { sleeps++; return Promise.resolve() } // the download retry wait
 
@@ -306,7 +309,6 @@ async function runKind(s, c) {
     if (s.distro) fs.writeFileSync(path.join(c.launcher, 'distribution.json'), JSON.stringify(s.distro))
     const receiver = new FullRepairReceiver()
     r.messages = []
-    const send = process.send
     process.send = (m) => { r.messages.push(m) }
     try {
       for (const step of s.steps) {
@@ -321,7 +323,7 @@ async function runKind(s, c) {
           break // the executor process exits on the first error
         }
       }
-    } finally { process.send = send }
+    } finally { process.send = () => {} } // downloads that outlive a failed queue still report progress
     // The other downloads keep running after the first failure: their files are not deterministic.
     if (r.messages.some((m) => m.response === 'error')) r.skipFiles = true
   }
