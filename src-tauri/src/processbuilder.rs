@@ -508,6 +508,11 @@ impl<'a> Pb<'a> {
                 }
                 let artifact = at(at(lib, "downloads")?, "artifact")?;
                 self.extract_natives(text(at(artifact, "path")?)?, &excl(&["META-INF/", ".git", ".sha1"]), true)?;
+                // Deviation from the original: 26.x manifests put the natives in `${natives_directory}/<sub>` and the
+                // game unpacks them itself from the classpath (LWJGL: "add the JAR ... to the classpath").
+                if self.vanilla["arguments"].to_string().contains("${natives_directory}/") {
+                    libs.put(name.into(), path_join_all(&[&self.lib_path, text(at(artifact, "path")?)?]));
+                }
             } else {
                 let artifact = at(at(lib, "downloads")?, "artifact")?;
                 let id = &name[..name.rfind(':').unwrap_or(name.len())];
