@@ -7,7 +7,7 @@
 //! show) or `{ error: message }` (a rejected `Error`). The config lock is never held across a request.
 //! Differences: the original logs the whole authenticate response, tokens included, and so on error
 //! objects; nothing is logged here. A token missing from a server reply is stored as `null`, where JS
-//! left the key out.
+//! left the key out, except a Mojang refresh reply without one, which counts as a failed refresh.
 use crate::config::{self, ConfigManager};
 use crate::lang::Lang;
 use crate::{microsoft, mojangrest};
@@ -21,8 +21,8 @@ pub struct Env<'a> {
     pub mojang: &'a str,
     /// `AZURE_CLIENT_ID` from `ipcconstants.js`.
     pub client_id: &'a str,
-    /// `new Date().getTime()`.
-    pub now: f64,
+    /// `new Date().getTime()`, read when the original reads it.
+    pub now: &'a dyn Fn() -> f64,
 }
 
 enum Rej {
@@ -166,8 +166,10 @@ fn validate_mojang(e: &Env, cur: &Value) -> R<Option<bool>> {
             return Ok(Some(false));
         }
         let Some(uuid) = cur["uuid"].as_str() else { return type_error() };
+        // JS would store `undefined` (the key vanishes); a reply with no token is a failed refresh here.
+        let Some(token) = refreshed["data"].get("accessToken").filter(|t| !t.is_null()) else { return Ok(Some(false)) };
         with(e, |c| {
-            c.update_mojang_auth_account(uuid, field(&refreshed["data"], "accessToken"))?;
+            c.update_mojang_auth_account(uuid, token.clone())?;
             c.save()
         })?;
     }
@@ -216,6 +218,7 @@ fn flow(e: &Env, entry: Option<&Value>, mode: Mode) -> R<Flow> {
 
 fn add_microsoft_account(e: &Env, args: &[Value]) -> R {
     let f = flow(e, args.first(), Mode::Full)?;
+    let now = (e.now)(); // after the requests, as the original
     let (Some(id), Some(name)) = (f.mc_profile["id"].as_str(), f.mc_profile["name"].as_str()) else {
         return type_error();
     };
@@ -224,10 +227,10 @@ fn add_microsoft_account(e: &Env, args: &[Value]) -> R {
             id,
             field(&f.mc_token, "access_token"),
             name,
-            expiry(e.now, f.mc_token.get("expires_in")),
+            expiry(now, f.mc_token.get("expires_in")),
             field(&f.access_token, "access_token"),
             field(&f.access_token, "refresh_token"),
-            expiry(e.now, f.access_token.get("expires_in")),
+            expiry(now, f.access_token.get("expires_in")),
         )?;
         c.save()?;
         Ok(ret)
@@ -244,14 +247,15 @@ fn remove_microsoft_account(e: &Env, args: &[Value]) -> R {
 }
 
 fn validate_microsoft(e: &Env, cur: &Value) -> R<bool> {
-    if !(e.now >= to_num(cur.get("expiresAt"))) {
+    let now = (e.now)();
+    if !(now >= to_num(cur.get("expiresAt"))) {
         return Ok(true);
     }
     let Some(ms) = cur.get("microsoft").filter(|m| !m.is_null()) else { return type_error() };
-    let Some(uuid) = cur["uuid"].as_str() else { return type_error() };
     // Everything past here is the original's try/catch: any failure means "log in again".
     let refreshed = (|| -> R<()> {
-        if e.now >= to_num(ms.get("expires_at")) {
+        let Some(uuid) = cur["uuid"].as_str() else { return type_error() };
+        if now >= to_num(ms.get("expires_at")) {
             let r = flow(e, ms.get("refresh_token"), Mode::MsRefresh)?;
             with(e, |c| {
                 c.update_microsoft_auth_account(
@@ -259,8 +263,8 @@ fn validate_microsoft(e: &Env, cur: &Value) -> R<bool> {
                     field(&r.mc_token, "access_token"),
                     field(&r.access_token, "access_token"),
                     field(&r.access_token, "refresh_token"),
-                    expiry(e.now, r.access_token.get("expires_in")),
-                    expiry(e.now, r.mc_token.get("expires_in")),
+                    expiry(now, r.access_token.get("expires_in")),
+                    expiry(now, r.mc_token.get("expires_in")),
                 )?;
                 c.save()
             })
@@ -273,7 +277,7 @@ fn validate_microsoft(e: &Env, cur: &Value) -> R<bool> {
                     field(ms, "access_token"),
                     field(ms, "refresh_token"),
                     field(ms, "expires_at"),
-                    expiry(e.now, r.mc_token.get("expires_in")),
+                    expiry(now, r.mc_token.get("expires_in")),
                 )?;
                 c.save()
             })

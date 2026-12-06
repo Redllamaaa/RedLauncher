@@ -9,7 +9,6 @@ use std::{fs, path::Path, sync::Mutex};
 mod common;
 use common::serve;
 
-const ROOT: &str = "/tmp/rl_authmanager_golden";
 const NOW: f64 = 1700000000000.0; // the recorder's frozen `new Date()`
 const AZURE_CLIENT_ID: &str = "8cfd1566-d58e-4f37-a609-ef86fd2ab1a8"; // ipcconstants.js
 
@@ -17,6 +16,8 @@ const AZURE_CLIENT_ID: &str = "8cfd1566-d58e-4f37-a609-ef86fd2ab1a8"; // ipccons
 fn matches_node_authmanager() {
     let g: Vec<Value> = serde_json::from_str(include_str!("fixtures/authmanager_golden.json")).unwrap();
     let lang = Lang::setup().unwrap();
+    let root = std::env::temp_dir().join(format!("rl_authmanager_golden_{}", std::process::id()));
+    let root = root.to_str().unwrap();
     for sc in &g {
         let name = sc["name"].as_str().unwrap();
         let (port, seen) = serve(sc["responses"].as_array().unwrap().clone());
@@ -27,8 +28,8 @@ fn matches_node_authmanager() {
         } else {
             format!("http://127.0.0.1:{port}")
         };
-        let _ = fs::remove_dir_all(ROOT);
-        let (home, launcher) = (format!("{ROOT}/home"), format!("{ROOT}/launcher"));
+        let _ = fs::remove_dir_all(root);
+        let (home, launcher) = (format!("{root}/home"), format!("{root}/launcher"));
         fs::create_dir_all(&launcher).unwrap();
         let cfg_path = format!("{launcher}/config.json");
         fs::write(&cfg_path, sc["config"].to_string()).unwrap();
@@ -44,7 +45,7 @@ fn matches_node_authmanager() {
             retry_base_ms: 5,
         };
         let mojang = format!("{base}/auth");
-        let env = authmanager::Env { cfg: &cfg, lang: &lang, ms: &ms, mojang: &mojang, client_id: AZURE_CLIENT_ID, now: NOW };
+        let env = authmanager::Env { cfg: &cfg, lang: &lang, ms: &ms, mojang: &mojang, client_id: AZURE_CLIENT_ID, now: &|| NOW };
         for (i, call) in sc["calls"].as_array().unwrap().iter().enumerate() {
             let call = call.as_array().unwrap();
             let got = authmanager::call(&env, call[0].as_str().unwrap(), &call[1..]).unwrap().unwrap();
@@ -62,4 +63,5 @@ fn matches_node_authmanager() {
         assert_eq!(Value::Array(seen.lock().unwrap().clone()), sc["requests"], "{name}: requests");
         assert_eq!(fs::read_to_string(&cfg_path).unwrap(), sc["finalConfig"].as_str().unwrap(), "{name}: config on disk");
     }
+    let _ = fs::remove_dir_all(root);
 }
