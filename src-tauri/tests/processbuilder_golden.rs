@@ -57,7 +57,7 @@ fn input_of(s: &Value, d: &str) -> Value {
 #[test]
 fn spawns_and_reports_output_and_exit() {
     let fixture: Value = serde_json::from_str(include_str!("fixtures/processbuilder_golden.json")).unwrap();
-    let s = &fixture["scenarios"][9]; // forge 1.16.5 linux
+    let s = fixture["scenarios"].as_array().unwrap().iter().find(|s| s["name"] == "forge 1.16.5 linux").unwrap();
     let dir = std::env::temp_dir().join(format!("pbspawn-rs-{}", std::process::id()));
     let _ = fs::remove_dir_all(&dir);
     for (rel, spec) in s["files"].as_object().unwrap() {
@@ -69,10 +69,10 @@ fn spawns_and_reports_output_and_exit() {
     input["cfg"]["javaExecutable"] = json!("echo");
     input["cfg"]["tempNativeFolder"] = json!("pbspawn-natives");
     let st = processbuilder::State::default();
-    processbuilder::call(&st, "build", &[input], "linux", "x64", "").unwrap();
+    let id = processbuilder::call(&st, "build", &[input], "linux", "x64", "").unwrap().unwrap();
     let (mut out, mut code) = (String::new(), None);
     for _ in 0..100 {
-        for ev in processbuilder::call(&st, "drain", &[], "linux", "x64", "").unwrap().unwrap().as_array().unwrap() {
+        for ev in processbuilder::call(&st, "drain", &[id.clone()], "linux", "x64", "").unwrap().unwrap().as_array().unwrap() {
             if let Some(d) = ev["data"].as_str() {
                 assert_eq!(ev["stream"], "stdout");
                 out += d;
