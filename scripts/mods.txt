@@ -1,3 +1,3 @@
 # Modrinth slugs, one per line. Prefix with ? for an optional mod (players may disable it).
-# Required dependencies are added automatically. Regenerate: node scripts/gen-distribution.js
+# Required dependencies are added automatically. Regenerate: cargo run --example gen_distribution (from src-tauri)
 fabric-api
