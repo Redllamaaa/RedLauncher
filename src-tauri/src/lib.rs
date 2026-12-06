@@ -7,6 +7,7 @@ pub mod dropin;
 pub mod lang;
 pub mod java;
 pub mod maven;
+pub mod processbuilder;
 pub mod microsoft;
 pub mod mojangrest;
 pub mod msftwindow;
