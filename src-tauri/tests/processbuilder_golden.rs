@@ -38,6 +38,58 @@ fn sub(v: &Value, dir: &str) -> Value {
     serde_json::from_str(&v.to_string().replace("{dir}", dir)).unwrap()
 }
 
+fn input_of(s: &Value, d: &str) -> Value {
+    let (platform, arch) = (s["platform"].as_str().unwrap(), s["arch"].as_str().unwrap());
+    let (common, instances) = (format!("{d}/common"), format!("{d}/instances"));
+    let model = distribution::build(s["raw"].clone(), &common, &instances, platform, arch).unwrap();
+    let mut cfg = s["cfg"].clone();
+    cfg["commonDir"] = json!(common);
+    cfg["instanceDir"] = json!(instances);
+    json!({
+        "server": model["servers"][0], "vanillaManifest": s["vanilla"], "modManifest": s["modManifest"], "authUser": s["auth"],
+        "launcherVersion": s["launcherVersion"], "tempNativePath": sub(&s["tempNativePath"], d), "cfg": cfg,
+        "env": { "platform": platform, "arch": arch, "osRelease": s["osRelease"], "appJsDir": "{assets}/js" },
+    })
+}
+
+/// The spawn path: `echo` stands in for java and prints the arguments; its output and exit come back through `drain`.
+#[cfg(unix)]
+#[test]
+fn spawns_and_reports_output_and_exit() {
+    let fixture: Value = serde_json::from_str(include_str!("fixtures/processbuilder_golden.json")).unwrap();
+    let s = &fixture["scenarios"][9]; // forge 1.16.5 linux
+    let dir = std::env::temp_dir().join(format!("pbspawn-rs-{}", std::process::id()));
+    let _ = fs::remove_dir_all(&dir);
+    for (rel, spec) in s["files"].as_object().unwrap() {
+        let p = dir.join("common").join(rel);
+        fs::create_dir_all(p.parent().unwrap()).unwrap();
+        fs::write(&p, b64(spec["b64"].as_str().unwrap())).unwrap();
+    }
+    let mut input = input_of(s, dir.to_str().unwrap());
+    input["cfg"]["javaExecutable"] = json!("echo");
+    input["cfg"]["tempNativeFolder"] = json!("pbspawn-natives");
+    let st = processbuilder::State::default();
+    processbuilder::call(&st, "build", &[input], "linux", "x64", "").unwrap();
+    let (mut out, mut code) = (String::new(), None);
+    for _ in 0..100 {
+        for ev in processbuilder::call(&st, "drain", &[], "linux", "x64", "").unwrap().unwrap().as_array().unwrap() {
+            if let Some(d) = ev["data"].as_str() {
+                assert_eq!(ev["stream"], "stdout");
+                out += d;
+            } else {
+                code = Some(ev["close"].clone());
+            }
+        }
+        if code.is_some() {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(50));
+    }
+    assert_eq!(code, Some(json!(0)));
+    assert!(out.contains("cpw.mods.modlauncher.Launcher --username Steve"), "{out}");
+    let _ = fs::remove_dir_all(&dir);
+}
+
 #[test]
 fn replays_node_recording() {
     let fixture: Value = serde_json::from_str(include_str!("fixtures/processbuilder_golden.json")).unwrap();
@@ -51,17 +103,7 @@ fn replays_node_recording() {
             fs::create_dir_all(p.parent().unwrap()).unwrap();
             fs::write(&p, spec.as_str().map(|t| t.as_bytes().to_vec()).unwrap_or_else(|| b64(spec["b64"].as_str().unwrap()))).unwrap();
         }
-        let (platform, arch) = (s["platform"].as_str().unwrap(), s["arch"].as_str().unwrap());
-        let (common, instances) = (format!("{d}/common"), format!("{d}/instances"));
-        let model = distribution::build(s["raw"].clone(), &common, &instances, platform, arch).unwrap();
-        let mut cfg = s["cfg"].clone();
-        cfg["commonDir"] = json!(common);
-        cfg["instanceDir"] = json!(instances);
-        let input = json!({
-            "server": model["servers"][0], "vanillaManifest": s["vanilla"], "modManifest": s["modManifest"], "authUser": s["auth"],
-            "launcherVersion": s["launcherVersion"], "tempNativePath": sub(&s["tempNativePath"], d), "cfg": cfg,
-            "env": { "platform": platform, "arch": arch, "osRelease": s["osRelease"], "appJsDir": "{assets}/js" },
-        });
+        let input = input_of(s, d);
         let got = processbuilder::build(&input);
         let want = &s["expect"];
         if want["error"] == json!(true) {

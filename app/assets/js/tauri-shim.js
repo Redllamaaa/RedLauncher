@@ -255,6 +255,40 @@
     downloadFile: (url, path, onProgress) => withProgress(dlCall("downloadFile", url, path), (m) => onProgress && onProgress({ transferred: m.transferred })),
   };
 
+  // helios-core-free port of processbuilder.js (`processbuilder.rs`): Rust builds the arguments and
+  // spawns Java; the child below is fed by polling the output Rust queued.
+  const emitter = () => {
+    const l = {};
+    return {
+      on(e, f) { (l[e] ||= []).push(f); return this; },
+      removeListener(e, f) { l[e] = (l[e] || []).filter((x) => x !== f); return this; },
+      emit(e, ...a) { (l[e] || []).slice().forEach((f) => f(...a)); },
+    };
+  };
+  class ProcessBuilder {
+    constructor(server, vanillaManifest, modManifest, authUser, launcherVersion) { Object.assign(this, { server, vanillaManifest, modManifest, authUser, launcherVersion }); }
+    static getClasspathSeparator() { return window.process.platform === "win32" ? ";" : ":"; }
+    build() {
+      const id = this.server.rawServer.id, C = ConfigManager;
+      rpc("processbuilder", { op: "build", args: [{
+        server: this.server, vanillaManifest: this.vanillaManifest, modManifest: this.modManifest, authUser: this.authUser, launcherVersion: this.launcherVersion,
+        cfg: {
+          instanceDir: C.getInstanceDirectory(), commonDir: C.getCommonDirectory(), modConfig: C.getModConfiguration(id).mods, maxRAM: C.getMaxRAM(id), minRAM: C.getMinRAM(id), jvmOptions: C.getJVMOptions(id),
+          fullscreen: C.getFullscreen(), width: C.getGameWidth(), height: C.getGameHeight(), autoConnect: C.getAutoConnect(),
+          tempNativeFolder: C.getTempNativeFolder(), javaExecutable: C.getJavaExecutable(id), detached: C.getLaunchDetached(),
+        },
+      }] });
+      const child = Object.assign(emitter(), { stdout: emitter(), stderr: emitter() });
+      const timer = setInterval(async () => {
+        for (const ev of await rpcAsync("processbuilder", { op: "drain", args: [] })) {
+          if (ev.stream) child[ev.stream].emit("data", ev.data);
+          else { clearInterval(timer); child.emit("close", ev.close, null); }
+        }
+      }, 200);
+      return child;
+    }
+  }
+
   const heliosCommon = {
     validateLocalFile: (path, algo, hash) => dlCall("validateLocalFile", path, algo, hash ?? null),
     RestResponseStatus: { SUCCESS: 0, ERROR: 1 },
@@ -272,6 +306,7 @@
 
   const ported = {
     configmanager: ConfigManager,
+    processbuilder: ProcessBuilder,
     langloader: LangLoader,
     dropinmodutil: DropinModUtil,
     ipcconstants,

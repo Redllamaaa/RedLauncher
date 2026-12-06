@@ -579,3 +579,79 @@ fn module_libraries(mdl: &Module) -> R<Libs> {
     }
     Ok(libs)
 }
+
+// ---- spawning ----------------------------------------------------------------------------------
+
+/// The game process's output and exit, queued for the renderer (`drain`), like `dl::api::State`.
+// ponytail: one game process at a time, as in the launcher; a second launch shares the queue.
+#[derive(Default)]
+pub struct State {
+    queue: std::sync::Arc<std::sync::Mutex<Vec<Value>>>,
+}
+
+fn temp_native_path(folder: &str) -> String {
+    use sha1::{Digest, Sha1};
+    let seed = format!("{:?}{}", std::time::SystemTime::now(), std::process::id());
+    let hex: String = Sha1::digest(seed.as_bytes()).iter().take(16).map(|b| format!("{b:02x}")).collect();
+    path_join_all(&[&std::env::temp_dir().to_string_lossy(), folder, &hex])
+}
+
+/// `os.release()`; on Windows Node reports `10.0.<build>`.
+fn os_release(platform: &str) -> String {
+    let k = sysinfo::System::kernel_version().unwrap_or_default();
+    if platform == "win32" { format!("10.0.{k}") } else { k }
+}
+
+/// `build` (the renderer's `new ProcessBuilder(...).build()`): the input is the one of [`build`]
+/// plus `cfg.{tempNativeFolder, javaExecutable, detached}`; `env` and `tempNativePath` are filled here.
+/// `drain` returns the queued `{stream, data}` and `{close: code}` events.
+pub fn call(st: &State, op: &str, a: &[Value], platform: &str, arch: &str, app_js_dir: &str) -> R<Option<Value>> {
+    match op {
+        "drain" => Ok(Some(Value::Array(std::mem::take(&mut *st.queue.lock().map_err(|e| e.to_string())?)))),
+        "build" => {
+            let mut input = a.first().cloned().ok_or(TE)?;
+            input["tempNativePath"] = json!(temp_native_path(input["cfg"]["tempNativeFolder"].as_str().unwrap_or_default()));
+            input["env"] = json!({ "platform": platform, "arch": arch, "osRelease": os_release(platform), "appJsDir": app_js_dir });
+            let args = build(&input)?;
+            spawn(st, &input, &args).map(|_| None)
+        }
+        other => Err(format!("unknown processbuilder op {other}")),
+    }
+}
+
+fn spawn(st: &State, input: &Value, args: &Value) -> R<()> {
+    use std::process::{Command, Stdio};
+    let cfg = &input["cfg"];
+    let game_dir = path_join_all(&[cfg["instanceDir"].as_str().unwrap_or_default(), input["server"]["rawServer"]["id"].as_str().unwrap_or_default()]);
+    let mut cmd = Command::new(cfg["javaExecutable"].as_str().ok_or("No Java executable is configured for this server.")?);
+    cmd.args(args.as_array().into_iter().flatten().map(crate::config::js_to_string)).current_dir(game_dir).stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped());
+    if truthy(Some(&cfg["detached"])) {
+        #[cfg(unix)]
+        std::os::unix::process::CommandExt::process_group(&mut cmd, 0);
+        #[cfg(windows)]
+        std::os::windows::process::CommandExt::creation_flags(&mut cmd, 0x0000_0008); // DETACHED_PROCESS
+    }
+    let mut child = cmd.spawn().map_err(|e| e.to_string())?;
+    let pump = |mut r: Box<dyn Read + Send>, stream: &'static str| {
+        let q = st.queue.clone();
+        std::thread::spawn(move || {
+            let mut buf = [0u8; 8192];
+            while let Ok(n @ 1..) = r.read(&mut buf) {
+                if let Ok(mut q) = q.lock() {
+                    q.push(json!({ "stream": stream, "data": String::from_utf8_lossy(&buf[..n]) }));
+                }
+            }
+        })
+    };
+    let readers = [pump(Box::new(child.stdout.take().ok_or(TE)?), "stdout"), pump(Box::new(child.stderr.take().ok_or(TE)?), "stderr")];
+    let (q, temp) = (st.queue.clone(), input["tempNativePath"].as_str().unwrap_or_default().to_string());
+    std::thread::spawn(move || {
+        let code = child.wait().ok().and_then(|s| s.code());
+        readers.into_iter().for_each(|r| drop(r.join()));
+        let _ = fs::remove_dir_all(temp);
+        if let Ok(mut q) = q.lock() {
+            q.push(json!({ "close": code }));
+        }
+    });
+    Ok(())
+}
