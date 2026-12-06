@@ -57,7 +57,6 @@ for (const f of ["type", "java", "system"]) {
 // The app's own CommonJS modules that are not ported yet, wrapped as factories (no eval: the page
 // CSP forbids it). tauri-shim.js runs them on first require().
 const bundled = {
-  authmanager: "authmanager.js",
   distromanager: "distromanager.js",
 };
 const jsDir = path.join(root, "app", "assets", "js");

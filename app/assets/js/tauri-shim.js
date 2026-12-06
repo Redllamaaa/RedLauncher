@@ -381,8 +381,6 @@
     "helios-core/java": javaGuard,
     "helios-core/mojang": { MojangRestAPI, MojangErrorCode, getServerStatus: (protocol, hostname, port) => rpcAsync("server_status", { op: "getServerStatus", args: [protocol, hostname, port] }) },
     "helios-distribution-types": distributionTypes,
-    // Node modules the not-yet-ported renderer code asks for.
-    ...Object.fromEntries(["fs", "fs-extra", "child_process", "crypto", "adm-zip", "discord-rpc-patch", "toml", "lodash.merge"].map((n) => [n, stubModule(n)])),
     ...Object.fromEntries(["helios-core/microsoft"].map((n) => [n, stubModule(n)])),
     "helios-core/dl": dlModule,
   };
