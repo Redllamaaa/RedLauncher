@@ -1,4 +1,5 @@
 pub mod config;
+pub mod dl;
 pub mod distribution;
 pub mod distroapi;
 pub mod dropin;
@@ -21,6 +22,7 @@ struct AppState {
     distro: Mutex<distroapi::DistributionApi>,
     mojang: Mutex<mojangrest::MojangRest>,
     lang: lang::Lang,
+    dl: dl::api::State,
 }
 
 /// The renderer's `ConfigManager.<op>(...args)`. JS `undefined` comes back as `null`.
@@ -85,6 +87,10 @@ fn rlsync(app: &tauri::AppHandle, path: &str, body: &[u8]) -> serde_json::Value 
     let req: Value = serde_json::from_slice(body).unwrap_or(Value::Null);
     let args = req["args"].as_array().cloned().unwrap_or_default();
     let op = req["op"].as_str().unwrap_or("");
+    // Long-running, with its own error shape (`displayable`): answered by the dl code itself.
+    if path == "/dl_call" {
+        return dl::api::call(&app.state::<AppState>().dl, op, &req, node_platform(), node_arch());
+    }
     let res: Result<Option<Value>, String> = (|| match path {
         "/config_call" => {
             let state = app.state::<AppState>();
@@ -276,7 +282,7 @@ pub fn run() {
             sys.refresh_memory();
             let mut cm = config::ConfigManager::new(&launcher_dir(app.handle())?, &sys_root(), sys.total_memory());
             cm.load()?;
-            app.manage(AppState { config: Mutex::new(cm), distro: Mutex::new(distroapi::DistributionApi::default()), mojang: Mutex::new(mojangrest::MojangRest::default()), lang: lang::Lang::setup().map_err(|e| format!("{e:?}"))? });
+            app.manage(AppState { config: Mutex::new(cm), distro: Mutex::new(distroapi::DistributionApi::default()), mojang: Mutex::new(mojangrest::MojangRest::default()), lang: lang::Lang::setup().map_err(|e| format!("{e:?}"))?, dl: Default::default() });
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![config_call, config_save, config_snapshot, lang_query, get_server_status])
