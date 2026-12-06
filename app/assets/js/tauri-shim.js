@@ -219,7 +219,44 @@
     ...Object.fromEntries(["authenticate", "validate", "refresh", "invalidate"].map((op) => [op, (...args) => authCall("mojang_rest", op, args)])),
   };
   const MojangErrorCode = Object.fromEntries(["ERROR_METHOD_NOT_ALLOWED", "ERROR_NOT_FOUND", "ERROR_USER_MIGRATED", "ERROR_INVALID_CREDENTIALS", "ERROR_RATELIMIT", "ERROR_INVALID_TOKEN", "ERROR_ACCESS_TOKEN_HAS_PROFILE", "ERROR_CREDENTIALS_MISSING", "ERROR_INVALID_SALT_VERSION", "ERROR_UNSUPPORTED_MEDIA_TYPE", "ERROR_GONE", "ERROR_UNREACHABLE", "ERROR_NOT_PAID", "UNKNOWN"].map((k, i) => [k, i]));
+  // helios-core/dl (`dl/api.rs`). A call blocks in Rust until done; its progress messages are
+  // drained every 100 ms meanwhile (there is no child process to send them over).
+  const dlCall = (op, ...args) => rpcAsync("dl_call", { op, args });
+  async function withProgress(call, onMessage) {
+    const t = setInterval(async () => (await dlCall("drain")).forEach(onMessage), 100);
+    try { return await call; } finally { clearInterval(t); (await dlCall("drain")).forEach(onMessage); }
+  }
+  class FullRepair {
+    constructor(commonDirectory, instanceDirectory, launcherDirectory, serverId, devMode) { Object.assign(this, { commonDirectory, instanceDirectory, launcherDirectory, serverId, devMode }); }
+    spawnReceiver() { this.childProcess = { on() {} }; } // no process: errors reject the calls
+    destroyReceiver() { dlCall("destroy"); }
+    // The receiver's `error` message (with `displayable`) is what the promise rejects with.
+    async _run(call, onMessage) { const r = await withProgress(call, onMessage); if (r.error) throw r.error; }
+    async verifyFiles(onProgress) {
+      let invalid = 0;
+      await this._run(dlCall("validate", this.commonDirectory, this.instanceDirectory, this.launcherDirectory, this.serverId, this.devMode), (m) => {
+        if (m.response === "validateProgress") onProgress(m.percent);
+        else if (m.response === "validateComplete") invalid = m.invalidCount;
+      });
+      return invalid;
+    }
+    download(onProgress) { return this._run(dlCall("download"), (m) => m.response === "downloadProgress" && onProgress(m.percent)); }
+  }
+  class MojangIndexProcessor {
+    constructor(commonDir, version) { Object.assign(this, { commonDir, version }); }
+    getVersionJson() { return dlCall("getVersionJson", this.commonDir, this.version); }
+  }
+  class DistributionIndexProcessor {
+    constructor(commonDir, distribution, serverId) { Object.assign(this, { commonDir, distribution, serverId }); }
+    loadModLoaderVersionJson() { return dlCall("loadModLoaderVersionJson", this.commonDir, this.distribution, this.serverId); }
+  }
+  const dlModule = {
+    FullRepair, MojangIndexProcessor, DistributionIndexProcessor,
+    downloadFile: (url, path, onProgress) => withProgress(dlCall("downloadFile", url, path), (m) => onProgress && onProgress({ transferred: m.transferred })),
+  };
+
   const heliosCommon = {
+    validateLocalFile: (path, algo, hash) => dlCall("validateLocalFile", path, algo, hash ?? null),
     RestResponseStatus: { SUCCESS: 0, ERROR: 1 },
     isDisplayableError: (it) => typeof it == "object" && it != null && Object.prototype.hasOwnProperty.call(it, "title") && Object.prototype.hasOwnProperty.call(it, "desc"),
     MavenUtil, HeliosDistribution, HeliosServer, HeliosModule, DistributionAPI,
@@ -253,7 +290,8 @@
     "helios-distribution-types": distributionTypes,
     // Node modules the not-yet-ported renderer code asks for.
     ...Object.fromEntries(["fs", "fs-extra", "child_process", "crypto", "adm-zip", "discord-rpc-patch", "toml", "lodash.merge"].map((n) => [n, stubModule(n)])),
-    ...Object.fromEntries(["helios-core/microsoft", "helios-core/dl"].map((n) => [n, stubModule(n)])),
+    ...Object.fromEntries(["helios-core/microsoft"].map((n) => [n, stubModule(n)])),
+    "helios-core/dl": dlModule,
     "helios-core/microsoft": {
       MicrosoftAuth: Object.fromEntries(["getAccessToken", "getXBLToken", "getXSTSToken", "getMCAccessToken", "getMCProfile"].map((op) => [op, (...args) => authCall("microsoft_auth", op, args)])),
       MicrosoftErrorCode: { UNKNOWN: 0, NO_PROFILE: 1, NO_XBOX_ACCOUNT: 2148916233, XBL_BANNED: 2148916235, UNDER_18: 2148916238 },

@@ -398,3 +398,15 @@ fn short(v: &Value) -> String {
     let s = v.to_string();
     if s.len() > 1800 { format!("{}...", &s[..1800]) } else { s }
 }
+
+#[test]
+fn api_reports_errors_as_receiver_messages() {
+    use redlauncher_lib::dl::api::{call, State};
+    let st = State::default();
+    let d = std::env::temp_dir().join("dlapi-empty").to_string_lossy().to_string();
+    let a: Vec<Value> = [&d, &d, &d, "srv"].iter().map(|s| json!(s)).chain([json!(false)]).collect();
+    let r = call(&st, "validate", &a, "linux", "x64").unwrap().unwrap();
+    assert_eq!(r["error"]["response"], "error"); // no distribution.json: what the renderer rejects with
+    assert_eq!(call(&st, "drain", &[], "linux", "x64").unwrap().unwrap(), json!([]));
+    assert_eq!(call(&st, "validateLocalFile", &[json!("/nonexistent"), json!("sha1"), Value::Null], "linux", "x64").unwrap().unwrap(), json!(false));
+}
