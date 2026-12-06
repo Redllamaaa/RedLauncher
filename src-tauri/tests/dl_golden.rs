@@ -1,5 +1,4 @@
-//! Replays tests/fixtures/dl_golden.json (recorded from helios-core's `dl` with
-//! tests/record/dl_golden.js) against the Rust port: same scenarios, same scripted HTTP server.
+//! Replays tests/fixtures/dl_golden.json (recorded from helios-core's `dl`) against the Rust port: same scenarios, same scripted HTTP server.
 //! Not compared (not deterministic in Node either): the order and values of `downloadProgress`
 //! messages, and the files left behind after a failed queue.
 use redlauncher_lib::dl::distro::DistroProcessor;

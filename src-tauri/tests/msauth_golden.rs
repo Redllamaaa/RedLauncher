@@ -1,5 +1,5 @@
-//! Replays `fixtures/msauth_golden.json` (recorded from the Node originals by
-//! `scripts/record-msauth-golden.js` against a scripted local mock) on the Rust port: results and
+//! Replays `fixtures/msauth_golden.json` (recorded from the Node originals
+//! against a scripted local mock) on the Rust port: results and
 //! the exact requests sent. No real Microsoft/Xbox/Mojang server is contacted.
 use redlauncher_lib::{microsoft, mojangrest};
 use serde_json::{json, Value};

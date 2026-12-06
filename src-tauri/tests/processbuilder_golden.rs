@@ -1,5 +1,4 @@
-//! Replays tests/fixtures/processbuilder_golden.json (recorded from app/assets/js/processbuilder.js
-//! with tests/record/processbuilder_golden.js) against the Rust port: same distribution, manifests,
+//! Replays tests/fixtures/processbuilder_golden.json (recorded from the former `processbuilder.js`) against the Rust port: same distribution, manifests,
 //! config and files; the arguments and the files it writes must match.
 use redlauncher_lib::{distribution, processbuilder};
 use serde_json::{json, Value};

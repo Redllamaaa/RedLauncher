@@ -1,5 +1,5 @@
-//! Port of app/assets/js/forgepatcher.js: runs a ForgeGradle3 server module's installer processors
-//! (java -cp ... <Main-Class> ...) to patch the client jar. Golden-tested against Node (tests/forgepatcher_golden.rs).
+//! Port of the former `forgepatcher.js`: runs a ForgeGradle3 server module's installer processors
+//! (java -cp ... <Main-Class> ...) to patch the client jar. Golden-tested against Node-recorded fixtures (tests/forgepatcher_golden.rs).
 //!
 //! Input (`{server, cfg}`): `server.rawServer.{id,minecraftVersion}`, `server.modules[].{rawModule, isForgeGradle3, processors}`
 //! and `cfg.{commonDir, javaExecutable}`. helios-core 2.3.0 modules have no `isForgeGradle3`/`processors`, so, as in the

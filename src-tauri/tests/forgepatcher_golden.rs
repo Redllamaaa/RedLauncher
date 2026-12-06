@@ -1,5 +1,4 @@
-//! Replays tests/fixtures/forgepatcher_golden.json (recorded from app/assets/js/forgepatcher.js with
-//! tests/record/forgepatcher_golden.js): same files and server; needsPatching, the commands it would run and its errors must match.
+//! Replays tests/fixtures/forgepatcher_golden.json (recorded from the former `forgepatcher.js`): same files and server; needsPatching, the commands it would run and its errors must match.
 use redlauncher_lib::forgepatcher;
 use serde_json::{json, Value};
 use std::fs;

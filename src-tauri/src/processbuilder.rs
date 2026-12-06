@@ -1,6 +1,6 @@
-//! Port of `app/assets/js/processbuilder.js`: builds the Java launch arguments (classpath, Forge /
-//! Fabric / LiteLoader handling, mod lists) and extracts the natives. Checked against the Node
-//! original in `tests/processbuilder_golden.rs`.
+//! Port of the former `processbuilder.js`: builds the Java launch arguments (classpath, Forge /
+//! Fabric / LiteLoader handling, mod lists) and extracts the natives. Checked against Node-recorded
+//! fixtures in `tests/processbuilder_golden.rs`.
 //!
 //! `build` is pure apart from the files the original writes (mod lists, natives). Everything it
 //! used to read from `ConfigManager` / `process` / `os` comes in through the input:

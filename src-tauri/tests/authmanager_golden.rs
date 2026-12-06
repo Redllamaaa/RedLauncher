@@ -1,5 +1,5 @@
-//! Replays `fixtures/authmanager_golden.json` (recorded from `app/assets/js/authmanager.js` by
-//! `tests/record/authmanager_golden.js` against a scripted local mock and a temp launcher dir) on the
+//! Replays `fixtures/authmanager_golden.json` (recorded from the former `authmanager.js`
+//! against a scripted local mock and a temp launcher dir) on the
 //! Rust port: what each call settles with, the exact requests sent and the config file left on disk.
 //! No real Microsoft/Xbox/Mojang server is contacted.
 use redlauncher_lib::{authmanager, config::ConfigManager, lang::Lang, microsoft};

@@ -1,4 +1,4 @@
-//! `app/assets/js/authmanager.js`, checked against the Node original in `tests/authmanager_golden.rs`.
+//! Port of the former `authmanager.js`, checked against Node-recorded fixtures in `tests/authmanager_golden.rs`.
 //! Account add/remove/validate on top of `config.rs`, `microsoft.rs` and `mojangrest.rs`; the config it
 //! edits is the one the renderer's `ConfigManager` proxy reads, so nothing is copied back and forth.
 //!
