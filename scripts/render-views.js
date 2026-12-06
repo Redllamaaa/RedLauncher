@@ -59,7 +59,6 @@ for (const f of ["type", "java", "system"]) {
 const bundled = {
   authmanager: "authmanager.js",
   distromanager: "distromanager.js",
-  launcherutil: "launcherutil/index.js",
 };
 const jsDir = path.join(root, "app", "assets", "js");
 fs.writeFileSync(

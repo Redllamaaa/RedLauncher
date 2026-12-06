@@ -15,7 +15,6 @@ const os = require("os");
 const path = require("path");
 
 const ConfigManager = require("./configmanager");
-const { trimClasspathEntries } = require("./launcherutil");
 
 const logger = LoggerUtil.getLogger("ProcessBuilder");
 
@@ -730,7 +729,7 @@ class ProcessBuilder {
    * @param {Array.<String>} list Array of classpath entries.
    */
   _processClassPathList(list) {
-    list.splice(0, list.length, ...trimClasspathEntries(list));
+    list.splice(0, list.length, ...list.map((e) => e.replace(/\.jar[^]+$/, ".jar")));
   }
 
   /**
