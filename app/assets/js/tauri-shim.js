@@ -73,6 +73,7 @@
     send(channel, ...args) {
       // The main process relayed this one from the preloader back to the renderer.
       if (channel === "distributionIndexDone") { setTimeout(() => (listeners[channel] || []).forEach((fn) => fn({}, ...args)), 0); return; }
+      if (channel === ipcconstants.MSFT_OPCODE.OPEN_LOGIN || channel === ipcconstants.MSFT_OPCODE.OPEN_LOGOUT) { msftWindow(channel, args); return; }
       log(`ipcRenderer.send(${channel}) not handled yet: ${JSON.stringify(args)}`);
     },
     async invoke(channel, ...args) {
@@ -111,6 +112,19 @@
     const f = (level) => (...a) => console[level](`[${name}]`, ...a);
     return { info: f("info"), warn: f("warn"), error: f("error"), debug: f("debug") };
   };
+
+  // The Microsoft login/logout window (`msftwindow.rs`). The call resolves when the window is done;
+  // the reply goes to the listeners as the Electron main process sent it, with the view arguments
+  // `index.js` appended (kept here, not in Rust).
+  function msftWindow(channel, args) {
+    const { MSFT_OPCODE, MSFT_REPLY_TYPE } = ipcconstants;
+    const login = channel === MSFT_OPCODE.OPEN_LOGIN;
+    const replyChannel = login ? MSFT_OPCODE.REPLY_LOGIN : MSFT_OPCODE.REPLY_LOGOUT;
+    rpcAsync("msft_window", { op: login ? "login" : "logout", args: login ? [ipcconstants.AZURE_CLIENT_ID] : args })
+      .then((reply) => (login ? [...reply, ...(reply[0] === MSFT_REPLY_TYPE.SUCCESS ? [args[0]] : [args[1]])] : reply))
+      .catch((err) => { log(`msft window failed: ${err}`); return [MSFT_REPLY_TYPE.ERROR, "MSFT_AUTH_ERR_UNKNOWN", ...(login ? [args[1]] : [])]; })
+      .then((reply) => (listeners[replyChannel] || []).forEach((fn) => fn({}, ...reply)));
+  }
 
   // ---- Node globals the scripts touch ----
   const platformName = rpc("app", { op: "platform" });
@@ -191,16 +205,23 @@
     async refreshDistributionOrFallback() { return this._wrap("refreshDistributionOrFallback"); }
   }
 
+  const authCall = async (endpoint, op, args) => {
+    const r = await rpcAsync(endpoint, { op, args });
+    if (typeof r.error === "string") r.error = new Error(r.error);
+    return r;
+  };
   // helios-core/mojang: the status page and getServerStatus are ported (the auth calls are not).
   const MojangRestAPI = {
     status: (url) => rpcAsync("mojang_rest", { op: "status", args: url === undefined ? [] : [url] }),
     getDefaultStatuses: () => rpc("mojang_rest", { op: "getDefaultStatuses", args: [] }),
     statusToHex: (s) => rpc("mojang_rest", { op: "statusToHex", args: [s] }),
-    ...Object.fromEntries(["authenticate", "validate", "refresh", "invalidate"].map((k) => [k, notPorted(`MojangRestAPI.${k}`)])),
+    // Network: async. `error` is an Error built from the message (the got error cannot cross the IPC).
+    ...Object.fromEntries(["authenticate", "validate", "refresh", "invalidate"].map((op) => [op, (...args) => authCall("mojang_rest", op, args)])),
   };
   const MojangErrorCode = Object.fromEntries(["ERROR_METHOD_NOT_ALLOWED", "ERROR_NOT_FOUND", "ERROR_USER_MIGRATED", "ERROR_INVALID_CREDENTIALS", "ERROR_RATELIMIT", "ERROR_INVALID_TOKEN", "ERROR_ACCESS_TOKEN_HAS_PROFILE", "ERROR_CREDENTIALS_MISSING", "ERROR_INVALID_SALT_VERSION", "ERROR_UNSUPPORTED_MEDIA_TYPE", "ERROR_GONE", "ERROR_UNREACHABLE", "ERROR_NOT_PAID", "UNKNOWN"].map((k, i) => [k, i]));
   const heliosCommon = {
     RestResponseStatus: { SUCCESS: 0, ERROR: 1 },
+    isDisplayableError: (it) => typeof it == "object" && it != null && Object.prototype.hasOwnProperty.call(it, "title") && Object.prototype.hasOwnProperty.call(it, "desc"),
     MavenUtil, HeliosDistribution, HeliosServer, HeliosModule, DistributionAPI,
     getMojangOS: (...a) => mojangUtils.getMojangOS(...a),
     validateLibraryRules: (...a) => mojangUtils.validateLibraryRules(...a),
@@ -233,6 +254,10 @@
     // Node modules the not-yet-ported renderer code asks for.
     ...Object.fromEntries(["fs", "fs-extra", "child_process", "crypto", "adm-zip", "discord-rpc-patch", "toml", "lodash.merge"].map((n) => [n, stubModule(n)])),
     ...Object.fromEntries(["helios-core/microsoft", "helios-core/dl"].map((n) => [n, stubModule(n)])),
+    "helios-core/microsoft": {
+      MicrosoftAuth: Object.fromEntries(["getAccessToken", "getXBLToken", "getXSTSToken", "getMCAccessToken", "getMCProfile"].map((op) => [op, (...args) => authCall("microsoft_auth", op, args)])),
+      MicrosoftErrorCode: { UNKNOWN: 0, NO_PROFILE: 1, NO_XBOX_ACCOUNT: 2148916233, XBL_BANNED: 2148916235, UNDER_18: 2148916238 },
+    },
   };
 
   // The app's own CommonJS modules that are not ported yet are wrapped at build time into

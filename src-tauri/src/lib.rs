@@ -1,11 +1,14 @@
 pub mod config;
+pub mod authhttp;
 pub mod distribution;
 pub mod distroapi;
 pub mod dropin;
 pub mod lang;
 pub mod java;
 pub mod maven;
+pub mod microsoft;
 pub mod mojangrest;
+pub mod msftwindow;
 pub mod mojangutils;
 pub mod semverutil;
 pub mod serverstatus;
@@ -152,8 +155,17 @@ fn rlsync(app: &tauri::AppHandle, path: &str, body: &[u8]) -> serde_json::Value 
                 let mut api = state.mojang.lock().map_err(|e| e.to_string())?;
                 mojangrest::call(&mut api, op, &args)
             }
+            // Network: async `fetch` too.
+            "authenticate" | "validate" | "refresh" | "invalidate" => mojangrest::auth_call(mojangrest::AUTH_ENDPOINT, op, &args),
             _ => mojangrest::call(&mut mojangrest::MojangRest::default(), op, &args),
         },
+        // helios-core MicrosoftAuth: network, async `fetch`.
+        "/microsoft_auth" => microsoft::call(&microsoft::Endpoints::default(), op, &args),
+        // Blocks until the login/logout window is done: async `fetch`.
+        "/msft_window" => {
+            let title = app.state::<AppState>().lang.query(&format!("js.index.microsoft{}Title", if op == "login" { "Login" } else { "Logout" }), None).ok().flatten().unwrap_or_default();
+            msftwindow::call(app, &title, op, &args)
+        }
         // Opens a socket to the game server: called with an async `fetch`.
         "/server_status" => statusping::call(op, &args),
         "/maven_call" => maven::call(op, &args),
@@ -255,8 +267,12 @@ pub fn run() {
     tauri::Builder::default()
         .register_asynchronous_uri_scheme_protocol("rlsync", |ctx, request, responder| {
             let app = ctx.app_handle().clone();
+            // Only the launcher's own page may use this: the Microsoft login window shows remote content.
+            let allowed = ctx.webview_label() == "main";
             std::thread::spawn(move || {
-                let out = if request.method() == tauri::http::Method::OPTIONS {
+                let out = if !allowed {
+                    serde_json::json!({ "err": "forbidden" }).to_string().into_bytes()
+                } else if request.method() == tauri::http::Method::OPTIONS {
                     Vec::new()
                 } else {
                     rlsync(&app, request.uri().path(), request.body()).to_string().into_bytes()
