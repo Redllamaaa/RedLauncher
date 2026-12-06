@@ -3,7 +3,7 @@ const { DistributionAPI } = require("helios-core/common");
 const ConfigManager = require("./configmanager");
 
 exports.REMOTE_DISTRO_URL =
-  "https://raw.githubusercontent.com/Redllamaaa/RedLauncher/master/app/assets/distribution.json";
+  "https://raw.githubusercontent.com/Redllamaaa/RedLauncherOLD/master/app/assets/distribution.json";
 
 const api = new DistributionAPI(
   ConfigManager.getLauncherDirectory(),

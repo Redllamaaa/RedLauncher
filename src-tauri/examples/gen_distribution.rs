@@ -1,4 +1,4 @@
-//! Builds `app/assets/distribution_26.3.json` with every URL pointing at the original source
+//! Builds `app/assets/distribution.json` with every URL pointing at the original source
 //! (Fabric meta/Maven, Modrinth CDN); sizes and MD5s come from the real files.
 //! Run from `src-tauri`: `cargo run --example gen_distribution -- [mcVersion]`
 //! Mods come from `scripts/mods.txt` (`slug[=versionId]`, `?` prefix = optional; required deps are added).
@@ -109,12 +109,12 @@ fn main() -> R<()> {
 
     let server = json!({
         "id": "tsmp-26-3", "name": "TSMP 26.3", "description": format!("TSMP, {mc} (Fabric v{loader_v})"),
-        "icon": "https://raw.githubusercontent.com/Redllamaaa/RedLauncher/master/app/assets/images/distribution_icons/tsmp4deathhill.png",
+        "icon": "https://raw.githubusercontent.com/Redllamaaa/RedLauncherOLD/master/app/assets/images/distribution_icons/tsmp4deathhill.png",
         "version": "1.0.0", "address": "135.125.123.114:25578", "minecraftVersion": mc, "mainServer": true, "autoconnect": true,
         "untrackedFiles": [{"appliesTo": ["files"], "patterns": ["config/*.cfg", "config/**/*.yml", "*.dat", "options.txt"]}],
         "modules": modules,
     });
-    fs::write("../app/assets/distribution_26.3.json", serde_json::to_string_pretty(&json!({"version": "2.2.0", "servers": [server]}))? + "\n")?;
+    fs::write("../app/assets/distribution.json", serde_json::to_string_pretty(&json!({"version": "2.2.0", "servers": [server]}))? + "\n")?;
     println!("wrote {} mods", modules.len() - 1);
     Ok(())
 }
