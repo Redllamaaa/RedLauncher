@@ -1,3 +1,4 @@
+pub mod authmanager;
 pub mod config;
 pub mod authhttp;
 pub mod dl;
