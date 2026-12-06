@@ -75,11 +75,11 @@
       if (channel === "distributionIndexDone") { setTimeout(() => (listeners[channel] || []).forEach((fn) => fn({}, ...args)), 0); return; }
       if (channel === ipcconstants.MSFT_OPCODE.OPEN_LOGIN || channel === ipcconstants.MSFT_OPCODE.OPEN_LOGOUT) { msftWindow(channel, args); return; }
       if (channel === "autoUpdateAction") { autoUpdateAction(...args); return; }
-      log(`ipcRenderer.send(${channel}) not handled yet: ${JSON.stringify(args)}`);
+      throw new Error(`ipcRenderer.send(${channel}) not handled`);
     },
     async invoke(channel, ...args) {
       if (channel === "TRASH_ITEM") return rpc("trash", { args });
-      throw new Error(`ipcRenderer.invoke(${channel}) not handled yet`);
+      throw new Error(`ipcRenderer.invoke(${channel}) not handled`);
     },
   };
   const shell = {
@@ -172,14 +172,21 @@
   window.process = { platform: platformName, arch: rpc("app", { op: "arch" }), env: {}, versions: {} };
   window.global = window;
 
-  // jquery.js, ipcconstants.js and helios-distribution-types' spec files are plain <script> tags
+  // jquery.js and helios-distribution-types' spec files are plain <script> tags
   // before this file (the page CSP forbids eval, and the views' own scripts run during parsing, so
   // `require` must exist synchronously). They are CommonJS files with no requires: tauri-pre.js
   // gave them a shared temporary `exports`, which is split here.
   const fileExports = window.exports;
   delete window.exports;
   const pick = (keys) => Object.fromEntries(keys.map((k) => [k, fileExports[k]]));
-  const ipcconstants = pick(["AZURE_CLIENT_ID", "MSFT_OPCODE", "MSFT_REPLY_TYPE", "MSFT_ERROR", "SHELL_OPCODE"]);
+  // Former ipcconstants.js. Azure app registration: https://github.com/dscalzi/HeliosLauncher/blob/master/docs/MicrosoftAuth.md
+  const ipcconstants = {
+    AZURE_CLIENT_ID: "193694a2-cacf-4a80-a008-6a8b8a358919",
+    MSFT_OPCODE: { OPEN_LOGIN: "MSFT_AUTH_OPEN_LOGIN", OPEN_LOGOUT: "MSFT_AUTH_OPEN_LOGOUT", REPLY_LOGIN: "MSFT_AUTH_REPLY_LOGIN", REPLY_LOGOUT: "MSFT_AUTH_REPLY_LOGOUT" },
+    MSFT_REPLY_TYPE: { SUCCESS: "MSFT_AUTH_REPLY_SUCCESS", ERROR: "MSFT_AUTH_REPLY_ERROR" },
+    MSFT_ERROR: { ALREADY_OPEN: "MSFT_AUTH_ERR_ALREADY_OPEN", NOT_FINISHED: "MSFT_AUTH_ERR_NOT_FINISHED" },
+    SHELL_OPCODE: { TRASH_ITEM: "TRASH_ITEM" },
+  };
   const distributionTypes = pick(["Type", "TypeMetadata", "JdkDistribution", "Platform", "Architecture"]);
   const jquery = window.jQuery.noConflict(true); // scripts declare their own `const $`
 

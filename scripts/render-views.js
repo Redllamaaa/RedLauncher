@@ -32,7 +32,7 @@ const shimmed = dragged
   .replace(
     scripts,
     [
-      "./assets/js/tauri-pre.js", "./assets/js/ipcconstants.js",
+      "./assets/js/tauri-pre.js",
       "./vendor/helios-distribution-types/type.js", "./vendor/helios-distribution-types/java.js", "./vendor/helios-distribution-types/system.js",
       "./vendor/jquery.js", "./assets/js/tauri-shim.js", "./assets/js/cjs-bundle.js",
       "./assets/js/scripts/uicore.js", "./assets/js/scripts/uibinder.js",
