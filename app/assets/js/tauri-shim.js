@@ -289,6 +289,17 @@
     }
   }
 
+  // helios-core-free port of forgepatcher.js (`forgepatcher.rs`); `patch` blocks until java is done.
+  class ForgePatcher {
+    constructor(serverModule) { this.serverModule = serverModule; }
+    _call(op) {
+      const id = this.serverModule.rawServer.id;
+      return rpcAsync("forgepatcher", { op, args: [{ server: this.serverModule, cfg: { commonDir: ConfigManager.getCommonDirectory(), javaExecutable: ConfigManager.getJavaExecutable(id) } }] });
+    }
+    needsPatching() { return this._call("needsPatching"); }
+    patch() { return this._call("patch"); }
+  }
+
   const heliosCommon = {
     validateLocalFile: (path, algo, hash) => dlCall("validateLocalFile", path, algo, hash ?? null),
     RestResponseStatus: { SUCCESS: 0, ERROR: 1 },
@@ -307,6 +318,7 @@
   const ported = {
     configmanager: ConfigManager,
     processbuilder: ProcessBuilder,
+    forgepatcher: ForgePatcher,
     langloader: LangLoader,
     dropinmodutil: DropinModUtil,
     ipcconstants,
