@@ -44,7 +44,8 @@ fn form_encode(s: &str) -> String {
 /// Sends one request and returns `(status, parsed body)`. An empty body is `""`, as in got.
 pub fn send(method: &str, url: &str, headers: &[(&str, String)], body: Body) -> Result<(u16, Value), Failure> {
     // `got` had no timeout; 30 s instead of hanging forever.
-    let agent: ureq::Agent = ureq::Agent::config_builder().http_status_as_error(false).timeout_global(Some(Duration::from_secs(30))).build().into();
+    static AGENT: std::sync::OnceLock<ureq::Agent> = std::sync::OnceLock::new();
+    let agent = AGENT.get_or_init(|| ureq::Agent::config_builder().http_status_as_error(false).timeout_global(Some(Duration::from_secs(30))).build().into());
     let mut req = ureq::http::Request::builder().method(method).uri(url).header("Accept", "application/json");
     for (k, v) in headers {
         req = req.header(*k, v);

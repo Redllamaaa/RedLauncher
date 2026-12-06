@@ -38,6 +38,9 @@ pub fn call(app: &AppHandle, title: &str, op: &str, args: &[Value]) -> Result<Op
         "logout" => ("msft-logout", "https://login.microsoftonline.com/common/oauth2/v2.0/logout".to_string()),
         other => return Err(format!("unknown msft window op {other}")),
     };
+    // Held from the check to the end of `build()` so two quick calls cannot both see no window.
+    static OPENING: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    let opening = OPENING.lock().unwrap_or_else(|e| e.into_inner());
     if app.get_webview_window(label).is_some() {
         return Ok(Some(json!([ERROR, ALREADY_OPEN])));
     }
@@ -76,6 +79,7 @@ pub fn call(app: &AppHandle, title: &str, op: &str, args: &[Value]) -> Result<Op
         })
         .build()
         .map_err(|e| e.to_string())?;
+    drop(opening);
     let (close_reply, close_end, close_args) = (reply, reached_end, args.to_vec());
     win.on_window_event(move |e| {
         if let WindowEvent::Destroyed = e {
