@@ -11,7 +11,7 @@ type R<T> = Result<T, Box<dyn std::error::Error>>;
 
 fn get(url: &str) -> R<Vec<u8>> {
     let agent: ureq::Agent = ureq::Agent::config_builder().user_agent("redlauncher-distribution-generator").build().into();
-    Ok(agent.get(url).call()?.body_mut().read_to_vec()?)
+    Ok(agent.get(url).call()?.body_mut().with_config().limit(1 << 30).read_to_vec()?)
 }
 fn md5(b: &[u8]) -> String {
     format!("{:x}", Md5::digest(b))
@@ -23,14 +23,25 @@ fn s(v: &Value) -> &str {
     v.as_str().unwrap_or_default()
 }
 
-fn add_mod(slug: &str, optional: bool, mc: &str, seen: &mut HashSet<String>, out: &mut Vec<Value>) -> R<()> {
+fn add_mod(slug: &str, pin: Option<&str>, optional: bool, dep: bool, mc: &str, seen: &mut HashSet<String>, out: &mut Vec<Value>) -> R<()> {
     let proj: Value = serde_json::from_slice(&get(&format!("https://api.modrinth.com/v2/project/{slug}"))?)?;
     if !seen.insert(s(&proj["id"]).to_string()) {
         return Ok(());
     }
-    let q = format!("game_versions=%5B%22{mc}%22%5D&loaders=%5B%22fabric%22%5D");
-    let vers: Value = serde_json::from_slice(&get(&format!("https://api.modrinth.com/v2/project/{}/version?{q}", s(&proj["id"])))?)?;
-    let ver = vers.get(0).ok_or_else(|| format!("{} has no Fabric {mc} release", s(&proj["slug"])))?;
+    let vers: Value = match pin {
+        Some(id) => json!([serde_json::from_slice::<Value>(&get(&format!("https://api.modrinth.com/v2/version/{id}"))?)?]),
+        None => {
+            let q = format!("game_versions=%5B%22{mc}%22%5D&loaders=%5B%22fabric%22%5D");
+            serde_json::from_slice(&get(&format!("https://api.modrinth.com/v2/project/{}/version?{q}", s(&proj["id"])))?)?
+        }
+    };
+    let Some(ver) = vers.get(0) else {
+        if dep {
+            eprintln!("warning: dependency {} has no Fabric {mc} release, skipped", s(&proj["slug"]));
+            return Ok(());
+        }
+        return Err(format!("{} has no Fabric {mc} release", s(&proj["slug"])).into());
+    };
     let files = ver["files"].as_array().ok_or("no files")?;
     let f = files.iter().find(|f| f["primary"] == true).unwrap_or(&files[0]);
     let b = get(s(&f["url"]))?;
@@ -48,7 +59,7 @@ fn add_mod(slug: &str, optional: bool, mc: &str, seen: &mut HashSet<String>, out
     out.push(Value::Object(m));
     for d in ver["dependencies"].as_array().into_iter().flatten() {
         if d["dependency_type"] == "required" && d["project_id"].is_string() {
-            add_mod(s(&d["project_id"]), false, mc, seen, out)?;
+            add_mod(s(&d["project_id"]), d["version_id"].as_str(), false, true, mc, seen, out)?;
         }
     }
     Ok(())
@@ -88,7 +99,11 @@ fn main() -> R<()> {
     let (mut seen, mut mods) = (HashSet::new(), vec![]);
     let list = fs::read_to_string("../scripts/mods.txt")?;
     for w in list.lines().map(str::trim).filter(|w| !w.is_empty() && !w.starts_with('#')) {
-        add_mod(w.trim_start_matches('?'), w.starts_with('?'), mc, &mut seen, &mut mods)?;
+        let (slug, pin) = match w.trim_start_matches('?').split_once('=') {
+            Some((a, b)) => (a, Some(b)),
+            None => (w.trim_start_matches('?'), None),
+        };
+        add_mod(slug, pin, w.starts_with('?'), false, mc, &mut seen, &mut mods)?;
     }
 
     let old: Value = serde_json::from_str(&fs::read_to_string("../app/assets/distribution.json")?)?;
