@@ -323,17 +323,6 @@
     }
   }
 
-  // helios-core-free port of forgepatcher.js (`forgepatcher.rs`); `patch` blocks until java is done.
-  class ForgePatcher {
-    constructor(serverModule) { this.serverModule = serverModule; }
-    _call(op) {
-      const id = this.serverModule.rawServer.id;
-      return rpcAsync("forgepatcher", { op, args: [{ server: this.serverModule, cfg: { commonDir: ConfigManager.getCommonDirectory(), javaExecutable: ConfigManager.getJavaExecutable(id) } }] });
-    }
-    needsPatching() { return this._call("needsPatching"); }
-    patch() { return this._call("patch"); }
-  }
-
   // `authmanager.rs`: every call settles as the original's promise did. The reply is `{ ok }` (null =
   // undefined), `{ displayable }` (thrown as the plain object the login views test with
   // `isDisplayableError`) or `{ error }` (a rejected Error).
@@ -363,7 +352,6 @@
     configmanager: ConfigManager,
     authmanager: AuthManager,
     processbuilder: ProcessBuilder,
-    forgepatcher: ForgePatcher,
     langloader: LangLoader,
     discordwrapper: DiscordWrapper,
     dropinmodutil: DropinModUtil,

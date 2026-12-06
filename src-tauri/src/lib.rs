@@ -5,7 +5,6 @@ pub mod dl;
 pub mod distribution;
 pub mod distroapi;
 pub mod dropin;
-pub mod forgepatcher;
 pub mod lang;
 pub mod java;
 pub mod maven;
@@ -188,7 +187,6 @@ fn rlsync(app: &tauri::AppHandle, path: &str, body: &[u8]) -> serde_json::Value 
             processbuilder::call(&app.state::<AppState>().pb, op, &args, node_platform(), node_arch(), &js_dir.to_string_lossy())
         }
         // Runs java until the jar is patched: async `fetch`.
-        "/forgepatcher" => forgepatcher::call(op, &args, node_platform()),
         "/maven_call" => maven::call(op, &args),
         "/mojang_call" => mojangutils::call(op, node_platform(), &args),
         "/distro_call" => match op {

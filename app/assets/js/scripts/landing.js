@@ -26,7 +26,6 @@ const {
 
 // Internal Requirements
 const DiscordWrapper = require("./assets/js/discordwrapper");
-const ForgePatcher = require("./assets/js/forgepatcher");
 const ProcessBuilder = require("./assets/js/processbuilder");
 
 // Launch Elements
@@ -573,15 +572,6 @@ async function dlAsync(login = true) {
     }
   } else {
     loggerLaunchSuite.info("No invalid files, skipping download.");
-  }
-
-  const patcher = new ForgePatcher(
-    distro.getServerById(ConfigManager.getSelectedServer()),
-  );
-  if (await patcher.needsPatching()) {
-    setDownloadPercentage(90);
-    setLaunchDetails(Lang.queryJS("landing.dlAsync.patchingJar"));
-    await patcher.patch();
   }
 
   setDownloadPercentage(100);

@@ -460,11 +460,6 @@ impl<'a> Pb<'a> {
             let v = text(at(self.vanilla, "id")?)?;
             cp.push(path_join_all(&[&self.common_dir, "versions", v, &format!("{v}.jar")]));
         }
-        // ponytail: the original's ForgeGradle3 branch needs a module of type "Forge" with `isForgeGradle3()`,
-        // which helios-core 2.3.0 modules do not have: it throws there, and no distribution uses that type.
-        if self.modules()?.iter().any(|m| m.ty() == "Forge") {
-            return Err(format!("{TE}: isForgeGradle3 is not a function"));
-        }
         if self.using_ll {
             cp.extend(self.ll_path.clone());
         }
