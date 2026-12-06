@@ -58,7 +58,6 @@ for (const f of ["type", "java", "system"]) {
 // CSP forbids it). tauri-shim.js runs them on first require().
 const bundled = {
   authmanager: "authmanager.js",
-  discordwrapper: "discordwrapper.js",
   distromanager: "distromanager.js",
   launcherutil: "launcherutil/index.js",
 };

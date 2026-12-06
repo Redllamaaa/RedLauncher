@@ -74,13 +74,11 @@
       // The main process relayed this one from the preloader back to the renderer.
       if (channel === "distributionIndexDone") { setTimeout(() => (listeners[channel] || []).forEach((fn) => fn({}, ...args)), 0); return; }
       if (channel === ipcconstants.MSFT_OPCODE.OPEN_LOGIN || channel === ipcconstants.MSFT_OPCODE.OPEN_LOGOUT) { msftWindow(channel, args); return; }
+      if (channel === "autoUpdateAction") { autoUpdateAction(...args); return; }
       log(`ipcRenderer.send(${channel}) not handled yet: ${JSON.stringify(args)}`);
     },
     async invoke(channel, ...args) {
-      if (channel === "TRASH_ITEM") {
-        const i = args[0].lastIndexOf("/");
-        return dropin.deleteDropinMod(args[0].slice(0, i), args[0].slice(i + 1));
-      }
+      if (channel === "TRASH_ITEM") return rpc("trash", { args });
       throw new Error(`ipcRenderer.invoke(${channel}) not handled yet`);
     },
   };
@@ -125,6 +123,51 @@
       .catch((err) => { log(`msft window failed: ${err}`); return [MSFT_REPLY_TYPE.ERROR, "MSFT_AUTH_ERR_UNKNOWN", ...(login ? [args[1]] : [])]; })
       .then((reply) => (listeners[replyChannel] || []).forEach((fn) => fn({}, ...reply)));
   }
+
+  // `index.js`'s auto updater: a GitHub release check (`updater.rs`). There is no in-place install:
+  // "update-downloaded" is sent right after "update-available" so the UI offers its button, and
+  // `installUpdateNow` opens the release page.
+  let allowPrerelease = false, updateUrl;
+  function autoUpdateAction(action, data) {
+    const emit = (...a) => setTimeout(() => (listeners.autoUpdateNotification || []).forEach((fn) => fn({}, ...a)), 0);
+    const version = () => rpc("app", { op: "getVersion" });
+    switch (action) {
+      case "initAutoUpdater": allowPrerelease = !!data; emit("ready"); break;
+      case "checkForUpdate":
+        emit("checking-for-update");
+        rpcAsync("updater", { args: [version(), allowPrerelease] }).then((info) => {
+          if (!info) return emit("update-not-available", {});
+          updateUrl = info.url;
+          emit("update-available", info);
+          emit("update-downloaded", info);
+        }).catch((err) => emit("realerror", { message: String(err) }));
+        break;
+      case "allowPrereleaseChange": allowPrerelease = !!data || !!rpc("semver", { op: "prerelease", args: [version()] })?.length; break;
+      case "installUpdateNow": if (updateUrl) rpc("shell", { args: [updateUrl] }); break;
+      default: log(`autoUpdateAction ${action} unknown`);
+    }
+  }
+
+  // `discordwrapper.js`: the activity is built here as before, presence runs in Rust (`shell.rs`).
+  let discordActivity;
+  const discord = proxy("discord");
+  const DiscordWrapper = {
+    initRPC(gen, serv, initialDetails = LangLoader.queryJS("discord.waiting")) {
+      discordActivity = {
+        details: initialDetails,
+        state: LangLoader.queryJS("discord.state", { shortId: serv.shortId }),
+        largeImageKey: serv.largeImageKey,
+        largeImageText: serv.largeImageText,
+        smallImageKey: gen.smallImageKey,
+        smallImageText: gen.smallImageText,
+        startTimestamp: Date.now(),
+        instance: false,
+      };
+      discord.init(discordActivity, gen.clientId);
+    },
+    updateDetails: (details) => discord.updateDetails(details),
+    shutdownRPC: () => discord.shutdown(),
+  };
 
   // ---- Node globals the scripts touch ----
   const platformName = rpc("app", { op: "platform" });
@@ -324,6 +367,7 @@
     processbuilder: ProcessBuilder,
     forgepatcher: ForgePatcher,
     langloader: LangLoader,
+    discordwrapper: DiscordWrapper,
     dropinmodutil: DropinModUtil,
     ipcconstants,
     isdev: rpc("app", { op: "isDev" }),
