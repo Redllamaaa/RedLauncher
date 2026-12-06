@@ -27,8 +27,9 @@ fn api(path: &str) -> R<Value> {
     Ok(serde_json::from_slice(&get(&format!("https://api.modrinth.com/v2/{path}"))?)?)
 }
 
-/// Adds a mod (and its required dependencies) to `out`. `Ok(false)` = no Fabric release was found.
-fn add_mod(slug: &str, pin: Option<&str>, optional: bool, mc: &str, seen: &mut HashSet<String>, out: &mut Vec<Value>) -> R<bool> {
+/// Adds a mod (and its required dependencies, unless `listed` in mods.txt, which pins its own version) to `out`.
+/// `Ok(false)` = no Fabric release was found.
+fn add_mod(slug: &str, pin: Option<&str>, optional: bool, mc: &str, listed: &HashSet<String>, seen: &mut HashSet<String>, out: &mut Vec<Value>) -> R<bool> {
     let proj = api(&format!("project/{slug}"))?;
     if !seen.insert(s(&proj["id"]).to_string()) {
         return Ok(true);
@@ -56,7 +57,8 @@ fn add_mod(slug: &str, pin: Option<&str>, optional: bool, mc: &str, seen: &mut H
     }
     out.push(m);
     for d in ver["dependencies"].as_array().into_iter().flatten() {
-        if d["dependency_type"] == "required" && d["project_id"].is_string() && !add_mod(s(&d["project_id"]), d["version_id"].as_str(), false, mc, seen, out)? {
+        let id = s(&d["project_id"]);
+        if d["dependency_type"] == "required" && !id.is_empty() && !listed.contains(id) && !add_mod(id, d["version_id"].as_str(), false, mc, listed, seen, out)? {
             eprintln!("warning: dependency {} has no Fabric {mc} release, skipped", s(&d["project_id"]));
         }
     }
@@ -90,11 +92,17 @@ fn main() -> R<()> {
     println!("fabric-loader {loader_v}: {} loader libs", subs.len());
     loader["subModules"] = Value::Array(subs);
 
+    let list = fs::read_to_string("../scripts/mods.txt")?;
+    let entries: Vec<&str> = list.lines().map(str::trim).filter(|w| !w.is_empty() && !w.starts_with('#')).collect();
+    let split = |w: &'_ str| { let w2 = w.trim_start_matches('?'); w2.split_once('=').map_or((w2.to_string(), None), |(a, b)| (a.to_string(), Some(b.to_string()))) };
+    let mut listed = HashSet::new();
+    for w in &entries {
+        listed.insert(s(&api(&format!("project/{}", split(w).0))?["id"]).to_string());
+    }
     let (mut seen, mut modules) = (HashSet::new(), vec![loader]);
-    for w in fs::read_to_string("../scripts/mods.txt")?.lines().map(str::trim).filter(|w| !w.is_empty() && !w.starts_with('#')) {
-        let w2 = w.trim_start_matches('?');
-        let (slug, pin) = w2.split_once('=').map_or((w2, None), |(a, b)| (a, Some(b)));
-        if !add_mod(slug, pin, w.starts_with('?'), &mc, &mut seen, &mut modules)? {
+    for w in &entries {
+        let (slug, pin) = split(w);
+        if !add_mod(&slug, pin.as_deref(), w.starts_with('?'), &mc, &listed, &mut seen, &mut modules)? {
             return Err(format!("{slug} has no Fabric {mc} release").into());
         }
     }
