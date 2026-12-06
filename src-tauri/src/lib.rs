@@ -204,7 +204,23 @@ fn rlsync(app: &tauri::AppHandle, path: &str, body: &[u8]) -> serde_json::Value 
         "/discord" => {
             let d = &app.state::<AppState>().discord;
             match op {
-                "init" => d.init(args.first().cloned().unwrap_or_default(), args.get(1).and_then(Value::as_str).unwrap_or_default().to_string()),
+                "init" => {
+                    let a = args.first().cloned().unwrap_or_default();
+                    let lang = &app.state::<AppState>().lang;
+                    let q = |id: &str, ph: Option<&HashMap<String, String>>| lang.query_js(id, ph).ok().flatten().unwrap_or_default();
+                    let short_id: HashMap<String, String> = [("shortId".to_string(), a["serv"]["shortId"].as_str().unwrap_or_default().to_string())].into();
+                    let activity = json!({
+                        "details": a["details"].as_str().map(str::to_string).unwrap_or_else(|| q("discord.waiting", None)),
+                        "state": q("discord.state", Some(&short_id)),
+                        "largeImageKey": a["serv"]["largeImageKey"],
+                        "largeImageText": a["serv"]["largeImageText"],
+                        "smallImageKey": a["gen"]["smallImageKey"],
+                        "smallImageText": a["gen"]["smallImageText"],
+                        "startTimestamp": std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |t| t.as_millis() as u64),
+                        "instance": false,
+                    });
+                    d.init(activity, a["gen"]["clientId"].as_str().unwrap_or_default().to_string());
+                }
                 "updateDetails" => d.update_details(args.first().cloned().unwrap_or_default()),
                 "shutdown" => d.shutdown(),
                 other => return Err(format!("unknown discord op {other}")),

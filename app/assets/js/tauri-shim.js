@@ -146,23 +146,10 @@
     }
   }
 
-  // `discordwrapper.js`: the activity is built here as before, presence runs in Rust (`shell.rs`).
-  let discordActivity;
+  // `discordwrapper.js`: the activity is built and presence runs in Rust (`shell.rs`).
   const discord = proxy("discord");
   const DiscordWrapper = {
-    initRPC(gen, serv, initialDetails = LangLoader.queryJS("discord.waiting")) {
-      discordActivity = {
-        details: initialDetails,
-        state: LangLoader.queryJS("discord.state", { shortId: serv.shortId }),
-        largeImageKey: serv.largeImageKey,
-        largeImageText: serv.largeImageText,
-        smallImageKey: gen.smallImageKey,
-        smallImageText: gen.smallImageText,
-        startTimestamp: Date.now(),
-        instance: false,
-      };
-      discord.init(discordActivity, gen.clientId);
-    },
+    initRPC: (gen, serv, details) => discord.init({ gen, serv, details }),
     updateDetails: (details) => discord.updateDetails(details),
     shutdownRPC: () => discord.shutdown(),
   };

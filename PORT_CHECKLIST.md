@@ -13,12 +13,12 @@ About 5,100 lines of JS remain: UI scripts (~4,500), shim glue (~520), build too
 ## B. Delete dead glue
 - [x] `distromanager.js` is NOT dead: the shim bundles it and runs it at startup against the Rust-backed `helios-core/common`. Keep until the UI stops using `require`.
 - [x] `ipcconstants.js` removed (constants now in `tauri-shim.js`). `tauri-pre.js` must stay: the vendored helios-distribution-types scripts need `window.exports`.
-- [ ] `langloader.js` is still needed at build time by `scripts/render-views.js` (renders EJS); only removable together with that script (section C).
+- [x] `langloader.js` removed along with `render-views.js` (`lang.rs` is shared with `build.rs`). Unused npm deps (`ejs`, `fs-extra`, `lodash.merge`, `toml`) dropped.
 - [x] `ipcRenderer.send` now throws on unknown channels (all channels the scripts use are handled). Not yet exercised in the running app.
 
 ## C. Move remaining logic into Rust
-- [ ] Build the Discord activity in Rust (`shell.rs`) instead of the shim; presence already runs there.
-- [ ] (Optional) Replace `scripts/render-views.js` with a `build.rs` step.
+- [x] Discord activity is built in Rust (`lib.rs` `/discord` init, using `lang.rs`); the shim only forwards `{gen, serv, details}`. Builds and the app boots; presence itself untested (needs a running Discord client).
+- [x] `scripts/render-views.js` replaced by `src-tauri/build.rs` (mini EJS evaluator + post-processing). Its `web/` output is byte-identical to the Node render. Still needs `npm ci` for jquery and the vendored types.
 
 ## D. UI scripts (decision needed)
 `RUST_PORT.md` plans to keep the JS UI. ~4,500 lines of DOM glue.

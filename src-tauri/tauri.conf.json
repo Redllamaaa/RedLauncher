@@ -4,9 +4,7 @@
   "version": "2.1.9",
   "identifier": "com.redllamaaa.redlauncher",
   "build": {
-    "frontendDist": "../web",
-    "beforeBuildCommand": "node scripts/render-views.js",
-    "beforeDevCommand": "node scripts/render-views.js"
+    "frontendDist": "../web"
   },
   "app": {
     "windows": [
