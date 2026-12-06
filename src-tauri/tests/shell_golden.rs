@@ -1,27 +1,15 @@
-use redlauncher_lib::shell::{pick_update, set_activity_args, trash_item};
+use redlauncher_lib::shell::{set_activity_args, trash_item};
 use serde_json::{json, Value};
 
+// `tauri-plugin-updater` decides "update available" with `semver::Version` (remote > current).
 #[test]
 fn newer_matches_node_semver_gt() {
     let cases: Vec<Value> = serde_json::from_str(include_str!("fixtures/shell_golden.json")).unwrap();
     for c in &cases {
         let (a, b) = (c["a"].as_str().unwrap(), c["b"].as_str().unwrap());
-        let rel = json!([{ "tag_name": format!("v{a}"), "prerelease": true, "html_url": "u" }]);
-        assert_eq!(pick_update(&rel, b, true).is_some(), c["gt"].as_bool().unwrap(), "gt({a}, {b})");
+        let gt = semver::Version::parse(a).unwrap() > semver::Version::parse(b).unwrap();
+        assert_eq!(gt, c["gt"].as_bool().unwrap(), "gt({a}, {b})");
     }
-}
-
-#[test]
-fn picks_newest_allowed_release() {
-    let rels = json!([
-        { "tag_name": "v2.3.0", "draft": true, "html_url": "draft" },
-        { "tag_name": "v2.2.0-beta.1", "prerelease": true, "html_url": "beta" },
-        { "tag_name": "v2.1.10", "html_url": "stable" },
-        { "tag_name": "v2.1.9", "html_url": "same" },
-    ]);
-    assert_eq!(pick_update(&rels, "2.1.9", false).unwrap(), json!({ "version": "2.1.10", "url": "stable" }));
-    assert_eq!(pick_update(&rels, "2.1.9", true).unwrap()["url"], "beta");
-    assert!(pick_update(&rels, "2.1.10", false).is_none());
 }
 
 // Hand-written from discord-rpc's `setActivity` (the discord-rpc-patch package is not installed

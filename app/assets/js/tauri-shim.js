@@ -124,26 +124,24 @@
       .then((reply) => (listeners[replyChannel] || []).forEach((fn) => fn({}, ...reply)));
   }
 
-  // `index.js`'s auto updater: a GitHub release check (`updater.rs`). There is no in-place install:
-  // "update-downloaded" is sent right after "update-available" so the UI offers its button, and
-  // `installUpdateNow` opens the release page.
-  let allowPrerelease = false, updateUrl;
-  function autoUpdateAction(action, data) {
+  // `index.js`'s auto updater, on `tauri-plugin-updater` (`shell.rs`): check, then download at once
+  // (as electron-updater's autoDownload did), then install and restart on "Install now".
+  function autoUpdateAction(action) {
     const emit = (...a) => setTimeout(() => (listeners.autoUpdateNotification || []).forEach((fn) => fn({}, ...a)), 0);
-    const version = () => rpc("app", { op: "getVersion" });
+    const up = (op) => rpcAsync("updater", { op });
     switch (action) {
-      case "initAutoUpdater": allowPrerelease = !!data; emit("ready"); break;
+      case "initAutoUpdater": emit("ready"); break; // allowPrerelease is not supported (see `Updater::check`)
       case "checkForUpdate":
         emit("checking-for-update");
-        rpcAsync("updater", { args: [version(), allowPrerelease] }).then((info) => {
+        up("check").then(async (info) => {
           if (!info) return emit("update-not-available", {});
-          updateUrl = info.url;
           emit("update-available", info);
+          await up("download");
           emit("update-downloaded", info);
         }).catch((err) => emit("realerror", { message: String(err) }));
         break;
-      case "allowPrereleaseChange": allowPrerelease = !!data || !!rpc("semver", { op: "prerelease", args: [version()] })?.length; break;
-      case "installUpdateNow": if (updateUrl) rpc("shell", { args: [updateUrl] }); break;
+      case "allowPrereleaseChange": break;
+      case "installUpdateNow": up("install").catch((err) => emit("realerror", { message: String(err) })); break;
       default: log(`autoUpdateAction ${action} unknown`);
     }
   }
