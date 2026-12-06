@@ -300,6 +300,16 @@
     patch() { return this._call("patch"); }
   }
 
+  // `authmanager.rs`: every call settles as the original's promise did. The reply is `{ ok }` (null =
+  // undefined), `{ displayable }` (thrown as the plain object the login views test with
+  // `isDisplayableError`) or `{ error }` (a rejected Error).
+  const AuthManager = Object.fromEntries(["addMojangAccount", "addMicrosoftAccount", "removeMojangAccount", "removeMicrosoftAccount", "validateSelected"].map((op) => [op, async (...args) => {
+    const r = await rpcAsync("authmanager", { op, args, clientId: ipcconstants.AZURE_CLIENT_ID });
+    if (r.displayable) throw r.displayable;
+    if (r.error !== undefined) throw new Error(r.error);
+    return r.ok ?? undefined;
+  }]));
+
   const heliosCommon = {
     validateLocalFile: (path, algo, hash) => dlCall("validateLocalFile", path, algo, hash ?? null),
     RestResponseStatus: { SUCCESS: 0, ERROR: 1 },
@@ -317,6 +327,7 @@
 
   const ported = {
     configmanager: ConfigManager,
+    authmanager: AuthManager,
     processbuilder: ProcessBuilder,
     forgepatcher: ForgePatcher,
     langloader: LangLoader,
