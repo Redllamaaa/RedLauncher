@@ -17,7 +17,7 @@ use regex::{NoExpand, Regex};
 use serde_json::{json, Value};
 use std::fs;
 use std::io::Read;
-use std::sync::OnceLock;
+use std::sync::{atomic::Ordering, OnceLock};
 
 type R<T> = Result<T, String>;
 const TE: &str = "TypeError";
@@ -371,7 +371,8 @@ impl<'a> Pb<'a> {
                             let os = &rule["os"];
                             let version_ok = match os.get("version").filter(|v| !v.is_null()) {
                                 None => true,
-                                Some(v) => Regex::new(text(v)?).map_err(|e| e.to_string())?.is_match(self.os_release),
+                                // ponytail: a pattern the regex crate rejects (lookahead, backreference) counts as no match, not a launch failure.
+                                Some(v) => Regex::new(text(v)?).is_ok_and(|r| r.is_match(self.os_release)),
                             };
                             let allow = rule["action"].as_str() == Some("allow");
                             if os["name"].as_str() == Some(get_mojang_os(self.platform)) && version_ok {
@@ -583,10 +584,11 @@ fn module_libraries(mdl: &Module) -> R<Libs> {
 // ---- spawning ----------------------------------------------------------------------------------
 
 /// The game process's output and exit, queued for the renderer (`drain`), like `dl::api::State`.
-// ponytail: one game process at a time, as in the launcher; a second launch shares the queue.
+// A new `build` supersedes the previous game: its output is dropped and its poller gets a close.
 #[derive(Default)]
 pub struct State {
     queue: std::sync::Arc<std::sync::Mutex<Vec<Value>>>,
+    cur: std::sync::Arc<std::sync::atomic::AtomicU64>,
 }
 
 fn temp_native_path(folder: &str) -> String {
@@ -607,19 +609,24 @@ fn os_release(platform: &str) -> String {
 /// `drain` returns the queued `{stream, data}` and `{close: code}` events.
 pub fn call(st: &State, op: &str, a: &[Value], platform: &str, arch: &str, app_js_dir: &str) -> R<Option<Value>> {
     match op {
+        "drain" if a.first().and_then(Value::as_u64) != Some(st.cur.load(Ordering::SeqCst)) => Ok(Some(json!([{ "close": null }]))),
         "drain" => Ok(Some(Value::Array(std::mem::take(&mut *st.queue.lock().map_err(|e| e.to_string())?)))),
         "build" => {
             let mut input = a.first().cloned().ok_or(TE)?;
             input["tempNativePath"] = json!(temp_native_path(input["cfg"]["tempNativeFolder"].as_str().unwrap_or_default()));
             input["env"] = json!({ "platform": platform, "arch": arch, "osRelease": os_release(platform), "appJsDir": app_js_dir });
-            let args = build(&input)?;
-            spawn(st, &input, &args).map(|_| None)
+            let temp = input["tempNativePath"].as_str().unwrap_or_default().to_string();
+            let spawned = build(&input).and_then(|args| spawn(st, &input, &args));
+            if spawned.is_err() {
+                let _ = fs::remove_dir_all(temp); // extracted natives of a launch that never started
+            }
+            spawned.map(|id| Some(json!(id)))
         }
         other => Err(format!("unknown processbuilder op {other}")),
     }
 }
 
-fn spawn(st: &State, input: &Value, args: &Value) -> R<()> {
+fn spawn(st: &State, input: &Value, args: &Value) -> R<u64> {
     use std::process::{Command, Stdio};
     let cfg = &input["cfg"];
     let game_dir = path_join_all(&[cfg["instanceDir"].as_str().unwrap_or_default(), input["server"]["rawServer"]["id"].as_str().unwrap_or_default()]);
@@ -632,26 +639,36 @@ fn spawn(st: &State, input: &Value, args: &Value) -> R<()> {
         std::os::windows::process::CommandExt::creation_flags(&mut cmd, 0x0000_0008); // DETACHED_PROCESS
     }
     let mut child = cmd.spawn().map_err(|e| e.to_string())?;
+    let id = st.cur.fetch_add(1, Ordering::SeqCst) + 1;
+    st.queue.lock().map_err(|e| e.to_string())?.clear();
     let pump = |mut r: Box<dyn Read + Send>, stream: &'static str| {
-        let q = st.queue.clone();
+        let (q, cur) = (st.queue.clone(), st.cur.clone());
         std::thread::spawn(move || {
-            let mut buf = [0u8; 8192];
+            let (mut buf, mut pending) = ([0u8; 8192], Vec::new());
             while let Ok(n @ 1..) = r.read(&mut buf) {
-                if let Ok(mut q) = q.lock() {
-                    q.push(json!({ "stream": stream, "data": String::from_utf8_lossy(&buf[..n]) }));
+                pending.extend_from_slice(&buf[..n]);
+                // keep a character split across reads (an incomplete tail) for the next one, like setEncoding('utf8')
+                let keep = match std::str::from_utf8(&pending) {
+                    Err(e) if e.error_len().is_none() => pending.len() - e.valid_up_to(),
+                    _ => 0,
+                };
+                let tail = pending.split_off(pending.len() - keep);
+                if let Some(mut q) = q.lock().ok().filter(|_| cur.load(Ordering::SeqCst) == id) {
+                    q.push(json!({ "stream": stream, "data": String::from_utf8_lossy(&pending) }));
                 }
+                pending = tail;
             }
         })
     };
     let readers = [pump(Box::new(child.stdout.take().ok_or(TE)?), "stdout"), pump(Box::new(child.stderr.take().ok_or(TE)?), "stderr")];
-    let (q, temp) = (st.queue.clone(), input["tempNativePath"].as_str().unwrap_or_default().to_string());
+    let (q, cur, temp) = (st.queue.clone(), st.cur.clone(), input["tempNativePath"].as_str().unwrap_or_default().to_string());
     std::thread::spawn(move || {
         let code = child.wait().ok().and_then(|s| s.code());
         readers.into_iter().for_each(|r| drop(r.join()));
         let _ = fs::remove_dir_all(temp);
-        if let Ok(mut q) = q.lock() {
+        if let Some(mut q) = q.lock().ok().filter(|_| cur.load(Ordering::SeqCst) == id) {
             q.push(json!({ "close": code }));
         }
     });
-    Ok(())
+    Ok(id)
 }

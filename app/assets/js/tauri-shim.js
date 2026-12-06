@@ -270,7 +270,7 @@
     static getClasspathSeparator() { return window.process.platform === "win32" ? ";" : ":"; }
     build() {
       const id = this.server.rawServer.id, C = ConfigManager;
-      rpc("processbuilder", { op: "build", args: [{
+      const spawned = rpc("processbuilder", { op: "build", args: [{
         server: this.server, vanillaManifest: this.vanillaManifest, modManifest: this.modManifest, authUser: this.authUser, launcherVersion: this.launcherVersion,
         cfg: {
           instanceDir: C.getInstanceDirectory(), commonDir: C.getCommonDirectory(), modConfig: C.getModConfiguration(id).mods, maxRAM: C.getMaxRAM(id), minRAM: C.getMinRAM(id), jvmOptions: C.getJVMOptions(id),
@@ -280,7 +280,7 @@
       }] });
       const child = Object.assign(emitter(), { stdout: emitter(), stderr: emitter() });
       const timer = setInterval(async () => {
-        for (const ev of await rpcAsync("processbuilder", { op: "drain", args: [] })) {
+        for (const ev of await rpcAsync("processbuilder", { op: "drain", args: [spawned] })) {
           if (ev.stream) child[ev.stream].emit("data", ev.data);
           else { clearInterval(timer); child.emit("close", ev.close, null); }
         }
