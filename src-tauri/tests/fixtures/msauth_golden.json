@@ -1,0 +1,3417 @@
+{
+ "scenarios": [
+  {
+   "name": "token auth ok",
+   "api": "ms",
+   "op": "getAccessToken",
+   "args": [
+    "FAKE_AUTH_CODE",
+    false,
+    "FAKE_CLIENT_ID"
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "body": "{\"token_type\":\"Bearer\",\"scope\":\"XboxLive.signin\",\"expires_in\":86400,\"access_token\":\"FAKE_MS_ACCESS_TOKEN\",\"refresh_token\":\"FAKE_MS_REFRESH_TOKEN\"}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 0,
+    "error": false,
+    "data": {
+     "token_type": "Bearer",
+     "scope": "XboxLive.signin",
+     "expires_in": 86400,
+     "access_token": "FAKE_MS_ACCESS_TOKEN",
+     "refresh_token": "FAKE_MS_REFRESH_TOKEN"
+    }
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/token",
+     "headers": {
+      "content-type": "application/x-www-form-urlencoded",
+      "accept": "application/json"
+     },
+     "body": "client_id=FAKE_CLIENT_ID&scope=XboxLive.signin+offline_access&redirect_uri=https%3A%2F%2Flogin.microsoftonline.com%2Fcommon%2Foauth2%2Fnativeclient&code=FAKE_AUTH_CODE&grant_type=authorization_code"
+    }
+   ]
+  },
+  {
+   "name": "token refresh ok",
+   "api": "ms",
+   "op": "getAccessToken",
+   "args": [
+    "FAKE_MS_REFRESH_TOKEN",
+    true,
+    "FAKE_CLIENT_ID"
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "body": "{\"token_type\":\"Bearer\",\"scope\":\"XboxLive.signin\",\"expires_in\":86400,\"access_token\":\"FAKE_MS_ACCESS_TOKEN\",\"refresh_token\":\"FAKE_MS_REFRESH_TOKEN\"}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 0,
+    "error": false,
+    "data": {
+     "token_type": "Bearer",
+     "scope": "XboxLive.signin",
+     "expires_in": 86400,
+     "access_token": "FAKE_MS_ACCESS_TOKEN",
+     "refresh_token": "FAKE_MS_REFRESH_TOKEN"
+    }
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/token",
+     "headers": {
+      "content-type": "application/x-www-form-urlencoded",
+      "accept": "application/json"
+     },
+     "body": "client_id=FAKE_CLIENT_ID&scope=XboxLive.signin+offline_access&redirect_uri=https%3A%2F%2Flogin.microsoftonline.com%2Fcommon%2Foauth2%2Fnativeclient&refresh_token=FAKE_MS_REFRESH_TOKEN&grant_type=refresh_token"
+    }
+   ]
+  },
+  {
+   "name": "token refresh expired (invalid_grant)",
+   "api": "ms",
+   "op": "getAccessToken",
+   "args": [
+    "FAKE_MS_REFRESH_TOKEN",
+    true,
+    "FAKE_CLIENT_ID"
+   ],
+   "responses": [
+    {
+     "status": 400,
+     "body": "{\"error\":\"invalid_grant\",\"error_description\":\"The refresh token has expired.\"}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "microsoftErrorCode": 0
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/token",
+     "headers": {
+      "content-type": "application/x-www-form-urlencoded",
+      "accept": "application/json"
+     },
+     "body": "client_id=FAKE_CLIENT_ID&scope=XboxLive.signin+offline_access&redirect_uri=https%3A%2F%2Flogin.microsoftonline.com%2Fcommon%2Foauth2%2Fnativeclient&refresh_token=FAKE_MS_REFRESH_TOKEN&grant_type=refresh_token"
+    }
+   ]
+  },
+  {
+   "name": "token 500 html",
+   "api": "ms",
+   "op": "getAccessToken",
+   "args": [
+    "FAKE_AUTH_CODE",
+    false,
+    "FAKE_CLIENT_ID"
+   ],
+   "responses": [
+    {
+     "status": 500,
+     "body": "<html>oops</html>"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "microsoftErrorCode": 0
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/token",
+     "headers": {
+      "content-type": "application/x-www-form-urlencoded",
+      "accept": "application/json"
+     },
+     "body": "client_id=FAKE_CLIENT_ID&scope=XboxLive.signin+offline_access&redirect_uri=https%3A%2F%2Flogin.microsoftonline.com%2Fcommon%2Foauth2%2Fnativeclient&code=FAKE_AUTH_CODE&grant_type=authorization_code"
+    }
+   ]
+  },
+  {
+   "name": "token 200 invalid json",
+   "api": "ms",
+   "op": "getAccessToken",
+   "args": [
+    "FAKE_AUTH_CODE",
+    false,
+    "FAKE_CLIENT_ID"
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "body": "not json"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "microsoftErrorCode": 0
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/token",
+     "headers": {
+      "content-type": "application/x-www-form-urlencoded",
+      "accept": "application/json"
+     },
+     "body": "client_id=FAKE_CLIENT_ID&scope=XboxLive.signin+offline_access&redirect_uri=https%3A%2F%2Flogin.microsoftonline.com%2Fcommon%2Foauth2%2Fnativeclient&code=FAKE_AUTH_CODE&grant_type=authorization_code"
+    }
+   ]
+  },
+  {
+   "name": "token 200 empty body",
+   "api": "ms",
+   "op": "getAccessToken",
+   "args": [
+    "FAKE_AUTH_CODE",
+    false,
+    "FAKE_CLIENT_ID"
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "body": ""
+    }
+   ],
+   "returned": {
+    "responseStatus": 0,
+    "error": false,
+    "data": ""
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/token",
+     "headers": {
+      "content-type": "application/x-www-form-urlencoded",
+      "accept": "application/json"
+     },
+     "body": "client_id=FAKE_CLIENT_ID&scope=XboxLive.signin+offline_access&redirect_uri=https%3A%2F%2Flogin.microsoftonline.com%2Fcommon%2Foauth2%2Fnativeclient&code=FAKE_AUTH_CODE&grant_type=authorization_code"
+    }
+   ]
+  },
+  {
+   "name": "token 204",
+   "api": "ms",
+   "op": "getAccessToken",
+   "args": [
+    "FAKE_AUTH_CODE",
+    false,
+    "FAKE_CLIENT_ID"
+   ],
+   "responses": [
+    {
+     "status": 204,
+     "body": ""
+    }
+   ],
+   "returned": {
+    "responseStatus": 0,
+    "error": false,
+    "data": ""
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/token",
+     "headers": {
+      "content-type": "application/x-www-form-urlencoded",
+      "accept": "application/json"
+     },
+     "body": "client_id=FAKE_CLIENT_ID&scope=XboxLive.signin+offline_access&redirect_uri=https%3A%2F%2Flogin.microsoftonline.com%2Fcommon%2Foauth2%2Fnativeclient&code=FAKE_AUTH_CODE&grant_type=authorization_code"
+    }
+   ]
+  },
+  {
+   "name": "token 400 with XErr",
+   "api": "ms",
+   "op": "getAccessToken",
+   "args": [
+    "FAKE_AUTH_CODE",
+    false,
+    "FAKE_CLIENT_ID"
+   ],
+   "responses": [
+    {
+     "status": 401,
+     "body": "{\"Identity\":\"0\",\"XErr\":2148916233,\"Message\":\"\",\"Redirect\":\"https://example.invalid/\"}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "microsoftErrorCode": 2148916233
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/token",
+     "headers": {
+      "content-type": "application/x-www-form-urlencoded",
+      "accept": "application/json"
+     },
+     "body": "client_id=FAKE_CLIENT_ID&scope=XboxLive.signin+offline_access&redirect_uri=https%3A%2F%2Flogin.microsoftonline.com%2Fcommon%2Foauth2%2Fnativeclient&code=FAKE_AUTH_CODE&grant_type=authorization_code"
+    }
+   ]
+  },
+  {
+   "name": "token connection refused",
+   "api": "ms",
+   "op": "getAccessToken",
+   "args": [
+    "FAKE_AUTH_CODE",
+    false,
+    "FAKE_CLIENT_ID"
+   ],
+   "responses": [],
+   "refused": true,
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "microsoftErrorCode": 0
+   },
+   "requests": []
+  },
+  {
+   "name": "token special chars in code",
+   "api": "ms",
+   "op": "getAccessToken",
+   "args": [
+    "a b&c=d+é/?",
+    false,
+    "FAKE_CLIENT_ID"
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "body": "{\"token_type\":\"Bearer\",\"scope\":\"XboxLive.signin\",\"expires_in\":86400,\"access_token\":\"FAKE_MS_ACCESS_TOKEN\",\"refresh_token\":\"FAKE_MS_REFRESH_TOKEN\"}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 0,
+    "error": false,
+    "data": {
+     "token_type": "Bearer",
+     "scope": "XboxLive.signin",
+     "expires_in": 86400,
+     "access_token": "FAKE_MS_ACCESS_TOKEN",
+     "refresh_token": "FAKE_MS_REFRESH_TOKEN"
+    }
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/token",
+     "headers": {
+      "content-type": "application/x-www-form-urlencoded",
+      "accept": "application/json"
+     },
+     "body": "client_id=FAKE_CLIENT_ID&scope=XboxLive.signin+offline_access&redirect_uri=https%3A%2F%2Flogin.microsoftonline.com%2Fcommon%2Foauth2%2Fnativeclient&code=a+b%26c%3Dd%2B%C3%A9%2F%3F&grant_type=authorization_code"
+    }
+   ]
+  },
+  {
+   "name": "xbl ok",
+   "api": "ms",
+   "op": "getXBLToken",
+   "args": [
+    "FAKE_MS_ACCESS_TOKEN"
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "body": "{\"IssueInstant\":\"x\",\"NotAfter\":\"y\",\"Token\":\"FAKE_XBL_TOKEN\",\"DisplayClaims\":{\"xui\":[{\"uhs\":\"FAKE_UHS\"}]}}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 0,
+    "error": false,
+    "data": {
+     "IssueInstant": "x",
+     "NotAfter": "y",
+     "Token": "FAKE_XBL_TOKEN",
+     "DisplayClaims": {
+      "xui": [
+       {
+        "uhs": "FAKE_UHS"
+       }
+      ]
+     }
+    }
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/xbl",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "Properties": {
+       "AuthMethod": "RPS",
+       "SiteName": "user.auth.xboxlive.com",
+       "RpsTicket": "d=FAKE_MS_ACCESS_TOKEN"
+      },
+      "RelyingParty": "http://auth.xboxlive.com",
+      "TokenType": "JWT"
+     }
+    }
+   ]
+  },
+  {
+   "name": "xbl 400",
+   "api": "ms",
+   "op": "getXBLToken",
+   "args": [
+    "FAKE_MS_ACCESS_TOKEN"
+   ],
+   "responses": [
+    {
+     "status": 400,
+     "body": "{\"error\":\"bad\"}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "microsoftErrorCode": 0
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/xbl",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "Properties": {
+       "AuthMethod": "RPS",
+       "SiteName": "user.auth.xboxlive.com",
+       "RpsTicket": "d=FAKE_MS_ACCESS_TOKEN"
+      },
+      "RelyingParty": "http://auth.xboxlive.com",
+      "TokenType": "JWT"
+     }
+    }
+   ]
+  },
+  {
+   "name": "xbl 500 not retried (POST)",
+   "api": "ms",
+   "op": "getXBLToken",
+   "args": [
+    "FAKE_MS_ACCESS_TOKEN"
+   ],
+   "responses": [
+    {
+     "status": 500,
+     "body": ""
+    },
+    {
+     "status": 200,
+     "body": "{\"IssueInstant\":\"x\",\"NotAfter\":\"y\",\"Token\":\"FAKE_XBL_TOKEN\",\"DisplayClaims\":{\"xui\":[{\"uhs\":\"FAKE_UHS\"}]}}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "microsoftErrorCode": 0
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/xbl",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "Properties": {
+       "AuthMethod": "RPS",
+       "SiteName": "user.auth.xboxlive.com",
+       "RpsTicket": "d=FAKE_MS_ACCESS_TOKEN"
+      },
+      "RelyingParty": "http://auth.xboxlive.com",
+      "TokenType": "JWT"
+     }
+    }
+   ]
+  },
+  {
+   "name": "xbl undefined token",
+   "api": "ms",
+   "op": "getXBLToken",
+   "args": [
+    null
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "body": "{\"IssueInstant\":\"x\",\"NotAfter\":\"y\",\"Token\":\"FAKE_XBL_TOKEN\",\"DisplayClaims\":{\"xui\":[{\"uhs\":\"FAKE_UHS\"}]}}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 0,
+    "error": false,
+    "data": {
+     "IssueInstant": "x",
+     "NotAfter": "y",
+     "Token": "FAKE_XBL_TOKEN",
+     "DisplayClaims": {
+      "xui": [
+       {
+        "uhs": "FAKE_UHS"
+       }
+      ]
+     }
+    }
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/xbl",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "Properties": {
+       "AuthMethod": "RPS",
+       "SiteName": "user.auth.xboxlive.com",
+       "RpsTicket": "d=null"
+      },
+      "RelyingParty": "http://auth.xboxlive.com",
+      "TokenType": "JWT"
+     }
+    }
+   ]
+  },
+  {
+   "name": "xsts ok",
+   "api": "ms",
+   "op": "getXSTSToken",
+   "args": [
+    {
+     "IssueInstant": "x",
+     "NotAfter": "y",
+     "Token": "FAKE_XBL_TOKEN",
+     "DisplayClaims": {
+      "xui": [
+       {
+        "uhs": "FAKE_UHS"
+       }
+      ]
+     }
+    }
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "body": "{\"IssueInstant\":\"x\",\"NotAfter\":\"y\",\"Token\":\"FAKE_XSTS_TOKEN\",\"DisplayClaims\":{\"xui\":[{\"uhs\":\"FAKE_UHS\"}]}}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 0,
+    "error": false,
+    "data": {
+     "IssueInstant": "x",
+     "NotAfter": "y",
+     "Token": "FAKE_XSTS_TOKEN",
+     "DisplayClaims": {
+      "xui": [
+       {
+        "uhs": "FAKE_UHS"
+       }
+      ]
+     }
+    }
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/xsts",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "Properties": {
+       "SandboxId": "RETAIL",
+       "UserTokens": [
+        "FAKE_XBL_TOKEN"
+       ]
+      },
+      "RelyingParty": "rp://api.minecraftservices.com/",
+      "TokenType": "JWT"
+     }
+    }
+   ]
+  },
+  {
+   "name": "xsts no xbox account",
+   "api": "ms",
+   "op": "getXSTSToken",
+   "args": [
+    {
+     "IssueInstant": "x",
+     "NotAfter": "y",
+     "Token": "FAKE_XBL_TOKEN",
+     "DisplayClaims": {
+      "xui": [
+       {
+        "uhs": "FAKE_UHS"
+       }
+      ]
+     }
+    }
+   ],
+   "responses": [
+    {
+     "status": 401,
+     "body": "{\"Identity\":\"0\",\"XErr\":2148916233,\"Message\":\"\",\"Redirect\":\"https://example.invalid/\"}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "microsoftErrorCode": 2148916233
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/xsts",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "Properties": {
+       "SandboxId": "RETAIL",
+       "UserTokens": [
+        "FAKE_XBL_TOKEN"
+       ]
+      },
+      "RelyingParty": "rp://api.minecraftservices.com/",
+      "TokenType": "JWT"
+     }
+    }
+   ]
+  },
+  {
+   "name": "xsts banned country",
+   "api": "ms",
+   "op": "getXSTSToken",
+   "args": [
+    {
+     "IssueInstant": "x",
+     "NotAfter": "y",
+     "Token": "FAKE_XBL_TOKEN",
+     "DisplayClaims": {
+      "xui": [
+       {
+        "uhs": "FAKE_UHS"
+       }
+      ]
+     }
+    }
+   ],
+   "responses": [
+    {
+     "status": 401,
+     "body": "{\"Identity\":\"0\",\"XErr\":2148916235,\"Message\":\"\",\"Redirect\":\"https://example.invalid/\"}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "microsoftErrorCode": 2148916235
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/xsts",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "Properties": {
+       "SandboxId": "RETAIL",
+       "UserTokens": [
+        "FAKE_XBL_TOKEN"
+       ]
+      },
+      "RelyingParty": "rp://api.minecraftservices.com/",
+      "TokenType": "JWT"
+     }
+    }
+   ]
+  },
+  {
+   "name": "xsts under 18",
+   "api": "ms",
+   "op": "getXSTSToken",
+   "args": [
+    {
+     "IssueInstant": "x",
+     "NotAfter": "y",
+     "Token": "FAKE_XBL_TOKEN",
+     "DisplayClaims": {
+      "xui": [
+       {
+        "uhs": "FAKE_UHS"
+       }
+      ]
+     }
+    }
+   ],
+   "responses": [
+    {
+     "status": 401,
+     "body": "{\"Identity\":\"0\",\"XErr\":2148916238,\"Message\":\"\",\"Redirect\":\"https://example.invalid/\"}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "microsoftErrorCode": 2148916238
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/xsts",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "Properties": {
+       "SandboxId": "RETAIL",
+       "UserTokens": [
+        "FAKE_XBL_TOKEN"
+       ]
+      },
+      "RelyingParty": "rp://api.minecraftservices.com/",
+      "TokenType": "JWT"
+     }
+    }
+   ]
+  },
+  {
+   "name": "xsts unknown XErr",
+   "api": "ms",
+   "op": "getXSTSToken",
+   "args": [
+    {
+     "IssueInstant": "x",
+     "NotAfter": "y",
+     "Token": "FAKE_XBL_TOKEN",
+     "DisplayClaims": {
+      "xui": [
+       {
+        "uhs": "FAKE_UHS"
+       }
+      ]
+     }
+    }
+   ],
+   "responses": [
+    {
+     "status": 401,
+     "body": "{\"Identity\":\"0\",\"XErr\":2148916227,\"Message\":\"\",\"Redirect\":\"https://example.invalid/\"}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "microsoftErrorCode": 0
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/xsts",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "Properties": {
+       "SandboxId": "RETAIL",
+       "UserTokens": [
+        "FAKE_XBL_TOKEN"
+       ]
+      },
+      "RelyingParty": "rp://api.minecraftservices.com/",
+      "TokenType": "JWT"
+     }
+    }
+   ]
+  },
+  {
+   "name": "xsts XErr as string",
+   "api": "ms",
+   "op": "getXSTSToken",
+   "args": [
+    {
+     "IssueInstant": "x",
+     "NotAfter": "y",
+     "Token": "FAKE_XBL_TOKEN",
+     "DisplayClaims": {
+      "xui": [
+       {
+        "uhs": "FAKE_UHS"
+       }
+      ]
+     }
+    }
+   ],
+   "responses": [
+    {
+     "status": 401,
+     "body": "{\"Identity\":\"0\",\"XErr\":\"2148916233\",\"Message\":\"\",\"Redirect\":\"https://example.invalid/\"}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "microsoftErrorCode": 0
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/xsts",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "Properties": {
+       "SandboxId": "RETAIL",
+       "UserTokens": [
+        "FAKE_XBL_TOKEN"
+       ]
+      },
+      "RelyingParty": "rp://api.minecraftservices.com/",
+      "TokenType": "JWT"
+     }
+    }
+   ]
+  },
+  {
+   "name": "xsts 401 empty body",
+   "api": "ms",
+   "op": "getXSTSToken",
+   "args": [
+    {
+     "IssueInstant": "x",
+     "NotAfter": "y",
+     "Token": "FAKE_XBL_TOKEN",
+     "DisplayClaims": {
+      "xui": [
+       {
+        "uhs": "FAKE_UHS"
+       }
+      ]
+     }
+    }
+   ],
+   "responses": [
+    {
+     "status": 401,
+     "body": ""
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "microsoftErrorCode": 0
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/xsts",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "Properties": {
+       "SandboxId": "RETAIL",
+       "UserTokens": [
+        "FAKE_XBL_TOKEN"
+       ]
+      },
+      "RelyingParty": "rp://api.minecraftservices.com/",
+      "TokenType": "JWT"
+     }
+    }
+   ]
+  },
+  {
+   "name": "xsts 401 non-json",
+   "api": "ms",
+   "op": "getXSTSToken",
+   "args": [
+    {
+     "IssueInstant": "x",
+     "NotAfter": "y",
+     "Token": "FAKE_XBL_TOKEN",
+     "DisplayClaims": {
+      "xui": [
+       {
+        "uhs": "FAKE_UHS"
+       }
+      ]
+     }
+    }
+   ],
+   "responses": [
+    {
+     "status": 401,
+     "body": "denied"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "microsoftErrorCode": 0
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/xsts",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "Properties": {
+       "SandboxId": "RETAIL",
+       "UserTokens": [
+        "FAKE_XBL_TOKEN"
+       ]
+      },
+      "RelyingParty": "rp://api.minecraftservices.com/",
+      "TokenType": "JWT"
+     }
+    }
+   ]
+  },
+  {
+   "name": "xsts 401 null body",
+   "api": "ms",
+   "op": "getXSTSToken",
+   "args": [
+    {
+     "IssueInstant": "x",
+     "NotAfter": "y",
+     "Token": "FAKE_XBL_TOKEN",
+     "DisplayClaims": {
+      "xui": [
+       {
+        "uhs": "FAKE_UHS"
+       }
+      ]
+     }
+    }
+   ],
+   "responses": [
+    {
+     "status": 401,
+     "body": "null"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "microsoftErrorCode": 0
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/xsts",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "Properties": {
+       "SandboxId": "RETAIL",
+       "UserTokens": [
+        "FAKE_XBL_TOKEN"
+       ]
+      },
+      "RelyingParty": "rp://api.minecraftservices.com/",
+      "TokenType": "JWT"
+     }
+    }
+   ]
+  },
+  {
+   "name": "xsts xbl response without Token",
+   "api": "ms",
+   "op": "getXSTSToken",
+   "args": [
+    {
+     "DisplayClaims": {}
+    }
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "body": "{\"IssueInstant\":\"x\",\"NotAfter\":\"y\",\"Token\":\"FAKE_XSTS_TOKEN\",\"DisplayClaims\":{\"xui\":[{\"uhs\":\"FAKE_UHS\"}]}}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 0,
+    "error": false,
+    "data": {
+     "IssueInstant": "x",
+     "NotAfter": "y",
+     "Token": "FAKE_XSTS_TOKEN",
+     "DisplayClaims": {
+      "xui": [
+       {
+        "uhs": "FAKE_UHS"
+       }
+      ]
+     }
+    }
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/xsts",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "Properties": {
+       "SandboxId": "RETAIL",
+       "UserTokens": [
+        null
+       ]
+      },
+      "RelyingParty": "rp://api.minecraftservices.com/",
+      "TokenType": "JWT"
+     }
+    }
+   ]
+  },
+  {
+   "name": "xsts null xbl response",
+   "api": "ms",
+   "op": "getXSTSToken",
+   "args": [
+    null
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "body": "{\"IssueInstant\":\"x\",\"NotAfter\":\"y\",\"Token\":\"FAKE_XSTS_TOKEN\",\"DisplayClaims\":{\"xui\":[{\"uhs\":\"FAKE_UHS\"}]}}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "microsoftErrorCode": 0
+   },
+   "requests": []
+  },
+  {
+   "name": "mc ok",
+   "api": "ms",
+   "op": "getMCAccessToken",
+   "args": [
+    {
+     "IssueInstant": "x",
+     "NotAfter": "y",
+     "Token": "FAKE_XSTS_TOKEN",
+     "DisplayClaims": {
+      "xui": [
+       {
+        "uhs": "FAKE_UHS"
+       }
+      ]
+     }
+    }
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "body": "{\"username\":\"fake-uuid\",\"roles\":[],\"access_token\":\"FAKE_MC_ACCESS_TOKEN\",\"token_type\":\"Bearer\",\"expires_in\":86400}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 0,
+    "error": false,
+    "data": {
+     "username": "fake-uuid",
+     "roles": [],
+     "access_token": "FAKE_MC_ACCESS_TOKEN",
+     "token_type": "Bearer",
+     "expires_in": 86400
+    }
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/mcauth",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "identityToken": "XBL3.0 x=FAKE_UHS;FAKE_XSTS_TOKEN"
+     }
+    }
+   ]
+  },
+  {
+   "name": "mc xsts without DisplayClaims",
+   "api": "ms",
+   "op": "getMCAccessToken",
+   "args": [
+    {
+     "Token": "FAKE_XSTS_TOKEN"
+    }
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "body": "{\"username\":\"fake-uuid\",\"roles\":[],\"access_token\":\"FAKE_MC_ACCESS_TOKEN\",\"token_type\":\"Bearer\",\"expires_in\":86400}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "microsoftErrorCode": 0
+   },
+   "requests": []
+  },
+  {
+   "name": "mc xsts with empty xui",
+   "api": "ms",
+   "op": "getMCAccessToken",
+   "args": [
+    {
+     "Token": "FAKE_XSTS_TOKEN",
+     "DisplayClaims": {
+      "xui": []
+     }
+    }
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "body": "{\"username\":\"fake-uuid\",\"roles\":[],\"access_token\":\"FAKE_MC_ACCESS_TOKEN\",\"token_type\":\"Bearer\",\"expires_in\":86400}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "microsoftErrorCode": 0
+   },
+   "requests": []
+  },
+  {
+   "name": "mc xsts without uhs",
+   "api": "ms",
+   "op": "getMCAccessToken",
+   "args": [
+    {
+     "Token": "FAKE_XSTS_TOKEN",
+     "DisplayClaims": {
+      "xui": [
+       {}
+      ]
+     }
+    }
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "body": "{\"username\":\"fake-uuid\",\"roles\":[],\"access_token\":\"FAKE_MC_ACCESS_TOKEN\",\"token_type\":\"Bearer\",\"expires_in\":86400}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 0,
+    "error": false,
+    "data": {
+     "username": "fake-uuid",
+     "roles": [],
+     "access_token": "FAKE_MC_ACCESS_TOKEN",
+     "token_type": "Bearer",
+     "expires_in": 86400
+    }
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/mcauth",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "identityToken": "XBL3.0 x=undefined;FAKE_XSTS_TOKEN"
+     }
+    }
+   ]
+  },
+  {
+   "name": "mc 401",
+   "api": "ms",
+   "op": "getMCAccessToken",
+   "args": [
+    {
+     "IssueInstant": "x",
+     "NotAfter": "y",
+     "Token": "FAKE_XSTS_TOKEN",
+     "DisplayClaims": {
+      "xui": [
+       {
+        "uhs": "FAKE_UHS"
+       }
+      ]
+     }
+    }
+   ],
+   "responses": [
+    {
+     "status": 401,
+     "body": "{\"path\":\"/authentication/login_with_xbox\",\"error\":\"UnauthorizedOperationException\"}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "microsoftErrorCode": 0
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/mcauth",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "identityToken": "XBL3.0 x=FAKE_UHS;FAKE_XSTS_TOKEN"
+     }
+    }
+   ]
+  },
+  {
+   "name": "mc 403 not retried (POST)",
+   "api": "ms",
+   "op": "getMCAccessToken",
+   "args": [
+    {
+     "IssueInstant": "x",
+     "NotAfter": "y",
+     "Token": "FAKE_XSTS_TOKEN",
+     "DisplayClaims": {
+      "xui": [
+       {
+        "uhs": "FAKE_UHS"
+       }
+      ]
+     }
+    }
+   ],
+   "responses": [
+    {
+     "status": 403,
+     "body": ""
+    },
+    {
+     "status": 200,
+     "body": "{\"username\":\"fake-uuid\",\"roles\":[],\"access_token\":\"FAKE_MC_ACCESS_TOKEN\",\"token_type\":\"Bearer\",\"expires_in\":86400}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "microsoftErrorCode": 0
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/mcauth",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "identityToken": "XBL3.0 x=FAKE_UHS;FAKE_XSTS_TOKEN"
+     }
+    }
+   ]
+  },
+  {
+   "name": "profile ok",
+   "api": "ms",
+   "op": "getMCProfile",
+   "args": [
+    "FAKE_MC_ACCESS_TOKEN"
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "body": "{\"id\":\"00000000000000000000000000000000\",\"name\":\"FakePlayer\",\"skins\":[],\"capes\":[]}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 0,
+    "error": false,
+    "data": {
+     "id": "00000000000000000000000000000000",
+     "name": "FakePlayer",
+     "skins": [],
+     "capes": []
+    }
+   },
+   "requests": [
+    {
+     "method": "GET",
+     "path": "/profile",
+     "headers": {
+      "accept": "application/json",
+      "authorization": "Bearer FAKE_MC_ACCESS_TOKEN"
+     },
+     "body": ""
+    }
+   ]
+  },
+  {
+   "name": "profile 404 (no minecraft entitlement)",
+   "api": "ms",
+   "op": "getMCProfile",
+   "args": [
+    "FAKE_MC_ACCESS_TOKEN"
+   ],
+   "responses": [
+    {
+     "status": 404,
+     "body": "{\"path\":\"/minecraft/profile\",\"errorType\":\"NOT_FOUND\",\"error\":\"NOT_FOUND\"}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "microsoftErrorCode": 1
+   },
+   "requests": [
+    {
+     "method": "GET",
+     "path": "/profile",
+     "headers": {
+      "accept": "application/json",
+      "authorization": "Bearer FAKE_MC_ACCESS_TOKEN"
+     },
+     "body": ""
+    }
+   ]
+  },
+  {
+   "name": "profile 401",
+   "api": "ms",
+   "op": "getMCProfile",
+   "args": [
+    "FAKE_MC_ACCESS_TOKEN"
+   ],
+   "responses": [
+    {
+     "status": 401,
+     "body": "{\"error\":\"x\"}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "microsoftErrorCode": 0
+   },
+   "requests": [
+    {
+     "method": "GET",
+     "path": "/profile",
+     "headers": {
+      "accept": "application/json",
+      "authorization": "Bearer FAKE_MC_ACCESS_TOKEN"
+     },
+     "body": ""
+    }
+   ]
+  },
+  {
+   "name": "profile 500 then ok (GET retried)",
+   "api": "ms",
+   "op": "getMCProfile",
+   "args": [
+    "FAKE_MC_ACCESS_TOKEN"
+   ],
+   "responses": [
+    {
+     "status": 500,
+     "body": ""
+    },
+    {
+     "status": 200,
+     "body": "{\"id\":\"00000000000000000000000000000000\",\"name\":\"FakePlayer\",\"skins\":[],\"capes\":[]}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 0,
+    "error": false,
+    "data": {
+     "id": "00000000000000000000000000000000",
+     "name": "FakePlayer",
+     "skins": [],
+     "capes": []
+    }
+   },
+   "requests": [
+    {
+     "method": "GET",
+     "path": "/profile",
+     "headers": {
+      "accept": "application/json",
+      "authorization": "Bearer FAKE_MC_ACCESS_TOKEN"
+     },
+     "body": ""
+    },
+    {
+     "method": "GET",
+     "path": "/profile",
+     "headers": {
+      "accept": "application/json",
+      "authorization": "Bearer FAKE_MC_ACCESS_TOKEN"
+     },
+     "body": ""
+    }
+   ]
+  },
+  {
+   "name": "profile 500 three times",
+   "api": "ms",
+   "op": "getMCProfile",
+   "args": [
+    "FAKE_MC_ACCESS_TOKEN"
+   ],
+   "responses": [
+    {
+     "status": 500,
+     "body": ""
+    },
+    {
+     "status": 500,
+     "body": ""
+    },
+    {
+     "status": 500,
+     "body": ""
+    },
+    {
+     "status": 200,
+     "body": "{\"id\":\"00000000000000000000000000000000\",\"name\":\"FakePlayer\",\"skins\":[],\"capes\":[]}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "microsoftErrorCode": 0
+   },
+   "requests": [
+    {
+     "method": "GET",
+     "path": "/profile",
+     "headers": {
+      "accept": "application/json",
+      "authorization": "Bearer FAKE_MC_ACCESS_TOKEN"
+     },
+     "body": ""
+    },
+    {
+     "method": "GET",
+     "path": "/profile",
+     "headers": {
+      "accept": "application/json",
+      "authorization": "Bearer FAKE_MC_ACCESS_TOKEN"
+     },
+     "body": ""
+    },
+    {
+     "method": "GET",
+     "path": "/profile",
+     "headers": {
+      "accept": "application/json",
+      "authorization": "Bearer FAKE_MC_ACCESS_TOKEN"
+     },
+     "body": ""
+    }
+   ]
+  },
+  {
+   "name": "profile 429 then 503 then ok",
+   "api": "ms",
+   "op": "getMCProfile",
+   "args": [
+    "FAKE_MC_ACCESS_TOKEN"
+   ],
+   "responses": [
+    {
+     "status": 429,
+     "body": ""
+    },
+    {
+     "status": 503,
+     "body": ""
+    },
+    {
+     "status": 200,
+     "body": "{\"id\":\"00000000000000000000000000000000\",\"name\":\"FakePlayer\",\"skins\":[],\"capes\":[]}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 0,
+    "error": false,
+    "data": {
+     "id": "00000000000000000000000000000000",
+     "name": "FakePlayer",
+     "skins": [],
+     "capes": []
+    }
+   },
+   "requests": [
+    {
+     "method": "GET",
+     "path": "/profile",
+     "headers": {
+      "accept": "application/json",
+      "authorization": "Bearer FAKE_MC_ACCESS_TOKEN"
+     },
+     "body": ""
+    },
+    {
+     "method": "GET",
+     "path": "/profile",
+     "headers": {
+      "accept": "application/json",
+      "authorization": "Bearer FAKE_MC_ACCESS_TOKEN"
+     },
+     "body": ""
+    },
+    {
+     "method": "GET",
+     "path": "/profile",
+     "headers": {
+      "accept": "application/json",
+      "authorization": "Bearer FAKE_MC_ACCESS_TOKEN"
+     },
+     "body": ""
+    }
+   ]
+  },
+  {
+   "name": "profile 408 then ok",
+   "api": "ms",
+   "op": "getMCProfile",
+   "args": [
+    "FAKE_MC_ACCESS_TOKEN"
+   ],
+   "responses": [
+    {
+     "status": 408,
+     "body": ""
+    },
+    {
+     "status": 200,
+     "body": "{\"id\":\"00000000000000000000000000000000\",\"name\":\"FakePlayer\",\"skins\":[],\"capes\":[]}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 0,
+    "error": false,
+    "data": {
+     "id": "00000000000000000000000000000000",
+     "name": "FakePlayer",
+     "skins": [],
+     "capes": []
+    }
+   },
+   "requests": [
+    {
+     "method": "GET",
+     "path": "/profile",
+     "headers": {
+      "accept": "application/json",
+      "authorization": "Bearer FAKE_MC_ACCESS_TOKEN"
+     },
+     "body": ""
+    },
+    {
+     "method": "GET",
+     "path": "/profile",
+     "headers": {
+      "accept": "application/json",
+      "authorization": "Bearer FAKE_MC_ACCESS_TOKEN"
+     },
+     "body": ""
+    }
+   ]
+  },
+  {
+   "name": "profile 404 not retried",
+   "api": "ms",
+   "op": "getMCProfile",
+   "args": [
+    "FAKE_MC_ACCESS_TOKEN"
+   ],
+   "responses": [
+    {
+     "status": 404,
+     "body": ""
+    },
+    {
+     "status": 200,
+     "body": "{\"id\":\"00000000000000000000000000000000\",\"name\":\"FakePlayer\",\"skins\":[],\"capes\":[]}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "microsoftErrorCode": 1
+   },
+   "requests": [
+    {
+     "method": "GET",
+     "path": "/profile",
+     "headers": {
+      "accept": "application/json",
+      "authorization": "Bearer FAKE_MC_ACCESS_TOKEN"
+     },
+     "body": ""
+    }
+   ]
+  },
+  {
+   "name": "profile connection refused (retried)",
+   "api": "ms",
+   "op": "getMCProfile",
+   "args": [
+    "FAKE_MC_ACCESS_TOKEN"
+   ],
+   "responses": [],
+   "refused": true,
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "microsoftErrorCode": 0
+   },
+   "requests": []
+  },
+  {
+   "name": "profile 200 invalid json",
+   "api": "ms",
+   "op": "getMCProfile",
+   "args": [
+    "FAKE_MC_ACCESS_TOKEN"
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "body": "nope"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "microsoftErrorCode": 0
+   },
+   "requests": [
+    {
+     "method": "GET",
+     "path": "/profile",
+     "headers": {
+      "accept": "application/json",
+      "authorization": "Bearer FAKE_MC_ACCESS_TOKEN"
+     },
+     "body": ""
+    }
+   ]
+  },
+  {
+   "name": "authenticate ok",
+   "api": "mojang",
+   "op": "authenticate",
+   "args": [
+    "fake@example.invalid",
+    "FAKE_PASSWORD",
+    "FAKE_CLIENT_TOKEN"
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "body": "{\"accessToken\":\"FAKE_MOJANG_ACCESS\",\"clientToken\":\"FAKE_CLIENT_TOKEN\",\"selectedProfile\":{\"id\":\"fakeid\",\"name\":\"FakePlayer\"},\"availableProfiles\":[]}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 0,
+    "error": false,
+    "data": {
+     "accessToken": "FAKE_MOJANG_ACCESS",
+     "clientToken": "FAKE_CLIENT_TOKEN",
+     "selectedProfile": {
+      "id": "fakeid",
+      "name": "FakePlayer"
+     },
+     "availableProfiles": []
+    }
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/auth/authenticate",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "agent": {
+       "name": "Minecraft",
+       "version": 1
+      },
+      "username": "fake@example.invalid",
+      "password": "FAKE_PASSWORD",
+      "requestUser": true,
+      "clientToken": "FAKE_CLIENT_TOKEN"
+     }
+    }
+   ]
+  },
+  {
+   "name": "authenticate without client token",
+   "api": "mojang",
+   "op": "authenticate",
+   "args": [
+    "fake@example.invalid",
+    "FAKE_PASSWORD",
+    null
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "body": "{\"accessToken\":\"FAKE_MOJANG_ACCESS\",\"clientToken\":\"FAKE_GENERATED\",\"selectedProfile\":null}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 0,
+    "error": false,
+    "data": {
+     "accessToken": "FAKE_MOJANG_ACCESS",
+     "clientToken": "FAKE_GENERATED",
+     "selectedProfile": null
+    }
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/auth/authenticate",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "agent": {
+       "name": "Minecraft",
+       "version": 1
+      },
+      "username": "fake@example.invalid",
+      "password": "FAKE_PASSWORD",
+      "requestUser": true
+     }
+    }
+   ]
+  },
+  {
+   "name": "authenticate custom agent and no requestUser",
+   "api": "mojang",
+   "op": "authenticate",
+   "args": [
+    "u",
+    "p",
+    "c",
+    false,
+    {
+     "name": "Scrolls",
+     "version": 2
+    }
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "body": "{\"accessToken\":\"FAKE\"}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 0,
+    "error": false,
+    "data": {
+     "accessToken": "FAKE"
+    }
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/auth/authenticate",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "agent": {
+       "name": "Scrolls",
+       "version": 2
+      },
+      "username": "u",
+      "password": "p",
+      "requestUser": false,
+      "clientToken": "c"
+     }
+    }
+   ]
+  },
+  {
+   "name": "authenticate 200 invalid json",
+   "api": "mojang",
+   "op": "authenticate",
+   "args": [
+    "u",
+    "p",
+    "c"
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "body": "nope"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "mojangErrorCode": 13,
+    "isInternalError": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/auth/authenticate",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "agent": {
+       "name": "Minecraft",
+       "version": 1
+      },
+      "username": "u",
+      "password": "p",
+      "requestUser": true,
+      "clientToken": "c"
+     }
+    }
+   ]
+  },
+  {
+   "name": "authenticate 200 empty body",
+   "api": "mojang",
+   "op": "authenticate",
+   "args": [
+    "u",
+    "p",
+    "c"
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "body": ""
+    }
+   ],
+   "returned": {
+    "responseStatus": 0,
+    "error": false,
+    "data": ""
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/auth/authenticate",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "agent": {
+       "name": "Minecraft",
+       "version": 1
+      },
+      "username": "u",
+      "password": "p",
+      "requestUser": true,
+      "clientToken": "c"
+     }
+    }
+   ]
+  },
+  {
+   "name": "authenticate connection refused",
+   "api": "mojang",
+   "op": "authenticate",
+   "args": [
+    "u",
+    "p",
+    "c"
+   ],
+   "responses": [],
+   "refused": true,
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "mojangErrorCode": 13,
+    "isInternalError": false
+   },
+   "requests": []
+  },
+  {
+   "name": "authenticate host not found",
+   "api": "mojang",
+   "op": "authenticate",
+   "args": [
+    "u",
+    "p",
+    "c"
+   ],
+   "responses": [],
+   "hostNotFound": true,
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "mojangErrorCode": 11,
+    "isInternalError": false
+   },
+   "requests": []
+  },
+  {
+   "name": "authenticate 500 not retried",
+   "api": "mojang",
+   "op": "authenticate",
+   "args": [
+    "u",
+    "p",
+    "c"
+   ],
+   "responses": [
+    {
+     "status": 500,
+     "body": ""
+    },
+    {
+     "status": 200,
+     "body": "{}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "mojangErrorCode": 13,
+    "isInternalError": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/auth/authenticate",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "agent": {
+       "name": "Minecraft",
+       "version": 1
+      },
+      "username": "u",
+      "password": "p",
+      "requestUser": true,
+      "clientToken": "c"
+     }
+    }
+   ]
+  },
+  {
+   "name": "authenticate error body null",
+   "api": "mojang",
+   "op": "authenticate",
+   "args": [
+    "u",
+    "p",
+    "c"
+   ],
+   "responses": [
+    {
+     "status": 400,
+     "body": "null"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "mojangErrorCode": 13,
+    "isInternalError": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/auth/authenticate",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "agent": {
+       "name": "Minecraft",
+       "version": 1
+      },
+      "username": "u",
+      "password": "p",
+      "requestUser": true,
+      "clientToken": "c"
+     }
+    }
+   ]
+  },
+  {
+   "name": "authenticate error body empty",
+   "api": "mojang",
+   "op": "authenticate",
+   "args": [
+    "u",
+    "p",
+    "c"
+   ],
+   "responses": [
+    {
+     "status": 400,
+     "body": ""
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "mojangErrorCode": 13,
+    "isInternalError": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/auth/authenticate",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "agent": {
+       "name": "Minecraft",
+       "version": 1
+      },
+      "username": "u",
+      "password": "p",
+      "requestUser": true,
+      "clientToken": "c"
+     }
+    }
+   ]
+  },
+  {
+   "name": "authenticate error body non-json",
+   "api": "mojang",
+   "op": "authenticate",
+   "args": [
+    "u",
+    "p",
+    "c"
+   ],
+   "responses": [
+    {
+     "status": 502,
+     "body": "<html>"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "mojangErrorCode": 13,
+    "isInternalError": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/auth/authenticate",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "agent": {
+       "name": "Minecraft",
+       "version": 1
+      },
+      "username": "u",
+      "password": "p",
+      "requestUser": true,
+      "clientToken": "c"
+     }
+    }
+   ]
+  },
+  {
+   "name": "authenticate error body array",
+   "api": "mojang",
+   "op": "authenticate",
+   "args": [
+    "u",
+    "p",
+    "c"
+   ],
+   "responses": [
+    {
+     "status": 400,
+     "body": "[1]"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "mojangErrorCode": 13,
+    "isInternalError": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/auth/authenticate",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "agent": {
+       "name": "Minecraft",
+       "version": 1
+      },
+      "username": "u",
+      "password": "p",
+      "requestUser": true,
+      "clientToken": "c"
+     }
+    }
+   ]
+  },
+  {
+   "name": "authenticate Forbidden without message",
+   "api": "mojang",
+   "op": "authenticate",
+   "args": [
+    "u",
+    "p",
+    "c"
+   ],
+   "responses": [
+    {
+     "status": 403,
+     "body": "{\"error\":\"ForbiddenOperationException\"}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "mojangErrorCode": 13,
+    "isInternalError": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/auth/authenticate",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "agent": {
+       "name": "Minecraft",
+       "version": 1
+      },
+      "username": "u",
+      "password": "p",
+      "requestUser": true,
+      "clientToken": "c"
+     }
+    }
+   ]
+  },
+  {
+   "name": "authenticate Forbidden unknown message",
+   "api": "mojang",
+   "op": "authenticate",
+   "args": [
+    "u",
+    "p",
+    "c"
+   ],
+   "responses": [
+    {
+     "status": 403,
+     "body": "{\"error\":\"ForbiddenOperationException\",\"errorMessage\":\"Other\"}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "mojangErrorCode": 13,
+    "isInternalError": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/auth/authenticate",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "agent": {
+       "name": "Minecraft",
+       "version": 1
+      },
+      "username": "u",
+      "password": "p",
+      "requestUser": true,
+      "clientToken": "c"
+     }
+    }
+   ]
+  },
+  {
+   "name": "authenticate IllegalArgument unknown message",
+   "api": "mojang",
+   "op": "authenticate",
+   "args": [
+    "u",
+    "p",
+    "c"
+   ],
+   "responses": [
+    {
+     "status": 400,
+     "body": "{\"error\":\"IllegalArgumentException\",\"errorMessage\":\"Other\"}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "mojangErrorCode": 13,
+    "isInternalError": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/auth/authenticate",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "agent": {
+       "name": "Minecraft",
+       "version": 1
+      },
+      "username": "u",
+      "password": "p",
+      "requestUser": true,
+      "clientToken": "c"
+     }
+    }
+   ]
+  },
+  {
+   "name": "authenticate error Method Not Allowed",
+   "api": "mojang",
+   "op": "authenticate",
+   "args": [
+    "u",
+    "p",
+    "c"
+   ],
+   "responses": [
+    {
+     "status": 405,
+     "body": "{\"error\":\"Method Not Allowed\"}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "mojangErrorCode": 0,
+    "isInternalError": true
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/auth/authenticate",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "agent": {
+       "name": "Minecraft",
+       "version": 1
+      },
+      "username": "u",
+      "password": "p",
+      "requestUser": true,
+      "clientToken": "c"
+     }
+    }
+   ]
+  },
+  {
+   "name": "authenticate error Not Found",
+   "api": "mojang",
+   "op": "authenticate",
+   "args": [
+    "u",
+    "p",
+    "c"
+   ],
+   "responses": [
+    {
+     "status": 404,
+     "body": "{\"error\":\"Not Found\"}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "mojangErrorCode": 1,
+    "isInternalError": true
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/auth/authenticate",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "agent": {
+       "name": "Minecraft",
+       "version": 1
+      },
+      "username": "u",
+      "password": "p",
+      "requestUser": true,
+      "clientToken": "c"
+     }
+    }
+   ]
+  },
+  {
+   "name": "authenticate error Unsupported Media Type",
+   "api": "mojang",
+   "op": "authenticate",
+   "args": [
+    "u",
+    "p",
+    "c"
+   ],
+   "responses": [
+    {
+     "status": 415,
+     "body": "{\"error\":\"Unsupported Media Type\"}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "mojangErrorCode": 9,
+    "isInternalError": true
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/auth/authenticate",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "agent": {
+       "name": "Minecraft",
+       "version": 1
+      },
+      "username": "u",
+      "password": "p",
+      "requestUser": true,
+      "clientToken": "c"
+     }
+    }
+   ]
+  },
+  {
+   "name": "authenticate error ForbiddenOperationException UserMigratedException",
+   "api": "mojang",
+   "op": "authenticate",
+   "args": [
+    "u",
+    "p",
+    "c"
+   ],
+   "responses": [
+    {
+     "status": 403,
+     "body": "{\"error\":\"ForbiddenOperationException\",\"cause\":\"UserMigratedException\",\"errorMessage\":\"Invalid credentials. Invalid username or password.\"}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "mojangErrorCode": 2,
+    "isInternalError": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/auth/authenticate",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "agent": {
+       "name": "Minecraft",
+       "version": 1
+      },
+      "username": "u",
+      "password": "p",
+      "requestUser": true,
+      "clientToken": "c"
+     }
+    }
+   ]
+  },
+  {
+   "name": "authenticate error ForbiddenOperationException Invalid credentials. Invalid username or password.",
+   "api": "mojang",
+   "op": "authenticate",
+   "args": [
+    "u",
+    "p",
+    "c"
+   ],
+   "responses": [
+    {
+     "status": 403,
+     "body": "{\"error\":\"ForbiddenOperationException\",\"errorMessage\":\"Invalid credentials. Invalid username or password.\"}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "mojangErrorCode": 3,
+    "isInternalError": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/auth/authenticate",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "agent": {
+       "name": "Minecraft",
+       "version": 1
+      },
+      "username": "u",
+      "password": "p",
+      "requestUser": true,
+      "clientToken": "c"
+     }
+    }
+   ]
+  },
+  {
+   "name": "authenticate error ForbiddenOperationException Invalid credentials.",
+   "api": "mojang",
+   "op": "authenticate",
+   "args": [
+    "u",
+    "p",
+    "c"
+   ],
+   "responses": [
+    {
+     "status": 403,
+     "body": "{\"error\":\"ForbiddenOperationException\",\"errorMessage\":\"Invalid credentials.\"}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "mojangErrorCode": 4,
+    "isInternalError": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/auth/authenticate",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "agent": {
+       "name": "Minecraft",
+       "version": 1
+      },
+      "username": "u",
+      "password": "p",
+      "requestUser": true,
+      "clientToken": "c"
+     }
+    }
+   ]
+  },
+  {
+   "name": "authenticate error ForbiddenOperationException Invalid token.",
+   "api": "mojang",
+   "op": "authenticate",
+   "args": [
+    "u",
+    "p",
+    "c"
+   ],
+   "responses": [
+    {
+     "status": 403,
+     "body": "{\"error\":\"ForbiddenOperationException\",\"errorMessage\":\"Invalid token.\"}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "mojangErrorCode": 5,
+    "isInternalError": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/auth/authenticate",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "agent": {
+       "name": "Minecraft",
+       "version": 1
+      },
+      "username": "u",
+      "password": "p",
+      "requestUser": true,
+      "clientToken": "c"
+     }
+    }
+   ]
+  },
+  {
+   "name": "authenticate error ForbiddenOperationException Forbidden",
+   "api": "mojang",
+   "op": "authenticate",
+   "args": [
+    "u",
+    "p",
+    "c"
+   ],
+   "responses": [
+    {
+     "status": 403,
+     "body": "{\"error\":\"ForbiddenOperationException\",\"errorMessage\":\"Forbidden\"}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "mojangErrorCode": 7,
+    "isInternalError": true
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/auth/authenticate",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "agent": {
+       "name": "Minecraft",
+       "version": 1
+      },
+      "username": "u",
+      "password": "p",
+      "requestUser": true,
+      "clientToken": "c"
+     }
+    }
+   ]
+  },
+  {
+   "name": "authenticate error IllegalArgumentException Access token already has a profile assigned.",
+   "api": "mojang",
+   "op": "authenticate",
+   "args": [
+    "u",
+    "p",
+    "c"
+   ],
+   "responses": [
+    {
+     "status": 400,
+     "body": "{\"error\":\"IllegalArgumentException\",\"errorMessage\":\"Access token already has a profile assigned.\"}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "mojangErrorCode": 6,
+    "isInternalError": true
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/auth/authenticate",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "agent": {
+       "name": "Minecraft",
+       "version": 1
+      },
+      "username": "u",
+      "password": "p",
+      "requestUser": true,
+      "clientToken": "c"
+     }
+    }
+   ]
+  },
+  {
+   "name": "authenticate error IllegalArgumentException Invalid salt version",
+   "api": "mojang",
+   "op": "authenticate",
+   "args": [
+    "u",
+    "p",
+    "c"
+   ],
+   "responses": [
+    {
+     "status": 400,
+     "body": "{\"error\":\"IllegalArgumentException\",\"errorMessage\":\"Invalid salt version\"}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "mojangErrorCode": 8,
+    "isInternalError": true
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/auth/authenticate",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "agent": {
+       "name": "Minecraft",
+       "version": 1
+      },
+      "username": "u",
+      "password": "p",
+      "requestUser": true,
+      "clientToken": "c"
+     }
+    }
+   ]
+  },
+  {
+   "name": "authenticate error ResourceException",
+   "api": "mojang",
+   "op": "authenticate",
+   "args": [
+    "u",
+    "p",
+    "c"
+   ],
+   "responses": [
+    {
+     "status": 410,
+     "body": "{\"error\":\"ResourceException\"}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "mojangErrorCode": 10,
+    "isInternalError": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/auth/authenticate",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "agent": {
+       "name": "Minecraft",
+       "version": 1
+      },
+      "username": "u",
+      "password": "p",
+      "requestUser": true,
+      "clientToken": "c"
+     }
+    }
+   ]
+  },
+  {
+   "name": "authenticate error GoneException",
+   "api": "mojang",
+   "op": "authenticate",
+   "args": [
+    "u",
+    "p",
+    "c"
+   ],
+   "responses": [
+    {
+     "status": 410,
+     "body": "{\"error\":\"GoneException\"}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "mojangErrorCode": 10,
+    "isInternalError": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/auth/authenticate",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "agent": {
+       "name": "Minecraft",
+       "version": 1
+      },
+      "username": "u",
+      "password": "p",
+      "requestUser": true,
+      "clientToken": "c"
+     }
+    }
+   ]
+  },
+  {
+   "name": "authenticate error SomethingElse",
+   "api": "mojang",
+   "op": "authenticate",
+   "args": [
+    "u",
+    "p",
+    "c"
+   ],
+   "responses": [
+    {
+     "status": 400,
+     "body": "{\"error\":\"SomethingElse\"}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "mojangErrorCode": 13,
+    "isInternalError": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/auth/authenticate",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "agent": {
+       "name": "Minecraft",
+       "version": 1
+      },
+      "username": "u",
+      "password": "p",
+      "requestUser": true,
+      "clientToken": "c"
+     }
+    }
+   ]
+  },
+  {
+   "name": "validate 204",
+   "api": "mojang",
+   "op": "validate",
+   "args": [
+    "FAKE_ACCESS",
+    "FAKE_CLIENT_TOKEN"
+   ],
+   "responses": [
+    {
+     "status": 204,
+     "body": ""
+    }
+   ],
+   "returned": {
+    "responseStatus": 0,
+    "error": false,
+    "data": true
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/auth/validate",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "accessToken": "FAKE_ACCESS",
+      "clientToken": "FAKE_CLIENT_TOKEN"
+     }
+    }
+   ]
+  },
+  {
+   "name": "validate 200",
+   "api": "mojang",
+   "op": "validate",
+   "args": [
+    "FAKE_ACCESS",
+    "FAKE_CLIENT_TOKEN"
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "body": ""
+    }
+   ],
+   "returned": {
+    "responseStatus": 0,
+    "error": false,
+    "data": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/auth/validate",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "accessToken": "FAKE_ACCESS",
+      "clientToken": "FAKE_CLIENT_TOKEN"
+     }
+    }
+   ]
+  },
+  {
+   "name": "validate 403",
+   "api": "mojang",
+   "op": "validate",
+   "args": [
+    "FAKE_ACCESS",
+    "FAKE_CLIENT_TOKEN"
+   ],
+   "responses": [
+    {
+     "status": 403,
+     "body": "{\"error\":\"ForbiddenOperationException\",\"errorMessage\":\"Invalid token.\"}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 0,
+    "error": false,
+    "data": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/auth/validate",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "accessToken": "FAKE_ACCESS",
+      "clientToken": "FAKE_CLIENT_TOKEN"
+     }
+    }
+   ]
+  },
+  {
+   "name": "validate 401",
+   "api": "mojang",
+   "op": "validate",
+   "args": [
+    "FAKE_ACCESS",
+    "FAKE_CLIENT_TOKEN"
+   ],
+   "responses": [
+    {
+     "status": 401,
+     "body": "{\"error\":\"Not Found\"}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": false,
+    "mojangErrorCode": 1,
+    "isInternalError": true
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/auth/validate",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "accessToken": "FAKE_ACCESS",
+      "clientToken": "FAKE_CLIENT_TOKEN"
+     }
+    }
+   ]
+  },
+  {
+   "name": "validate 500",
+   "api": "mojang",
+   "op": "validate",
+   "args": [
+    "FAKE_ACCESS",
+    "FAKE_CLIENT_TOKEN"
+   ],
+   "responses": [
+    {
+     "status": 500,
+     "body": ""
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": false,
+    "mojangErrorCode": 13,
+    "isInternalError": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/auth/validate",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "accessToken": "FAKE_ACCESS",
+      "clientToken": "FAKE_CLIENT_TOKEN"
+     }
+    }
+   ]
+  },
+  {
+   "name": "validate null client token",
+   "api": "mojang",
+   "op": "validate",
+   "args": [
+    "FAKE_ACCESS",
+    null
+   ],
+   "responses": [
+    {
+     "status": 204,
+     "body": ""
+    }
+   ],
+   "returned": {
+    "responseStatus": 0,
+    "error": false,
+    "data": true
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/auth/validate",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "accessToken": "FAKE_ACCESS",
+      "clientToken": null
+     }
+    }
+   ]
+  },
+  {
+   "name": "validate connection refused",
+   "api": "mojang",
+   "op": "validate",
+   "args": [
+    "FAKE_ACCESS",
+    "c"
+   ],
+   "responses": [],
+   "refused": true,
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": false,
+    "mojangErrorCode": 13,
+    "isInternalError": false
+   },
+   "requests": []
+  },
+  {
+   "name": "validate host not found",
+   "api": "mojang",
+   "op": "validate",
+   "args": [
+    "FAKE_ACCESS",
+    "c"
+   ],
+   "responses": [],
+   "hostNotFound": true,
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": false,
+    "mojangErrorCode": 11,
+    "isInternalError": false
+   },
+   "requests": []
+  },
+  {
+   "name": "validate 200 invalid json",
+   "api": "mojang",
+   "op": "validate",
+   "args": [
+    "FAKE_ACCESS",
+    "c"
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "body": "nope"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": false,
+    "mojangErrorCode": 13,
+    "isInternalError": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/auth/validate",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "accessToken": "FAKE_ACCESS",
+      "clientToken": "c"
+     }
+    }
+   ]
+  },
+  {
+   "name": "refresh ok",
+   "api": "mojang",
+   "op": "refresh",
+   "args": [
+    "FAKE_ACCESS",
+    "FAKE_CLIENT_TOKEN"
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "body": "{\"accessToken\":\"FAKE_NEW_ACCESS\",\"clientToken\":\"FAKE_CLIENT_TOKEN\",\"selectedProfile\":{\"id\":\"fakeid\",\"name\":\"FakePlayer\"}}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 0,
+    "error": false,
+    "data": {
+     "accessToken": "FAKE_NEW_ACCESS",
+     "clientToken": "FAKE_CLIENT_TOKEN",
+     "selectedProfile": {
+      "id": "fakeid",
+      "name": "FakePlayer"
+     }
+    }
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/auth/refresh",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "accessToken": "FAKE_ACCESS",
+      "clientToken": "FAKE_CLIENT_TOKEN",
+      "requestUser": true
+     }
+    }
+   ]
+  },
+  {
+   "name": "refresh requestUser false",
+   "api": "mojang",
+   "op": "refresh",
+   "args": [
+    "FAKE_ACCESS",
+    "FAKE_CLIENT_TOKEN",
+    false
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "body": "{\"accessToken\":\"FAKE_NEW_ACCESS\"}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 0,
+    "error": false,
+    "data": {
+     "accessToken": "FAKE_NEW_ACCESS"
+    }
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/auth/refresh",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "accessToken": "FAKE_ACCESS",
+      "clientToken": "FAKE_CLIENT_TOKEN",
+      "requestUser": false
+     }
+    }
+   ]
+  },
+  {
+   "name": "refresh invalid token",
+   "api": "mojang",
+   "op": "refresh",
+   "args": [
+    "FAKE_ACCESS",
+    "FAKE_CLIENT_TOKEN"
+   ],
+   "responses": [
+    {
+     "status": 403,
+     "body": "{\"error\":\"ForbiddenOperationException\",\"errorMessage\":\"Invalid token.\"}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "mojangErrorCode": 5,
+    "isInternalError": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/auth/refresh",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "accessToken": "FAKE_ACCESS",
+      "clientToken": "FAKE_CLIENT_TOKEN",
+      "requestUser": true
+     }
+    }
+   ]
+  },
+  {
+   "name": "refresh 200 invalid json",
+   "api": "mojang",
+   "op": "refresh",
+   "args": [
+    "FAKE_ACCESS",
+    "c"
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "body": "nope"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "data": null,
+    "mojangErrorCode": 13,
+    "isInternalError": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/auth/refresh",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "accessToken": "FAKE_ACCESS",
+      "clientToken": "c",
+      "requestUser": true
+     }
+    }
+   ]
+  },
+  {
+   "name": "invalidate ok",
+   "api": "mojang",
+   "op": "invalidate",
+   "args": [
+    "FAKE_ACCESS",
+    "FAKE_CLIENT_TOKEN"
+   ],
+   "responses": [
+    {
+     "status": 204,
+     "body": ""
+    }
+   ],
+   "returned": {
+    "responseStatus": 0,
+    "error": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/auth/invalidate",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "accessToken": "FAKE_ACCESS",
+      "clientToken": "FAKE_CLIENT_TOKEN"
+     }
+    }
+   ]
+  },
+  {
+   "name": "invalidate 403",
+   "api": "mojang",
+   "op": "invalidate",
+   "args": [
+    "FAKE_ACCESS",
+    "FAKE_CLIENT_TOKEN"
+   ],
+   "responses": [
+    {
+     "status": 403,
+     "body": "{\"error\":\"ForbiddenOperationException\",\"errorMessage\":\"Invalid token.\"}"
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "mojangErrorCode": 5,
+    "isInternalError": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/auth/invalidate",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "accessToken": "FAKE_ACCESS",
+      "clientToken": "FAKE_CLIENT_TOKEN"
+     }
+    }
+   ]
+  },
+  {
+   "name": "invalidate 500",
+   "api": "mojang",
+   "op": "invalidate",
+   "args": [
+    "FAKE_ACCESS",
+    "FAKE_CLIENT_TOKEN"
+   ],
+   "responses": [
+    {
+     "status": 500,
+     "body": ""
+    }
+   ],
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "mojangErrorCode": 13,
+    "isInternalError": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/auth/invalidate",
+     "headers": {
+      "content-type": "application/json",
+      "accept": "application/json"
+     },
+     "body": {
+      "accessToken": "FAKE_ACCESS",
+      "clientToken": "FAKE_CLIENT_TOKEN"
+     }
+    }
+   ]
+  },
+  {
+   "name": "invalidate connection refused",
+   "api": "mojang",
+   "op": "invalidate",
+   "args": [
+    "FAKE_ACCESS",
+    "c"
+   ],
+   "responses": [],
+   "refused": true,
+   "returned": {
+    "responseStatus": 1,
+    "error": true,
+    "mojangErrorCode": 13,
+    "isInternalError": false
+   },
+   "requests": []
+  }
+ ]
+}
