@@ -60,7 +60,6 @@ const bundled = {
   authmanager: "authmanager.js",
   discordwrapper: "discordwrapper.js",
   distromanager: "distromanager.js",
-  forgepatcher: "forgepatcher.js",
   launcherutil: "launcherutil/index.js",
 };
 const jsDir = path.join(root, "app", "assets", "js");
