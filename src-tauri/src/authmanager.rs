@@ -106,7 +106,7 @@ fn expiry(now: f64, expires_in: Option<&Value>) -> Value {
 
 // ---- Mojang ----
 
-pub fn add_mojang_account(e: &Env, args: &[Value]) -> R {
+fn add_mojang_account(e: &Env, args: &[Value]) -> R {
     let inner = || -> R {
         let client = with(e, |c| c.get(&["clientToken"], false))?.unwrap_or(Value::Null);
         let resp = mojang(e, "authenticate", &[arg(args, 0), arg(args, 1), client]);
@@ -136,7 +136,7 @@ pub fn add_mojang_account(e: &Env, args: &[Value]) -> R {
     })
 }
 
-pub fn remove_mojang_account(e: &Env, args: &[Value]) -> R {
+fn remove_mojang_account(e: &Env, args: &[Value]) -> R {
     let uuid = args.first().and_then(Value::as_str).unwrap_or_default();
     let Some(acc) = with(e, |c| c.get_auth_account(uuid))?.filter(|a| !a.is_null()) else {
         return type_error();
@@ -214,7 +214,7 @@ fn flow(e: &Env, entry: Option<&Value>, mode: Mode) -> R<Flow> {
     Ok(Flow { access_token, mc_token, mc_profile })
 }
 
-pub fn add_microsoft_account(e: &Env, args: &[Value]) -> R {
+fn add_microsoft_account(e: &Env, args: &[Value]) -> R {
     let f = flow(e, args.first(), Mode::Full)?;
     let (Some(id), Some(name)) = (f.mc_profile["id"].as_str(), f.mc_profile["name"].as_str()) else {
         return type_error();
@@ -234,7 +234,7 @@ pub fn add_microsoft_account(e: &Env, args: &[Value]) -> R {
     })
 }
 
-pub fn remove_microsoft_account(e: &Env, args: &[Value]) -> R {
+fn remove_microsoft_account(e: &Env, args: &[Value]) -> R {
     let uuid = args.first().and_then(Value::as_str).unwrap_or_default();
     with(e, |c| {
         c.remove_auth_account(uuid)?;
@@ -282,7 +282,7 @@ fn validate_microsoft(e: &Env, cur: &Value) -> R<bool> {
     Ok(refreshed.is_ok())
 }
 
-pub fn validate_selected(e: &Env) -> R {
+fn validate_selected(e: &Env) -> R {
     let Some(cur) = with(e, |c| c.get_selected_account())?.filter(|a| !a.is_null()) else {
         return type_error();
     };
