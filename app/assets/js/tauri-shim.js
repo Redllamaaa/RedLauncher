@@ -73,6 +73,7 @@
     send(channel, ...args) {
       // The main process relayed this one from the preloader back to the renderer.
       if (channel === "distributionIndexDone") { setTimeout(() => (listeners[channel] || []).forEach((fn) => fn({}, ...args)), 0); return; }
+      if (channel === ipcconstants.MSFT_OPCODE.OPEN_LOGIN || channel === ipcconstants.MSFT_OPCODE.OPEN_LOGOUT) { msftWindow(channel, args); return; }
       log(`ipcRenderer.send(${channel}) not handled yet: ${JSON.stringify(args)}`);
     },
     async invoke(channel, ...args) {
@@ -111,6 +112,19 @@
     const f = (level) => (...a) => console[level](`[${name}]`, ...a);
     return { info: f("info"), warn: f("warn"), error: f("error"), debug: f("debug") };
   };
+
+  // The Microsoft login/logout window (`msftwindow.rs`). The call resolves when the window is done;
+  // the reply goes to the listeners as the Electron main process sent it, with the view arguments
+  // `index.js` appended (kept here, not in Rust).
+  function msftWindow(channel, args) {
+    const { MSFT_OPCODE, MSFT_REPLY_TYPE } = ipcconstants;
+    const login = channel === MSFT_OPCODE.OPEN_LOGIN;
+    const replyChannel = login ? MSFT_OPCODE.REPLY_LOGIN : MSFT_OPCODE.REPLY_LOGOUT;
+    rpcAsync("msft_window", { op: login ? "login" : "logout", args: login ? [ipcconstants.AZURE_CLIENT_ID] : args })
+      .then((reply) => (login ? [...reply, ...(reply[0] === MSFT_REPLY_TYPE.SUCCESS ? [args[0]] : [args[1]])] : reply))
+      .catch((err) => { log(`msft window failed: ${err}`); return [MSFT_REPLY_TYPE.ERROR, "MSFT_AUTH_ERR_UNKNOWN", ...(login ? [args[1]] : [])]; })
+      .then((reply) => (listeners[replyChannel] || []).forEach((fn) => fn({}, ...reply)));
+  }
 
   // ---- Node globals the scripts touch ----
   const platformName = rpc("app", { op: "platform" });
@@ -191,16 +205,94 @@
     async refreshDistributionOrFallback() { return this._wrap("refreshDistributionOrFallback"); }
   }
 
+  const authCall = async (endpoint, op, args) => {
+    const r = await rpcAsync(endpoint, { op, args });
+    if (typeof r.error === "string") r.error = new Error(r.error);
+    return r;
+  };
   // helios-core/mojang: the status page and getServerStatus are ported (the auth calls are not).
   const MojangRestAPI = {
     status: (url) => rpcAsync("mojang_rest", { op: "status", args: url === undefined ? [] : [url] }),
     getDefaultStatuses: () => rpc("mojang_rest", { op: "getDefaultStatuses", args: [] }),
     statusToHex: (s) => rpc("mojang_rest", { op: "statusToHex", args: [s] }),
-    ...Object.fromEntries(["authenticate", "validate", "refresh", "invalidate"].map((k) => [k, notPorted(`MojangRestAPI.${k}`)])),
+    // Network: async. `error` is an Error built from the message (the got error cannot cross the IPC).
+    ...Object.fromEntries(["authenticate", "validate", "refresh", "invalidate"].map((op) => [op, (...args) => authCall("mojang_rest", op, args)])),
   };
   const MojangErrorCode = Object.fromEntries(["ERROR_METHOD_NOT_ALLOWED", "ERROR_NOT_FOUND", "ERROR_USER_MIGRATED", "ERROR_INVALID_CREDENTIALS", "ERROR_RATELIMIT", "ERROR_INVALID_TOKEN", "ERROR_ACCESS_TOKEN_HAS_PROFILE", "ERROR_CREDENTIALS_MISSING", "ERROR_INVALID_SALT_VERSION", "ERROR_UNSUPPORTED_MEDIA_TYPE", "ERROR_GONE", "ERROR_UNREACHABLE", "ERROR_NOT_PAID", "UNKNOWN"].map((k, i) => [k, i]));
+  // helios-core/dl (`dl/api.rs`). A call blocks in Rust until done; its progress messages are
+  // drained every 100 ms meanwhile (there is no child process to send them over).
+  const dlCall = (op, ...args) => rpcAsync("dl_call", { op, args });
+  async function withProgress(call, onMessage) {
+    const t = setInterval(async () => (await dlCall("drain")).forEach(onMessage), 100);
+    try { return await call; } finally { clearInterval(t); (await dlCall("drain")).forEach(onMessage); }
+  }
+  class FullRepair {
+    constructor(commonDirectory, instanceDirectory, launcherDirectory, serverId, devMode) { Object.assign(this, { commonDirectory, instanceDirectory, launcherDirectory, serverId, devMode }); }
+    spawnReceiver() { this.childProcess = { on() {} }; } // no process: errors reject the calls
+    destroyReceiver() { dlCall("destroy"); }
+    // The receiver's `error` message (with `displayable`) is what the promise rejects with.
+    async _run(call, onMessage) { const r = await withProgress(call, onMessage); if (r.error) throw r.error; }
+    async verifyFiles(onProgress) {
+      let invalid = 0;
+      await this._run(dlCall("validate", this.commonDirectory, this.instanceDirectory, this.launcherDirectory, this.serverId, this.devMode), (m) => {
+        if (m.response === "validateProgress") onProgress(m.percent);
+        else if (m.response === "validateComplete") invalid = m.invalidCount;
+      });
+      return invalid;
+    }
+    download(onProgress) { return this._run(dlCall("download"), (m) => m.response === "downloadProgress" && onProgress(m.percent)); }
+  }
+  class MojangIndexProcessor {
+    constructor(commonDir, version) { Object.assign(this, { commonDir, version }); }
+    getVersionJson() { return dlCall("getVersionJson", this.commonDir, this.version); }
+  }
+  class DistributionIndexProcessor {
+    constructor(commonDir, distribution, serverId) { Object.assign(this, { commonDir, distribution, serverId }); }
+    loadModLoaderVersionJson() { return dlCall("loadModLoaderVersionJson", this.commonDir, this.distribution, this.serverId); }
+  }
+  const dlModule = {
+    FullRepair, MojangIndexProcessor, DistributionIndexProcessor,
+    downloadFile: (url, path, onProgress) => withProgress(dlCall("downloadFile", url, path), (m) => onProgress && onProgress({ transferred: m.transferred })),
+  };
+
+  // helios-core-free port of processbuilder.js (`processbuilder.rs`): Rust builds the arguments and
+  // spawns Java; the child below is fed by polling the output Rust queued.
+  const emitter = () => {
+    const l = {};
+    return {
+      on(e, f) { (l[e] ||= []).push(f); return this; },
+      removeListener(e, f) { l[e] = (l[e] || []).filter((x) => x !== f); return this; },
+      emit(e, ...a) { (l[e] || []).slice().forEach((f) => f(...a)); },
+    };
+  };
+  class ProcessBuilder {
+    constructor(server, vanillaManifest, modManifest, authUser, launcherVersion) { Object.assign(this, { server, vanillaManifest, modManifest, authUser, launcherVersion }); }
+    static getClasspathSeparator() { return window.process.platform === "win32" ? ";" : ":"; }
+    build() {
+      const id = this.server.rawServer.id, C = ConfigManager;
+      const spawned = rpc("processbuilder", { op: "build", args: [{
+        server: this.server, vanillaManifest: this.vanillaManifest, modManifest: this.modManifest, authUser: this.authUser, launcherVersion: this.launcherVersion,
+        cfg: {
+          instanceDir: C.getInstanceDirectory(), commonDir: C.getCommonDirectory(), modConfig: C.getModConfiguration(id).mods, maxRAM: C.getMaxRAM(id), minRAM: C.getMinRAM(id), jvmOptions: C.getJVMOptions(id),
+          fullscreen: C.getFullscreen(), width: C.getGameWidth(), height: C.getGameHeight(), autoConnect: C.getAutoConnect(),
+          tempNativeFolder: C.getTempNativeFolder(), javaExecutable: C.getJavaExecutable(id), detached: C.getLaunchDetached(),
+        },
+      }] });
+      const child = Object.assign(emitter(), { stdout: emitter(), stderr: emitter() });
+      const timer = setInterval(async () => {
+        for (const ev of await rpcAsync("processbuilder", { op: "drain", args: [spawned] })) {
+          if (ev.stream) child[ev.stream].emit("data", ev.data);
+          else { clearInterval(timer); child.emit("close", ev.close, null); }
+        }
+      }, 200);
+      return child;
+    }
+  }
+
   const heliosCommon = {
+    validateLocalFile: (path, algo, hash) => dlCall("validateLocalFile", path, algo, hash ?? null),
     RestResponseStatus: { SUCCESS: 0, ERROR: 1 },
+    isDisplayableError: (it) => typeof it == "object" && it != null && Object.prototype.hasOwnProperty.call(it, "title") && Object.prototype.hasOwnProperty.call(it, "desc"),
     MavenUtil, HeliosDistribution, HeliosServer, HeliosModule, DistributionAPI,
     getMojangOS: (...a) => mojangUtils.getMojangOS(...a),
     validateLibraryRules: (...a) => mojangUtils.validateLibraryRules(...a),
@@ -214,6 +306,7 @@
 
   const ported = {
     configmanager: ConfigManager,
+    processbuilder: ProcessBuilder,
     langloader: LangLoader,
     dropinmodutil: DropinModUtil,
     ipcconstants,
@@ -232,7 +325,12 @@
     "helios-distribution-types": distributionTypes,
     // Node modules the not-yet-ported renderer code asks for.
     ...Object.fromEntries(["fs", "fs-extra", "child_process", "crypto", "adm-zip", "discord-rpc-patch", "toml", "lodash.merge"].map((n) => [n, stubModule(n)])),
-    ...Object.fromEntries(["helios-core/microsoft", "helios-core/dl"].map((n) => [n, stubModule(n)])),
+    ...Object.fromEntries(["helios-core/microsoft"].map((n) => [n, stubModule(n)])),
+    "helios-core/dl": dlModule,
+    "helios-core/microsoft": {
+      MicrosoftAuth: Object.fromEntries(["getAccessToken", "getXBLToken", "getXSTSToken", "getMCAccessToken", "getMCProfile"].map((op) => [op, (...args) => authCall("microsoft_auth", op, args)])),
+      MicrosoftErrorCode: { UNKNOWN: 0, NO_PROFILE: 1, NO_XBOX_ACCOUNT: 2148916233, XBL_BANNED: 2148916235, UNDER_18: 2148916238 },
+    },
   };
 
   // The app's own CommonJS modules that are not ported yet are wrapped at build time into

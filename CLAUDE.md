@@ -26,3 +26,9 @@ There is no test suite. Releases are built by the manual `workflow_dispatch` wor
 - **Distribution index** — `app/assets/distribution.json` defines the servers, modpack files and `untrackedFiles` rules. `distromanager.js` points `REMOTE_DISTRO_URL` at this file on GitHub `master`, so the launcher reads it **remotely from the master branch**; changes to it take effect for users once merged. Its `version`/server `version` fields are separate from `package.json`'s version.
 - **Auto-update** — `electron-updater` against GitHub releases; `dev-app-update.yml` is used in dev.
 - `libraries/java/PackXZExtract.jar` is a bundled helper for extracting `.pack.xz` Forge libraries.
+
+<!-- graphicle:start (added by graphicle setup; graphicle disconnect removes it) -->
+## Graphicle
+Use the `graphicle` MCP server for where or how something works, for questions across files or history, and before changing unfamiliar code: `recall_project` or `query_graph` with the question, then `get_node` and `get_neighbors` for one symbol; answers cite file and lines. For an exact identifier you already know, grep is enough.
+Without the server, run `graphicle context "<question>"` in a terminal.
+<!-- graphicle:end -->

@@ -19,7 +19,7 @@ fn type_error<T>() -> R<T> {
 }
 
 /// JS truthiness of a JSON value (`undefined` is `None`).
-fn truthy(v: Option<&Value>) -> bool {
+pub(crate) fn truthy(v: Option<&Value>) -> bool {
     match v {
         None | Some(Value::Null) => false,
         Some(Value::Bool(b)) => *b,

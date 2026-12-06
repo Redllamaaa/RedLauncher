@@ -1,11 +1,16 @@
 pub mod config;
+pub mod authhttp;
+pub mod dl;
 pub mod distribution;
 pub mod distroapi;
 pub mod dropin;
 pub mod lang;
 pub mod java;
 pub mod maven;
+pub mod processbuilder;
+pub mod microsoft;
 pub mod mojangrest;
+pub mod msftwindow;
 pub mod mojangutils;
 pub mod semverutil;
 pub mod serverstatus;
@@ -21,6 +26,8 @@ struct AppState {
     distro: Mutex<distroapi::DistributionApi>,
     mojang: Mutex<mojangrest::MojangRest>,
     lang: lang::Lang,
+    dl: dl::api::State,
+    pb: processbuilder::State,
 }
 
 /// The renderer's `ConfigManager.<op>(...args)`. JS `undefined` comes back as `null`.
@@ -152,10 +159,26 @@ fn rlsync(app: &tauri::AppHandle, path: &str, body: &[u8]) -> serde_json::Value 
                 let mut api = state.mojang.lock().map_err(|e| e.to_string())?;
                 mojangrest::call(&mut api, op, &args)
             }
+            // Network: async `fetch` too.
+            "authenticate" | "validate" | "refresh" | "invalidate" => mojangrest::auth_call(mojangrest::AUTH_ENDPOINT, op, &args),
             _ => mojangrest::call(&mut mojangrest::MojangRest::default(), op, &args),
         },
+        // helios-core MicrosoftAuth: network, async `fetch`.
+        "/microsoft_auth" => microsoft::call(&microsoft::Endpoints::default(), op, &args),
+        // Blocks until the login/logout window is done: async `fetch`.
+        "/msft_window" => {
+            let title = app.state::<AppState>().lang.query(&format!("js.index.microsoft{}Title", if op == "login" { "Login" } else { "Logout" }), None).ok().flatten().unwrap_or_default();
+            msftwindow::call(app, &title, op, &args)
+        }
         // Opens a socket to the game server: called with an async `fetch`.
         "/server_status" => statusping::call(op, &args),
+        // Network and disk, blocks until done: async `fetch` (progress is drained meanwhile).
+        "/dl_call" => dl::api::call(&app.state::<AppState>().dl, op, &args, node_platform(), node_arch()),
+        // Spawns the game (and extracts natives): blocks briefly, so a plain sync call. `drain` is polled by the renderer.
+        "/processbuilder" => {
+            let js_dir = app.path().resource_dir().map(|d| d.join("app/assets/js")).unwrap_or_default();
+            processbuilder::call(&app.state::<AppState>().pb, op, &args, node_platform(), node_arch(), &js_dir.to_string_lossy())
+        }
         "/maven_call" => maven::call(op, &args),
         "/mojang_call" => mojangutils::call(op, node_platform(), &args),
         "/distro_call" => match op {
@@ -255,8 +278,12 @@ pub fn run() {
     tauri::Builder::default()
         .register_asynchronous_uri_scheme_protocol("rlsync", |ctx, request, responder| {
             let app = ctx.app_handle().clone();
+            // Only the launcher's own page may use this: the Microsoft login window shows remote content.
+            let allowed = ctx.webview_label() == "main";
             std::thread::spawn(move || {
-                let out = if request.method() == tauri::http::Method::OPTIONS {
+                let out = if !allowed {
+                    serde_json::json!({ "err": "forbidden" }).to_string().into_bytes()
+                } else if request.method() == tauri::http::Method::OPTIONS {
                     Vec::new()
                 } else {
                     rlsync(&app, request.uri().path(), request.body()).to_string().into_bytes()
@@ -276,7 +303,7 @@ pub fn run() {
             sys.refresh_memory();
             let mut cm = config::ConfigManager::new(&launcher_dir(app.handle())?, &sys_root(), sys.total_memory());
             cm.load()?;
-            app.manage(AppState { config: Mutex::new(cm), distro: Mutex::new(distroapi::DistributionApi::default()), mojang: Mutex::new(mojangrest::MojangRest::default()), lang: lang::Lang::setup().map_err(|e| format!("{e:?}"))? });
+            app.manage(AppState { config: Mutex::new(cm), distro: Mutex::new(distroapi::DistributionApi::default()), mojang: Mutex::new(mojangrest::MojangRest::default()), lang: lang::Lang::setup().map_err(|e| format!("{e:?}"))?, dl: Default::default(), pb: Default::default() });
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![config_call, config_save, config_snapshot, lang_query, get_server_status])
