@@ -776,96 +776,50 @@ const settingsModsContainer = document.getElementById("settingsModsContainer");
  * Resolve and update the mods on the UI.
  */
 async function resolveModsForUI() {
-  const serv = ConfigManager.getSelectedServer();
-
-  const distro = await DistroAPI.getDistribution();
-  const servConf = ConfigManager.getModConfiguration(serv);
-
-  const modStr = parseModulesForUI(
-    distro.getServerById(serv).modules,
+  const nodes = rl.mods.view(ConfigManager.getSelectedServer());
+  document.getElementById("settingsReqModsContent").innerHTML = modsToHtml(
+    nodes.filter((n) => n.required),
     false,
-    servConf.mods,
   );
-
-  document.getElementById("settingsReqModsContent").innerHTML = modStr.reqMods;
-  document.getElementById("settingsOptModsContent").innerHTML = modStr.optMods;
+  document.getElementById("settingsOptModsContent").innerHTML = modsToHtml(
+    nodes.filter((n) => !n.required),
+    false,
+  );
 }
 
 /**
- * Recursively build the mod UI elements.
+ * Build the mod UI elements from the tree resolved in Rust (`rl.mods.view`).
  *
- * @param {Object[]} mdls An array of modules to parse.
- * @param {boolean} submodules Whether or not we are parsing submodules.
- * @param {Object} servConf The server configuration object for this module level.
+ * @param {Object[]} nodes Mods of one level: id, name, version, required, enabled, subs.
+ * @param {boolean} submodules Whether or not we are building submodules.
  */
-function parseModulesForUI(mdls, submodules, servConf) {
-  let reqMods = "";
-  let optMods = "";
-
-  for (const mdl of mdls) {
-    if (
-      mdl.rawModule.type === Type.ForgeMod ||
-      mdl.rawModule.type === Type.LiteMod ||
-      mdl.rawModule.type === Type.LiteLoader ||
-      mdl.rawModule.type === Type.FabricMod
-    ) {
-      if (mdl.getRequired().value) {
-        reqMods += `<div id="${mdl.getVersionlessMavenIdentifier()}" class="settingsBaseMod settings${submodules ? "Sub" : ""}Mod" enabled>
+function modsToHtml(nodes, submodules) {
+  return nodes
+    .map(
+      (m) => `<div id="${m.id}" class="settingsBaseMod settings${submodules ? "Sub" : ""}Mod" ${m.enabled ? "enabled" : ""}>
                     <div class="settingsModContent">
                         <div class="settingsModMainWrapper">
                             <div class="settingsModStatus"></div>
                             <div class="settingsModDetails">
-                                <span class="settingsModName">${mdl.rawModule.name}</span>
-                                <span class="settingsModVersion">v${mdl.mavenComponents.version}</span>
+                                <span class="settingsModName">${m.name}</span>
+                                <span class="settingsModVersion">v${m.version}</span>
                             </div>
                         </div>
-                        <label class="toggleSwitch" reqmod>
-                            <input type="checkbox" checked>
+                        <label class="toggleSwitch" ${m.required ? "reqmod" : ""}>
+                            <input type="checkbox" ${m.required ? "" : `formod="${m.id}"`} ${m.enabled ? "checked" : ""}>
                             <span class="toggleSwitchSlider"></span>
                         </label>
                     </div>
                     ${
-                      mdl.subModules.length > 0
+                      m.subs.length > 0
                         ? `<div class="settingsSubModContainer">
-                        ${Object.values(parseModulesForUI(mdl.subModules, true, servConf[mdl.getVersionlessMavenIdentifier()])).join("")}
+                        ${modsToHtml(m.subs, true)}
                     </div>`
                         : ""
                     }
-                </div>`;
-      } else {
-        const conf = servConf[mdl.getVersionlessMavenIdentifier()];
-        const val = typeof conf === "object" ? conf.value : conf;
-
-        optMods += `<div id="${mdl.getVersionlessMavenIdentifier()}" class="settingsBaseMod settings${submodules ? "Sub" : ""}Mod" ${val ? "enabled" : ""}>
-                    <div class="settingsModContent">
-                        <div class="settingsModMainWrapper">
-                            <div class="settingsModStatus"></div>
-                            <div class="settingsModDetails">
-                                <span class="settingsModName">${mdl.rawModule.name}</span>
-                                <span class="settingsModVersion">v${mdl.mavenComponents.version}</span>
-                            </div>
-                        </div>
-                        <label class="toggleSwitch">
-                            <input type="checkbox" formod="${mdl.getVersionlessMavenIdentifier()}" ${val ? "checked" : ""}>
-                            <span class="toggleSwitchSlider"></span>
-                        </label>
-                    </div>
-                    ${
-                      mdl.subModules.length > 0
-                        ? `<div class="settingsSubModContainer">
-                        ${Object.values(parseModulesForUI(mdl.subModules, true, conf.mods)).join("")}
-                    </div>`
-                        : ""
-                    }
-                </div>`;
-      }
-    }
-  }
-
-  return {
-    reqMods,
-    optMods,
-  };
+                </div>`,
+    )
+    .join("");
 }
 
 /**
@@ -893,36 +847,13 @@ function bindModsToggleSwitch() {
  * Save the mod configuration based on the UI values.
  */
 function saveModConfiguration() {
-  const serv = ConfigManager.getSelectedServer();
-  const modConf = ConfigManager.getModConfiguration(serv);
-  modConf.mods = _saveModConfiguration(modConf.mods);
-  ConfigManager.setModConfiguration(serv, modConf);
-}
-
-/**
- * Recursively save mod config with submods.
- *
- * @param {Object} modConf Mod config object to save.
- */
-function _saveModConfiguration(modConf) {
-  for (let m of Object.entries(modConf)) {
-    const tSwitch = settingsModsContainer.querySelectorAll(
-      `[formod='${m[0]}']`,
-    );
-    if (!tSwitch[0].hasAttribute("dropin")) {
-      if (typeof m[1] === "boolean") {
-        modConf[m[0]] = tSwitch[0].checked;
-      } else {
-        if (m[1] != null) {
-          if (tSwitch.length > 0) {
-            modConf[m[0]].value = tSwitch[0].checked;
-          }
-          modConf[m[0]].mods = _saveModConfiguration(modConf[m[0]].mods);
-        }
-      }
-    }
+  const toggles = {};
+  for (const el of settingsModsContainer.querySelectorAll(
+    "[formod]:not([dropin])",
+  )) {
+    toggles[el.getAttribute("formod")] = el.checked;
   }
-  return modConf;
+  rl.mods.save(ConfigManager.getSelectedServer(), toggles);
 }
 
 // Drop-in mod elements.

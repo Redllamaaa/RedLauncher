@@ -1,5 +1,6 @@
 pub mod authmanager;
 mod changelog;
+mod settingsmods;
 pub mod config;
 pub mod authhttp;
 pub mod dl;
@@ -181,6 +182,27 @@ fn rlsync(app: &tauri::AppHandle, path: &str, body: &[u8]) -> serde_json::Value 
         // Opens a socket to the game server: called with an async `fetch`.
         "/server_status" => statusping::call(op, &args),
         // GitHub releases as change logs: network, so an async `fetch`.
+        "/mods_call" => {
+            let state = app.state::<AppState>();
+            let sid = args.first().and_then(Value::as_str).unwrap_or_default().to_string();
+            match op {
+                "view" => {
+                    let conf = state.config.lock().map_err(|e| e.to_string())?.get_mod_configuration(&sid)?;
+                    let api = state.distro.lock().map_err(|e| e.to_string())?;
+                    let model = api.model().ok_or("TypeError")?;
+                    settingsmods::view(model, &sid, &conf).map(|v| Some(Value::Array(v)))
+                }
+                "save" => {
+                    let mut cm = state.config.lock().map_err(|e| e.to_string())?;
+                    let mut conf = cm.get_mod_configuration(&sid)?;
+                    if let (Some(mods), Some(t)) = (conf.get_mut("mods"), args.get(1).and_then(Value::as_object)) {
+                        settingsmods::apply(mods, t);
+                    }
+                    cm.set_mod_configuration(&sid, conf).map(|_| None)
+                }
+                other => Err(format!("unknown mods op {other}")),
+            }
+        }
         "/changelog" => changelog::fetch().map(|v| Some(Value::Array(v))),
         // Network and disk, blocks until done: async `fetch` (progress is drained meanwhile).
         "/dl_call" => dl::api::call(&app.state::<AppState>().dl, op, &args, node_platform(), node_arch()),

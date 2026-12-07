@@ -46,6 +46,11 @@ pub struct DistributionApi {
 }
 
 impl DistributionApi {
+    /// The built model, as last loaded.
+    pub fn model(&self) -> Option<&Value> {
+        self.model.as_ref()
+    }
+
     fn build(&mut self, raw: &Value, p: &Params) -> R<()> {
         self.model = Some(distribution::build(raw.clone(), &p.common_dir, &p.instance_dir, &p.platform, &p.arch)?);
         Ok(())

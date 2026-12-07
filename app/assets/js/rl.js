@@ -295,6 +295,7 @@
   const DistroAPI = new DistributionAPI(ConfigManager.getLauncherDirectory(), ConfigManager.getCommonDirectory(), ConfigManager.getInstanceDirectory(), REMOTE_DISTRO_URL, false);
 
   window.rl = {
+    mods: { view: (id) => rpc("mods_call", { op: "view", args: [id] }), save: (id, toggles) => rpc("mods_call", { op: "save", args: [id, toggles] }) },
     config: ConfigManager, auth: AuthManager, ProcessBuilder, lang: LangLoader, discord, dropin: DropinModUtil,
     DistroAPI, common, java: javaGuard, dl: dlModule, jquery, getLogger, shell, dialog, msft, updater,
     types: window.rlTypes,
