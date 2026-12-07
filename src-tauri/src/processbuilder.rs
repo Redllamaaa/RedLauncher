@@ -310,7 +310,7 @@ impl<'a> Pb<'a> {
     /// The `-Xdock`, `-Xmx`, `-Xms` and user options shared by both versions.
     fn java_arguments(&self, args: &mut Vec<Value>) {
         if self.platform == "darwin" {
-            args.push(json!("-Xdock:name=HeliosLauncher"));
+            args.push(json!("-Xdock:name=RedLauncher"));
             args.push(json!(format!("-Xdock:icon={}", path_join_all(&[self.app_js_dir, "..", "images", "minecraft.icns"]))));
         }
         args.push(json!(format!("-Xmx{}", crate::config::js_to_string(&self.cfg["maxRAM"]))));
@@ -406,7 +406,7 @@ impl<'a> Pb<'a> {
                             "resolution_width" => self.cfg["width"].clone(),
                             "resolution_height" => self.cfg["height"].clone(),
                             "natives_directory" => json!(replace(&self.temp_native)),
-                            "launcher_name" => json!(replace("Helios-Launcher")),
+                            "launcher_name" => json!(replace("RedLauncher")),
                             "launcher_version" => json!(replace(&crate::config::js_to_string(self.launcher_version))),
                             "classpath" => json!(self.classpath_arg(mods)?.join(self.sep())),
                             other => self.placeholder(other)?,

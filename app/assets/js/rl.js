@@ -31,7 +31,7 @@
 
   // ---- ported modules ----
   const ConfigManager = proxy("config_call");
-  // helios-core/java: running `java` and the JDK download/extract are async (`java_call`), the path helpers sync.
+  // java: running `java` and the JDK download/extract are async (`java_call`), the path helpers sync.
   const javaCall = (op) => (...args) => rpcAsync("java_call", { op, args });
   const javaGuard = {
     ...Object.fromEntries(["validateSelectedJvm", "discoverBestJvmInstallation", "latestOpenJDK", "extractJdk", "loadMojangLauncherData"].map((op) => [op, javaCall(op)])),
@@ -147,29 +147,29 @@
   // page CSP forbids eval, and the views' own scripts run during parsing); the spec files fill `window.rlTypes`.
   const jquery = window.jQuery.noConflict(true); // scripts declare their own `const $`
 
-  // ---- helios-core, ported parts ----
+  // ---- distribution, status and download clients ----
   const MavenUtil = proxy("maven_call");
 
-  // HeliosDistribution/Server/Module: the data comes from Rust (`distribution::build`); these
+  // DistroModel/Server/Module: the data comes from Rust (`distribution::build`); these
   // classes only add the lookup methods of the originals.
-  class HeliosModule {
-    constructor(m) { Object.assign(this, m); this.subModules = m.subModules.map((x) => new HeliosModule(x)); }
+  class DistroModule {
+    constructor(m) { Object.assign(this, m); this.subModules = m.subModules.map((x) => new DistroModule(x)); }
     getRequired() { return this.required; }
     getVersionlessMavenIdentifier() { const c = this.mavenComponents; return MavenUtil.mavenComponentsToVersionlessIdentifier(c.group, c.artifact, c.classifier); }
     hasSubModules() { return this.subModules.length > 0; }
   }
-  class HeliosServer {
-    constructor(s) { Object.assign(this, s); this.modules = s.modules.map((x) => new HeliosModule(x)); }
+  class DistroServer {
+    constructor(s) { Object.assign(this, s); this.modules = s.modules.map((x) => new DistroModule(x)); }
   }
-  class HeliosDistribution {
+  class DistroModel {
     constructor(rawDistribution, commonDir, instanceDir) {
       this._init(rpc("distro_call", { op: "build", args: [rawDistribution, commonDir, instanceDir] }));
     }
-    static fromModel(model) { const d = Object.create(HeliosDistribution.prototype); d._init(model); return d; }
+    static fromModel(model) { const d = Object.create(DistroModel.prototype); d._init(model); return d; }
     _init(model) {
       this.rawDistribution = model.rawDistribution;
       this.mainServerIndex = model.mainServerIndex;
-      this.servers = model.servers.map((x) => new HeliosServer(x));
+      this.servers = model.servers.map((x) => new DistroServer(x));
       // In JS the server/module wrappers share the raw objects with `rawDistribution`: re-link.
       const relink = (mods, raws) => mods.forEach((m, i) => { m.rawModule = raws[i]; relink(m.subModules, raws[i].subModules || []); });
       this.servers.forEach((srv, i) => { srv.rawServer = this.rawDistribution.servers[i]; relink(srv.modules, srv.rawServer.modules); });
@@ -186,7 +186,7 @@
       const { launcherDirectory, commonDir, instanceDir, remoteUrl, devMode } = this;
       return rpcAsync("distro_api", { op, params: { launcherDirectory, commonDir, instanceDir, remoteUrl, devMode } });
     }
-    async _wrap(op) { const model = await this._call(op); this.distribution = model ? HeliosDistribution.fromModel(model) : model; return this.distribution; }
+    async _wrap(op) { const model = await this._call(op); this.distribution = model ? DistroModel.fromModel(model) : model; return this.distribution; }
     toggleDevMode(dev) { this.devMode = dev; }
     isDevMode() { return this.devMode; }
     async getDistribution() { return this.distribution !== undefined ? this.distribution : this._wrap("getDistribution"); }
@@ -194,14 +194,14 @@
     async refreshDistributionOrFallback() { return this._wrap("refreshDistributionOrFallback"); }
   }
 
-  // helios-core/mojang: the status page and getServerStatus are ported (the auth calls are not).
+  // mojang: the status page and getServerStatus are ported (the auth calls are not).
   const MojangRestAPI = {
     status: (url) => rpcAsync("mojang_rest", { op: "status", args: url === undefined ? [] : [url] }),
     getDefaultStatuses: () => rpc("mojang_rest", { op: "getDefaultStatuses", args: [] }),
     statusToHex: (s) => rpc("mojang_rest", { op: "statusToHex", args: [s] }),
   };
   const MojangErrorCode = Object.fromEntries(["ERROR_METHOD_NOT_ALLOWED", "ERROR_NOT_FOUND", "ERROR_USER_MIGRATED", "ERROR_INVALID_CREDENTIALS", "ERROR_RATELIMIT", "ERROR_INVALID_TOKEN", "ERROR_ACCESS_TOKEN_HAS_PROFILE", "ERROR_CREDENTIALS_MISSING", "ERROR_INVALID_SALT_VERSION", "ERROR_UNSUPPORTED_MEDIA_TYPE", "ERROR_GONE", "ERROR_UNREACHABLE", "ERROR_NOT_PAID", "UNKNOWN"].map((k, i) => [k, i]));
-  // helios-core/dl (`dl/api.rs`). A call blocks in Rust until done; its progress messages are
+  // dl (`dl/api.rs`). A call blocks in Rust until done; its progress messages are
   // drained every 100 ms meanwhile (there is no child process to send them over).
   const dlCall = (op, ...args) => rpcAsync("dl_call", { op, args });
   async function withProgress(call, onMessage) {
@@ -212,7 +212,7 @@
     downloadFile: (url, path, onProgress) => withProgress(dlCall("downloadFile", url, path), (m) => onProgress && onProgress({ transferred: m.transferred })),
   };
 
-  // helios-core-free port of processbuilder.js (`processbuilder.rs`): Rust builds the arguments and
+  // Launching (`processbuilder.rs`): Rust builds the arguments and
   // spawns Java; the child below is fed by polling the output Rust queued.
   const emitter = () => {
     const l = {};
