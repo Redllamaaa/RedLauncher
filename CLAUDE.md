@@ -24,7 +24,6 @@ There is no test suite. Releases are built by the manual `workflow_dispatch` wor
 - **Shared modules** in `app/assets/js/`: `configmanager.js` (persisted launcher/game config — the central state store), `authmanager.js` (account add/remove/validate), `processbuilder.js` (builds the Java launch args/classpath and spawns Minecraft, including Forge/Fabric handling and mod-config), `forgepatcher.js`, `dropinmodutil.js` (user drop-in mods), `serverstatus.js`, `discordwrapper.js`, `app/assets/lang/*.toml` strings (`_custom.toml` overrides; loaded by `src-tauri/src/lang.rs`).
 - **Distribution index** — `app/assets/distribution.json` defines the servers, modpack files and `untrackedFiles` rules. `rl.js` points `REMOTE_DISTRO_URL` at this file on GitHub `master`, so the launcher reads it **remotely from the master branch**; changes to it take effect for users once merged. Its `version`/server `version` fields are separate from `package.json`'s version.
 - **Auto-update** — `tauri-plugin-updater` against GitHub releases (`src-tauri/tauri.conf.json`).
-- `libraries/java/PackXZExtract.jar` is a bundled helper for extracting `.pack.xz` Forge libraries.
 
 <!-- graphicle:start (added by graphicle setup; graphicle disconnect removes it) -->
 ## Graphicle

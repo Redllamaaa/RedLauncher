@@ -220,7 +220,6 @@ fn rlsync(app: &tauri::AppHandle, path: &str, body: &[u8]) -> serde_json::Value 
         }
         // Runs java until the jar is patched: async `fetch`.
         "/maven_call" => maven::call(op, &args),
-        "/mojang_call" => mojangutils::call(op, node_platform(), &args),
         "/distro_call" => match op {
             "build" => {
                 let s = |i: usize| args.get(i).and_then(Value::as_str).unwrap_or_default().to_string();

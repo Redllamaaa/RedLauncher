@@ -148,18 +148,12 @@
 
   // ---- helios-core, ported parts ----
   const MavenUtil = proxy("maven_call");
-  const mojangUtils = proxy("mojang_call");
 
   // HeliosDistribution/Server/Module: the data comes from Rust (`distribution::build`); these
   // classes only add the lookup methods of the originals.
   class HeliosModule {
     constructor(m) { Object.assign(this, m); this.subModules = m.subModules.map((x) => new HeliosModule(x)); }
-    hasMavenComponents() { return this.mavenComponents != null; }
-    getMavenComponents() { return this.mavenComponents; }
     getRequired() { return this.required; }
-    getPath() { return this.localPath; }
-    getMavenIdentifier() { const c = this.mavenComponents; return MavenUtil.mavenComponentsToIdentifier(c.group, c.artifact, c.version, c.classifier, c.extension); }
-    getExtensionlessMavenIdentifier() { const c = this.mavenComponents; return MavenUtil.mavenComponentsToExtensionlessIdentifier(c.group, c.artifact, c.version, c.classifier); }
     getVersionlessMavenIdentifier() { const c = this.mavenComponents; return MavenUtil.mavenComponentsToVersionlessIdentifier(c.group, c.artifact, c.classifier); }
     hasSubModules() { return this.subModules.length > 0; }
   }
