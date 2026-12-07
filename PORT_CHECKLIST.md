@@ -11,8 +11,8 @@ About 5,100 lines of JS remain: UI scripts (~4,500), shim glue (~520), build too
 - [x] `Forge` module type: deleted forgepatcher (rs, shim, landing.js call, tests) and processbuilder's erroring Forge branch; restore from git if a Forge server returns.
 
 ## B. Delete dead glue
-- [x] `distromanager.js` is NOT dead: the shim bundles it and runs it at startup against the Rust-backed `helios-core/common`. Keep until the UI stops using `require`.
-- [x] `ipcconstants.js` removed (constants now in `tauri-shim.js`). `tauri-pre.js` must stay: the vendored helios-distribution-types scripts need `window.exports`.
+- [x] `distromanager.js` is NOT dead: now built into `rl.js` (`rl.DistroAPI`); the file is gone.
+- [x] `ipcconstants.js` removed (constants now in `tauri-shim.js`). `tauri-pre.js` is gone too (the vendored types now fill `window.rlTypes`).
 - [x] `langloader.js` removed along with `render-views.js` (`lang.rs` is shared with `build.rs`). Unused npm deps (`ejs`, `fs-extra`, `lodash.merge`, `toml`) dropped.
 - [x] `ipcRenderer.send` now throws on unknown channels (all channels the scripts use are handled). Not yet exercised in the running app.
 
@@ -23,7 +23,7 @@ About 5,100 lines of JS remain: UI scripts (~4,500), shim glue (~520), build too
 ## D. UI scripts (decision needed)
 `RUST_PORT.md` plans to keep the JS UI. ~4,500 lines of DOM glue.
 - [ ] Decide: keep or port.
-- [ ] If keeping: replace the shim's fake `require`/`electron` with direct `invoke()` calls, then drop `tauri-shim.js` (452 lines).
+- [x] Keeping the JS UI. `tauri-shim.js` is replaced by `rl.js` (`window.rl`): no `require`/`electron`/`process` emulation; scripts call `rl.*` directly. Debug app boots to the landing view; login, settings, launch flows not re-tested by hand.
 - [ ] If porting, smallest first:
   - [ ] `welcome.js` (9), `loginOptions.js` (54)
   - [ ] `login.js` (256)

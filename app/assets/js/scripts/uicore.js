@@ -5,53 +5,26 @@
  * modules, excluding dependencies.
  */
 // Requirements
-const $ = require("jquery");
-const { ipcRenderer, shell, webFrame, clipboard } = require("electron");
-const remote = require("@electron/remote");
-const isDev = require("./assets/js/isdev");
-const { LoggerUtil } = require("helios-core");
-const Lang = require("./assets/js/langloader");
+const $ = rl.jquery;
+const { isDev, shell } = rl;
+const Lang = rl.lang;
 
-const loggerUICore = LoggerUtil.getLogger("UICore");
-const loggerAutoUpdater = LoggerUtil.getLogger("AutoUpdater");
+const loggerUICore = rl.getLogger("UICore");
+const loggerAutoUpdater = rl.getLogger("AutoUpdater");
 
 function copy(value) {
-  clipboard.writeText(value, "selection");
+  navigator.clipboard.writeText(value);
 }
 
-// Log deprecation and process warnings.
-process.traceProcessWarnings = true;
-process.traceDeprecation = true;
-
 // Disable eval function.
-window.eval = global.eval = function () {
+window.eval = function () {
   throw new Error("Sorry, this app does not support window.eval().");
 };
-
-// Display warning when devtools window is opened.
-remote.getCurrentWebContents().on("devtools-opened", () => {
-  console.log(
-    "%cThe console is dark and full of terrors.",
-    "color: white; -webkit-text-stroke: 4px #a02d2a; font-size: 60px; font-weight: bold",
-  );
-  console.log(
-    "%cIf you've been told to paste something here, you're being scammed.",
-    "font-size: 16px",
-  );
-  console.log(
-    "%cUnless you know exactly what you're doing, close this window.",
-    "font-size: 16px",
-  );
-});
-
-// Disable zoom, needed for darwin.
-webFrame.setZoomLevel(0);
-webFrame.setVisualZoomLevelLimits(1, 1);
 
 // Initialize auto updates in production environments.
 let updateCheckListener;
 if (!isDev) {
-  ipcRenderer.on("autoUpdateNotification", (event, arg, info) => {
+  rl.updater.onNotification((arg, info) => {
     switch (arg) {
       case "checking-for-update":
         loggerAutoUpdater.info("Checking for update..");
@@ -63,8 +36,8 @@ if (!isDev) {
       case "update-available":
         loggerAutoUpdater.info("New update available", info.version);
 
-        if (process.platform === "darwin") {
-          info.darwindownload = `https://github.com/Redllamaaa/RedLauncherOLD/releases/download/v${info.version}/RedLauncher-setup-${info.version}${process.arch === "arm64" ? "-arm64" : "-x64"}.dmg`;
+        if (rl.platform === "darwin") {
+          info.darwindownload = `https://github.com/Redllamaaa/RedLauncherOLD/releases/download/v${info.version}/RedLauncher-setup-${info.version}${rl.arch === "arm64" ? "-arm64" : "-x64"}.dmg`;
           showUpdateUI(info);
         }
 
@@ -79,7 +52,7 @@ if (!isDev) {
           false,
           () => {
             if (!isDev) {
-              ipcRenderer.send("autoUpdateAction", "installUpdateNow");
+              rl.updater.action("installUpdateNow");
             }
           },
         );
@@ -93,9 +66,9 @@ if (!isDev) {
         break;
       case "ready":
         updateCheckListener = setInterval(() => {
-          ipcRenderer.send("autoUpdateAction", "checkForUpdate");
+          rl.updater.action("checkForUpdate");
         }, 1800000);
-        ipcRenderer.send("autoUpdateAction", "checkForUpdate");
+        rl.updater.action("checkForUpdate");
         break;
       case "realerror":
         if (info != null && info.code != null) {
@@ -125,7 +98,7 @@ if (!isDev) {
  * @param {boolean} val The new allow prerelease value.
  */
 function changeAllowPrerelease(val) {
-  ipcRenderer.send("autoUpdateAction", "allowPrereleaseChange", val);
+  rl.updater.action("allowPrereleaseChange", val);
 }
 
 function showUpdateUI(info) {
@@ -135,7 +108,7 @@ function showUpdateUI(info) {
     /*setOverlayContent('Update Available', 'A new update for the launcher is available. Would you like to install now?', 'Install', 'Later')
         setOverlayHandler(() => {
             if(!isDev){
-                ipcRenderer.send('autoUpdateAction', 'installUpdateNow')
+                rl.updater.action('installUpdateNow')
             } else {
                 console.error('Cannot install updates in development environment.')
                 toggleOverlay(false)
@@ -168,7 +141,7 @@ document.addEventListener(
       // Bind close button.
       Array.from(document.getElementsByClassName("fCb")).map((val) => {
         val.addEventListener("click", (e) => {
-          const window = remote.getCurrentWindow();
+          const window = rl.window;
           window.close();
         });
       });
@@ -176,7 +149,7 @@ document.addEventListener(
       // Bind restore down button.
       Array.from(document.getElementsByClassName("fRb")).map((val) => {
         val.addEventListener("click", (e) => {
-          const window = remote.getCurrentWindow();
+          const window = rl.window;
           if (window.isMaximized()) {
             window.unmaximize();
           } else {
@@ -189,7 +162,7 @@ document.addEventListener(
       // Bind minimize button.
       Array.from(document.getElementsByClassName("fMb")).map((val) => {
         val.addEventListener("click", (e) => {
-          const window = remote.getCurrentWindow();
+          const window = rl.window;
           window.minimize();
           document.activeElement.blur();
         });
@@ -234,7 +207,7 @@ $(document).on("click", "a[href^=\"http\"]", function (event) {
  */
 document.addEventListener("keydown", function (e) {
   if ((e.key === "I" || e.key === "i") && e.ctrlKey && e.shiftKey) {
-    let window = remote.getCurrentWindow();
+    let window = rl.window;
     window.toggleDevTools();
   }
 });

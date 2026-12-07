@@ -1,13 +1,8 @@
 // Requirements
-const os = require("os");
-const semver = require("semver");
+const { os, semver } = rl;
 
-const DropinModUtil = require("./assets/js/dropinmodutil");
-const {
-  MSFT_OPCODE,
-  MSFT_REPLY_TYPE,
-  MSFT_ERROR,
-} = require("./assets/js/ipcconstants");
+const DropinModUtil = rl.dropin;
+const { MSFT_REPLY_TYPE, MSFT_ERROR } = rl.msft;
 
 const settingsState = {
   invalid: new Set(),
@@ -63,7 +58,7 @@ function bindFileSelectors() {
         options.title = ele.getAttribute("dialogTitle");
       }
 
-      if (isJavaExecSel && process.platform === "win32") {
+      if (isJavaExecSel && rl.platform === "win32") {
         options.filters = [
           {
             name: Lang.queryJS("settings.fileSelectors.executables"),
@@ -76,8 +71,8 @@ function bindFileSelectors() {
         ];
       }
 
-      const res = await remote.dialog.showOpenDialog(
-        remote.getCurrentWindow(),
+      const res = await rl.dialog.showOpenDialog(
+        rl.window,
         options,
       );
       if (!res.canceled) {
@@ -379,8 +374,8 @@ settingsNavDone.onclick = () => {
  * Account Management Tab
  */
 
-const msftLoginLogger = LoggerUtil.getLogger("Microsoft Login");
-const msftLogoutLogger = LoggerUtil.getLogger("Microsoft Logout");
+const msftLoginLogger = rl.getLogger("Microsoft Login");
+const msftLogoutLogger = rl.getLogger("Microsoft Logout");
 
 // Bind the add mojang account button.
 document.getElementById("settingsAddMojangAccount").onclick = (e) => {
@@ -394,12 +389,12 @@ document.getElementById("settingsAddMojangAccount").onclick = (e) => {
 // Bind the add microsoft account button.
 document.getElementById("settingsAddMicrosoftAccount").onclick = (e) => {
   switchView(getCurrentView(), VIEWS.waiting, 500, 500, () => {
-    ipcRenderer.send(MSFT_OPCODE.OPEN_LOGIN, VIEWS.settings, VIEWS.settings);
+    rl.msft.login(VIEWS.settings, VIEWS.settings);
   });
 };
 
 // Bind reply for Microsoft Login.
-ipcRenderer.on(MSFT_OPCODE.REPLY_LOGIN, (_, ...arguments_) => {
+rl.msft.onLogin((...arguments_) => {
   if (arguments_[0] === MSFT_REPLY_TYPE.ERROR) {
     const viewOnClose = arguments_[2];
     console.log(arguments_);
@@ -576,7 +571,7 @@ function processLogOut(val, isLastAccount) {
   if (targetAcc.type === "microsoft") {
     msAccDomElementCache = parent;
     switchView(getCurrentView(), VIEWS.waiting, 500, 500, () => {
-      ipcRenderer.send(MSFT_OPCODE.OPEN_LOGOUT, uuid, isLastAccount);
+      rl.msft.logout(uuid, isLastAccount);
     });
   } else {
     AuthManager.removeMojangAccount(uuid).then(() => {
@@ -600,7 +595,7 @@ function processLogOut(val, isLastAccount) {
 }
 
 // Bind reply for Microsoft Logout.
-ipcRenderer.on(MSFT_OPCODE.REPLY_LOGOUT, (_, ...arguments_) => {
+rl.msft.onLogout((...arguments_) => {
   if (arguments_[0] === MSFT_REPLY_TYPE.ERROR) {
     switchView(getCurrentView(), VIEWS.settings, 500, 500, () => {
       if (arguments_.length > 1 && arguments_[1] === MSFT_ERROR.NOT_FINISHED) {
@@ -1517,7 +1512,7 @@ function populateJvmOptsLink(server) {
   } else if (major >= 9) {
     settingsJvmOptsLink.href = `https://docs.oracle.com/javase/${major}/tools/java.htm`;
   } else {
-    settingsJvmOptsLink.href = `https://docs.oracle.com/javase/${major}/docs/technotes/tools/${process.platform === "win32" ? "windows" : "unix"}/java.html`;
+    settingsJvmOptsLink.href = `https://docs.oracle.com/javase/${major}/docs/technotes/tools/${rl.platform === "win32" ? "windows" : "unix"}/java.html`;
   }
 }
 
@@ -1568,7 +1563,7 @@ const settingsAboutChangelogButton = settingsTabAbout.getElementsByClassName(
 
 // Bind the devtools toggle button.
 document.getElementById("settingsAboutDevToolsButton").onclick = (e) => {
-  let window = remote.getCurrentWindow();
+  let window = rl.window;
   window.toggleDevTools();
 };
 
@@ -1615,7 +1610,7 @@ function populateVersionInformation(
  */
 function populateAboutVersionInformation() {
   populateVersionInformation(
-    remote.app.getVersion(),
+    rl.app.getVersion(),
     document.getElementById("settingsAboutCurrentVersionValue"),
     document.getElementById("settingsAboutCurrentVersionTitle"),
     document.getElementById("settingsAboutCurrentVersionCheck"),
@@ -1630,7 +1625,7 @@ function populateReleaseNotes() {
   $.ajax({
     url: "https://github.com/Redllamaaa/RedLauncher/releases.atom",
     success: (data) => {
-      const version = "v" + remote.app.getVersion();
+      const version = "v" + rl.app.getVersion();
       const entries = $(data).find("entry");
 
       for (let i = 0; i < entries.length; i++) {
@@ -1724,7 +1719,7 @@ function populateSettingsUpdateInformation(data) {
       settingsUpdateVersionCheck,
     );
 
-    if (process.platform === "darwin") {
+    if (rl.platform === "darwin") {
       settingsUpdateButtonStatus(
         Lang.queryJS("settings.updates.downloadButton"),
         false,
@@ -1744,7 +1739,7 @@ function populateSettingsUpdateInformation(data) {
     );
     settingsUpdateChangelogCont.style.display = "none";
     populateVersionInformation(
-      remote.app.getVersion(),
+      rl.app.getVersion(),
       settingsUpdateVersionValue,
       settingsUpdateVersionTitle,
       settingsUpdateVersionCheck,
@@ -1754,7 +1749,7 @@ function populateSettingsUpdateInformation(data) {
       false,
       () => {
         if (!isDev) {
-          ipcRenderer.send("autoUpdateAction", "checkForUpdate");
+          rl.updater.action("checkForUpdate");
           settingsUpdateButtonStatus(
             Lang.queryJS("settings.updates.checkingForUpdatesButton"),
             true,

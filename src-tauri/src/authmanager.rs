@@ -19,7 +19,7 @@ pub struct Env<'a> {
     pub lang: &'a Lang,
     pub ms: &'a microsoft::Endpoints,
     pub mojang: &'a str,
-    /// `AZURE_CLIENT_ID` from `tauri-shim.js`.
+    /// `AZURE_CLIENT_ID` from `rl.js`.
     pub client_id: &'a str,
     /// `new Date().getTime()`, read when the original reads it.
     pub now: &'a dyn Fn() -> f64,

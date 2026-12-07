@@ -2,19 +2,18 @@
  * Script for landing.ejs
  */
 // Requirements
-const { URL } = require("url");
-const { MojangRestAPI, getServerStatus } = require("helios-core/mojang");
+const { MojangRestAPI, getServerStatus } = rl.mojang;
 const {
   RestResponseStatus,
   isDisplayableError,
   validateLocalFile,
-} = require("helios-core/common");
+} = rl.common;
 const {
   FullRepair,
   DistributionIndexProcessor,
   MojangIndexProcessor,
   downloadFile,
-} = require("helios-core/dl");
+} = rl.dl;
 const {
   validateSelectedJvm,
   ensureJavaDirIsRoot,
@@ -22,11 +21,11 @@ const {
   discoverBestJvmInstallation,
   latestOpenJDK,
   extractJdk,
-} = require("helios-core/java");
+} = rl.java;
 
 // Internal Requirements
-const DiscordWrapper = require("./assets/js/discordwrapper");
-const ProcessBuilder = require("./assets/js/processbuilder");
+const DiscordWrapper = rl.discord;
+const ProcessBuilder = rl.ProcessBuilder;
 
 // Launch Elements
 const launch_content = document.getElementById("launch_content");
@@ -39,7 +38,7 @@ const server_selection_button = document.getElementById(
 );
 const user_text = document.getElementById("user_text");
 
-const loggerLanding = LoggerUtil.getLogger("Landing");
+const loggerLanding = rl.getLogger("Landing");
 
 /* Launch Progress Wrapper Functions */
 
@@ -84,7 +83,7 @@ function setLaunchPercentage(percent) {
  * @param {number} percent Percentage (0-100)
  */
 function setDownloadPercentage(percent) {
-  remote.getCurrentWindow().setProgressBar(percent / 100);
+  rl.window.setProgressBar(percent / 100);
   setLaunchPercentage(percent);
 }
 
@@ -426,7 +425,7 @@ async function downloadJava(effectiveJavaOptions, launchAfter = true) {
 
   // Extract
   // Show installing progress bar.
-  remote.getCurrentWindow().setProgressBar(2);
+  rl.window.setProgressBar(2);
 
   // Wait for extration to complete.
   const eLStr = Lang.queryJS("landing.downloadJava.extractingJava");
@@ -444,7 +443,7 @@ async function downloadJava(effectiveJavaOptions, launchAfter = true) {
   const newJavaExec = await extractJdk(asset.path);
 
   // Extraction complete, remove the loading from the OS progress bar.
-  remote.getCurrentWindow().setProgressBar(-1);
+  rl.window.setProgressBar(-1);
 
   // Extraction completed successfully.
   ConfigManager.setJavaExecutable(
@@ -476,7 +475,7 @@ async function dlAsync(login = true) {
   // Login parameter is temporary for debug purposes. Allows testing the validation/downloads without
   // launching the game.
 
-  const loggerLaunchSuite = LoggerUtil.getLogger("LaunchSuite");
+  const loggerLaunchSuite = rl.getLogger("LaunchSuite");
 
   setLaunchDetails(Lang.queryJS("landing.dlAsync.loadingServerInfo"));
 
@@ -577,7 +576,7 @@ async function dlAsync(login = true) {
   setDownloadPercentage(100);
 
   // Remove download bar.
-  remote.getCurrentWindow().setProgressBar(-1);
+  rl.window.setProgressBar(-1);
 
   fullRepairModule.destroyReceiver();
 
@@ -607,7 +606,7 @@ async function dlAsync(login = true) {
       versionData,
       modLoaderData,
       authUser,
-      remote.app.getVersion(),
+      rl.app.getVersion(),
     );
     setLaunchDetails(Lang.queryJS("landing.dlAsync.launchingGame"));
 

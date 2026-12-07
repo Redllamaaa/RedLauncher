@@ -86,7 +86,7 @@ fn sys_root() -> PathBuf {
     }
 }
 
-/// Synchronous RPC for the renderer shim (`app/assets/js/tauri-shim.js`): the launcher's renderer
+/// Synchronous RPC for the renderer shim (`app/assets/js/rl.js`): the launcher's renderer
 /// code calls `ConfigManager`, `LangLoader`, window and shell functions synchronously, which
 /// `invoke()` cannot do. The shim POSTs JSON to `rlsync://localhost/<endpoint>` with a
 /// synchronous XHR; this answers it. It runs on its own thread (window calls need the main thread,

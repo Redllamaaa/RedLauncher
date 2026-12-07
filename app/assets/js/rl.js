@@ -1,7 +1,6 @@
-// Tauri-only. Gives the renderer scripts (written for Electron's nodeIntegration) a `require`
-// for what they use. Ported logic lives in Rust; everything here is a thin proxy over a
-// synchronous request to `rlsync://` (see `rlsync` in src-tauri/src/lib.rs), so there is no second
-// implementation of it in JS. Modules not ported yet fail loudly on require.
+// Tauri-only. The renderer's client for the Rust backend: `window.rl`. Ported logic lives in Rust;
+// everything here is a thin proxy over a synchronous request to `rlsync://` (see `rlsync` in
+// src-tauri/src/lib.rs), so there is no second implementation of it in JS.
 (function () {
   const base = /Windows/.test(navigator.userAgent) ? "http://rlsync.localhost" : "rlsync://localhost";
 
@@ -24,7 +23,7 @@
   const log = (msg) => { try { rpc("log", { msg }); } catch (_) { /* ignore */ } };
   window.addEventListener("error", (e) => log(`renderer error: ${e.message} @ ${e.filename}:${e.lineno}`));
   window.addEventListener("unhandledrejection", (e) => log(`unhandled rejection: ${e.reason && e.reason.stack ? e.reason.stack.split("\n").slice(0, 4).join(" | ") : e.reason}`));
-  log("shim start");
+  log("rl start");
   const proxy = (endpoint) => new Proxy({}, {
     get: (_, op) => (typeof op === "string" ? (...args) => rpc(endpoint, { op, args }) : undefined),
   });
@@ -64,117 +63,87 @@
     addShaderpacks: (files, dir) => dropin.addShaderpacks(Array.from(files, (f) => ({ name: f.name, path: f.path })), dir),
   };
 
-  // ---- Electron stand-ins ----
-  const listeners = {};
-  const ipcRenderer = {
-    on(channel, fn) { (listeners[channel] ||= []).push(fn); return ipcRenderer; },
-    once(channel, fn) { const w = (...a) => { ipcRenderer.removeListener(channel, w); fn(...a); }; return ipcRenderer.on(channel, w); },
-    removeListener(channel, fn) { listeners[channel] = (listeners[channel] || []).filter((f) => f !== fn); return ipcRenderer; },
-    send(channel, ...args) {
-      // The main process relayed this one from the preloader back to the renderer.
-      if (channel === "distributionIndexDone") { setTimeout(() => (listeners[channel] || []).forEach((fn) => fn({}, ...args)), 0); return; }
-      if (channel === ipcconstants.MSFT_OPCODE.OPEN_LOGIN || channel === ipcconstants.MSFT_OPCODE.OPEN_LOGOUT) { msftWindow(channel, args); return; }
-      if (channel === "autoUpdateAction") { autoUpdateAction(...args); return; }
-      throw new Error(`ipcRenderer.send(${channel}) not handled`);
-    },
-    async invoke(channel, ...args) {
-      if (channel === "TRASH_ITEM") return rpc("trash", { args });
-      throw new Error(`ipcRenderer.invoke(${channel}) not handled`);
-    },
+  // ---- app, window, shell ----
+  const win = proxy("window");
+  const app = {
+    getVersion: () => rpc("app", { op: "getVersion" }),
+    platform: rpc("app", { op: "platform" }),
+    arch: rpc("app", { op: "arch" }),
+    isDev: rpc("app", { op: "isDev" }),
   };
   const shell = {
     openExternal: async (url) => rpc("shell", { args: [url] }),
     openPath: async (p) => rpc("shell", { args: [p] }),
-    beep() {},
   };
-  const webFrame = { setZoomLevel() {}, setVisualZoomLevelLimits() {} };
-  const clipboard = { writeText: (text) => navigator.clipboard && navigator.clipboard.writeText(text) };
-  const win = proxy("window");
-  const remote = {
-    getCurrentWindow: () => ({
-      close: () => win.close(),
-      minimize: () => win.minimize(),
-      maximize: () => win.maximize(),
-      unmaximize: () => win.unmaximize(),
-      isMaximized: () => win.isMaximized(),
-      setProgressBar: (p) => win.setProgressBar(p),
-      toggleDevTools: () => win.toggleDevTools(),
-    }),
-    getCurrentWebContents: () => ({ on() {} }),
-    app: { getVersion: () => rpc("app", { op: "getVersion" }), getPath: () => "" },
-    dialog: {
-      showOpenDialog: async () => { log("dialog.showOpenDialog not ported yet"); return { canceled: true, filePaths: [] }; },
-    },
+  // Not ported yet: the file selectors always report "cancelled".
+  const dialog = {
+    showOpenDialog: async () => { log("dialog.showOpenDialog not ported yet"); return { canceled: true, filePaths: [] }; },
   };
-  const logger = (name) => {
+  const getLogger = (name) => {
     const f = (level) => (...a) => console[level](`[${name}]`, ...a);
     return { info: f("info"), warn: f("warn"), error: f("error"), debug: f("debug") };
   };
 
-  // The Microsoft login/logout window (`msftwindow.rs`). The call resolves when the window is done;
-  // the reply goes to the listeners as the Electron main process sent it, with the view arguments
-  // `index.js` appended (kept here, not in Rust).
-  function msftWindow(channel, args) {
-    const { MSFT_OPCODE, MSFT_REPLY_TYPE } = ipcconstants;
-    const login = channel === MSFT_OPCODE.OPEN_LOGIN;
-    const replyChannel = login ? MSFT_OPCODE.REPLY_LOGIN : MSFT_OPCODE.REPLY_LOGOUT;
-    rpcAsync("msft_window", { op: login ? "login" : "logout", args: login ? [ipcconstants.AZURE_CLIENT_ID] : args })
+  // Azure app registration: https://github.com/dscalzi/HeliosLauncher/blob/master/docs/MicrosoftAuth.md
+  const AZURE_CLIENT_ID = "193694a2-cacf-4a80-a008-6a8b8a358919";
+  const REMOTE_DISTRO_URL = "https://raw.githubusercontent.com/Redllamaaa/RedLauncherOLD/master/app/assets/distribution.json";
+  const MSFT_REPLY_TYPE = { SUCCESS: "MSFT_AUTH_REPLY_SUCCESS", ERROR: "MSFT_AUTH_REPLY_ERROR" };
+  const MSFT_ERROR = { ALREADY_OPEN: "MSFT_AUTH_ERR_ALREADY_OPEN", NOT_FINISHED: "MSFT_AUTH_ERR_NOT_FINISHED" };
+
+  // The Microsoft login/logout window (`msftwindow.rs`). The call resolves when the window is done; the
+  // reply goes to the registered handler with the view arguments appended (kept here, not in Rust).
+  const msftHandlers = {};
+  const msftOpen = (op, args) => {
+    const login = op === "login";
+    rpcAsync("msft_window", { op, args: login ? [AZURE_CLIENT_ID] : args })
       .then((reply) => (login ? [...reply, ...(reply[0] === MSFT_REPLY_TYPE.SUCCESS ? [args[0]] : [args[1]])] : reply))
       .catch((err) => { log(`msft window failed: ${err}`); return [MSFT_REPLY_TYPE.ERROR, "MSFT_AUTH_ERR_UNKNOWN", ...(login ? [args[1]] : [])]; })
-      .then((reply) => (listeners[replyChannel] || []).forEach((fn) => fn({}, ...reply)));
-  }
+      .then((reply) => msftHandlers[op] && msftHandlers[op](...reply));
+  };
+  const msft = {
+    MSFT_REPLY_TYPE, MSFT_ERROR,
+    login: (viewOnSuccess, viewOnClose) => msftOpen("login", [viewOnSuccess, viewOnClose]),
+    logout: (uuid, isLastAccount) => msftOpen("logout", [uuid, isLastAccount]),
+    onLogin: (fn) => { msftHandlers.login = fn; },
+    onLogout: (fn) => { msftHandlers.logout = fn; },
+  };
 
-  // `index.js`'s auto updater, on `tauri-plugin-updater` (`shell.rs`): check, then download at once
-  // (as electron-updater's autoDownload did), then install and restart on "Install now".
-  function autoUpdateAction(action) {
-    const emit = (...a) => setTimeout(() => (listeners.autoUpdateNotification || []).forEach((fn) => fn({}, ...a)), 0);
-    const up = (op) => rpcAsync("updater", { op });
-    switch (action) {
-      case "initAutoUpdater": emit("ready"); break; // allowPrerelease is not supported (see `Updater::check`)
-      case "checkForUpdate":
-        emit("checking-for-update");
-        up("check").then(async (info) => {
-          if (!info) return emit("update-not-available", {});
-          emit("update-available", info);
-          await up("download");
-          emit("update-downloaded", info);
-        }).catch((err) => emit("realerror", { message: String(err) }));
-        break;
-      case "allowPrereleaseChange": break;
-      case "installUpdateNow": up("install").catch((err) => emit("realerror", { message: String(err) })); break;
-      default: log(`autoUpdateAction ${action} unknown`);
-    }
-  }
+  // The auto updater, on `tauri-plugin-updater` (`shell.rs`): check, then download at once (as
+  // electron-updater's autoDownload did), then install and restart on "Install now".
+  let updaterListener = () => {};
+  const updater = {
+    onNotification: (fn) => { updaterListener = fn; },
+    action(action) {
+      const emit = (...a) => setTimeout(() => updaterListener(...a), 0);
+      const up = (op) => rpcAsync("updater", { op });
+      switch (action) {
+        case "initAutoUpdater": emit("ready"); break; // allowPrerelease is not supported (see `Updater::check`)
+        case "checkForUpdate":
+          emit("checking-for-update");
+          up("check").then(async (info) => {
+            if (!info) return emit("update-not-available", {});
+            emit("update-available", info);
+            await up("download");
+            emit("update-downloaded", info);
+          }).catch((err) => emit("realerror", { message: String(err) }));
+          break;
+        case "allowPrereleaseChange": break;
+        case "installUpdateNow": up("install").catch((err) => emit("realerror", { message: String(err) })); break;
+        default: log(`autoUpdateAction ${action} unknown`);
+      }
+    },
+  };
 
   // `discordwrapper.js`: the activity is built and presence runs in Rust (`shell.rs`).
-  const discord = proxy("discord");
-  const DiscordWrapper = {
-    initRPC: (gen, serv, details) => discord.init({ gen, serv, details }),
-    updateDetails: (details) => discord.updateDetails(details),
-    shutdownRPC: () => discord.shutdown(),
+  const discordRpc = proxy("discord");
+  const discord = {
+    initRPC: (gen, serv, details) => discordRpc.init({ gen, serv, details }),
+    updateDetails: (details) => discordRpc.updateDetails(details),
+    shutdownRPC: () => discordRpc.shutdown(),
   };
 
-  // ---- Node globals the scripts touch ----
-  const platformName = rpc("app", { op: "platform" });
-  window.process = { platform: platformName, arch: rpc("app", { op: "arch" }), env: {}, versions: {} };
-  window.global = window;
-
-  // jquery.js and helios-distribution-types' spec files are plain <script> tags
-  // before this file (the page CSP forbids eval, and the views' own scripts run during parsing, so
-  // `require` must exist synchronously). They are CommonJS files with no requires: tauri-pre.js
-  // gave them a shared temporary `exports`, which is split here.
-  const fileExports = window.exports;
-  delete window.exports;
-  const pick = (keys) => Object.fromEntries(keys.map((k) => [k, fileExports[k]]));
-  // Former ipcconstants.js. Azure app registration: https://github.com/dscalzi/HeliosLauncher/blob/master/docs/MicrosoftAuth.md
-  const ipcconstants = {
-    AZURE_CLIENT_ID: "193694a2-cacf-4a80-a008-6a8b8a358919",
-    MSFT_OPCODE: { OPEN_LOGIN: "MSFT_AUTH_OPEN_LOGIN", OPEN_LOGOUT: "MSFT_AUTH_OPEN_LOGOUT", REPLY_LOGIN: "MSFT_AUTH_REPLY_LOGIN", REPLY_LOGOUT: "MSFT_AUTH_REPLY_LOGOUT" },
-    MSFT_REPLY_TYPE: { SUCCESS: "MSFT_AUTH_REPLY_SUCCESS", ERROR: "MSFT_AUTH_REPLY_ERROR" },
-    MSFT_ERROR: { ALREADY_OPEN: "MSFT_AUTH_ERR_ALREADY_OPEN", NOT_FINISHED: "MSFT_AUTH_ERR_NOT_FINISHED" },
-    SHELL_OPCODE: { TRASH_ITEM: "TRASH_ITEM" },
-  };
-  const distributionTypes = pick(["Type", "TypeMetadata", "JdkDistribution", "Platform", "Architecture"]);
+  // jquery.js and helios-distribution-types' spec files are plain <script> tags before this file (the
+  // page CSP forbids eval, and the views' own scripts run during parsing); the spec files fill `window.rlTypes`.
   const jquery = window.jQuery.noConflict(true); // scripts declare their own `const $`
 
   // ---- helios-core, ported parts ----
@@ -214,16 +183,6 @@
     getServerById(id) { return this.servers.find((x) => x.rawServer.id === id) || null; }
   }
 
-  // ---- not ported yet: fail loudly when used, not when required ----
-  const notPorted = (what) => new Proxy(function () {}, {
-    apply() { throw new Error(`${what} is not ported to Rust yet`); },
-    construct() { throw new Error(`${what} is not ported to Rust yet`); },
-    get(_, k) {
-      if (typeof k !== "string" || ["then", "prototype", "name", "length", "toJSON", "constructor"].includes(k)) return undefined;
-      throw new Error(`${what}.${k} is not ported to Rust yet`);
-    },
-  });
-  const stubModule = (name) => new Proxy({}, { get: (_, k) => (typeof k === "string" && k !== "then" ? notPorted(`${name}.${k}`) : undefined) });
   // DistributionAPI: loading, the disk cache and the fallbacks live in Rust (`distroapi.rs`). Like the
   // original it caches the loaded distribution, so repeat calls cost nothing.
   class DistributionAPI {
@@ -295,7 +254,7 @@
   };
   class ProcessBuilder {
     constructor(server, vanillaManifest, modManifest, authUser, launcherVersion) { Object.assign(this, { server, vanillaManifest, modManifest, authUser, launcherVersion }); }
-    static getClasspathSeparator() { return window.process.platform === "win32" ? ";" : ":"; }
+    static getClasspathSeparator() { return app.platform === "win32" ? ";" : ":"; }
     build() {
       const id = this.server.rawServer.id, C = ConfigManager;
       const spawned = rpc("processbuilder", { op: "build", args: [{
@@ -321,94 +280,48 @@
   // undefined), `{ displayable }` (thrown as the plain object the login views test with
   // `isDisplayableError`) or `{ error }` (a rejected Error).
   const AuthManager = Object.fromEntries(["addMojangAccount", "addMicrosoftAccount", "removeMojangAccount", "removeMicrosoftAccount", "validateSelected"].map((op) => [op, async (...args) => {
-    const r = await rpcAsync("authmanager", { op, args, clientId: ipcconstants.AZURE_CLIENT_ID });
+    const r = await rpcAsync("authmanager", { op, args, clientId: AZURE_CLIENT_ID });
     if (r.displayable) throw r.displayable;
     if (r.error !== undefined) throw new Error(r.error);
     return r.ok ?? undefined;
   }]));
 
-  const heliosCommon = {
+  const common = {
     validateLocalFile: (path, algo, hash) => dlCall("validateLocalFile", path, algo, hash ?? null),
     RestResponseStatus: { SUCCESS: 0, ERROR: 1 },
     isDisplayableError: (it) => typeof it == "object" && it != null && Object.prototype.hasOwnProperty.call(it, "title") && Object.prototype.hasOwnProperty.call(it, "desc"),
-    MavenUtil, HeliosDistribution, HeliosServer, HeliosModule, DistributionAPI,
-    getMojangOS: (...a) => mojangUtils.getMojangOS(...a),
-    validateLibraryRules: (...a) => mojangUtils.validateLibraryRules(...a),
-    validateLibraryNatives: (...a) => mojangUtils.validateLibraryNatives(...a),
-    isLibraryCompatible: (...a) => mojangUtils.isLibraryCompatible(...a),
-    mcVersionAtLeast: (...a) => mojangUtils.mcVersionAtLeast(...a),
   };
-  // Anything else `helios-core/common` exports (getLibraryDir, getVersionJarPath, RestResponseStatus,
-  // FileUtils, ...) is not ported yet.
-  const common = new Proxy(heliosCommon, { get: (t, k) => (k in t ? t[k] : typeof k === "string" && k !== "then" ? notPorted(`helios-core/common.${k}`) : undefined) });
 
-  const ported = {
-    configmanager: ConfigManager,
-    authmanager: AuthManager,
-    processbuilder: ProcessBuilder,
-    langloader: LangLoader,
-    discordwrapper: DiscordWrapper,
-    dropinmodutil: DropinModUtil,
-    ipcconstants,
-    isdev: rpc("app", { op: "isDev" }),
+  const DistroAPI = new DistributionAPI(ConfigManager.getLauncherDirectory(), ConfigManager.getCommonDirectory(), ConfigManager.getInstanceDirectory(), REMOTE_DISTRO_URL, false);
+
+  window.rl = {
+    config: ConfigManager, auth: AuthManager, ProcessBuilder, lang: LangLoader, discord, dropin: DropinModUtil,
+    DistroAPI, common, java: javaGuard, dl: dlModule, jquery, getLogger, shell, dialog, msft, updater,
+    types: window.rlTypes,
+    mojang: { MojangRestAPI, MojangErrorCode, getServerStatus: (protocol, hostname, port) => rpcAsync("server_status", { op: "getServerStatus", args: [protocol, hostname, port] }) },
+    window: win, app, platform: app.platform, arch: app.arch, isDev: app.isDev,
     path: { join: (...parts) => rpc("path", { args: parts }) },
-    url: { URL: window.URL },
-    os: proxy("os"),
-    semver: proxy("semver"),
-    jquery,
-    electron: { ipcRenderer, shell, webFrame, clipboard },
-    "@electron/remote": remote,
-    "helios-core": { LoggerUtil: { getLogger: logger } },
-    "helios-core/common": common,
-    "helios-core/java": javaGuard,
-    "helios-core/mojang": { MojangRestAPI, MojangErrorCode, getServerStatus: (protocol, hostname, port) => rpcAsync("server_status", { op: "getServerStatus", args: [protocol, hostname, port] }) },
-    "helios-distribution-types": distributionTypes,
-    ...Object.fromEntries(["helios-core/microsoft"].map((n) => [n, stubModule(n)])),
-    "helios-core/dl": dlModule,
+    os: proxy("os"), semver: proxy("semver"),
   };
-
-  // The app's own CommonJS modules that are not ported yet are wrapped at build time into
-  // `__rlDefine(name, factory)` calls (assets/js/cjs-bundle.js; no eval) and run on first require.
-  const factories = {};
-  const loaded = {};
-  window.__rlDefine = (name, factory) => { factories[name] = factory; };
-
-  window.require = function (name) {
-    const key = name.replace(/^\.\/assets\/js\//, "").replace(/^\.\//, "");
-    if (Object.prototype.hasOwnProperty.call(ported, key)) return ported[key];
-    if (Object.prototype.hasOwnProperty.call(loaded, key)) return loaded[key].exports;
-    if (Object.prototype.hasOwnProperty.call(factories, key)) {
-      const module = { exports: {} };
-      loaded[key] = module; // before running, so circular requires see the partial exports
-      factories[key].call(module.exports, module.exports, window.require, module, "");
-      return module.exports;
-    }
-    throw new Error(`require("${name}"): not ported to Rust yet`);
-  };
-  window.__rlsync = rpc;
 
   // Self-check in debug builds: prints to the app's stderr.
   try {
-    rpc("log", { msg: `shim ready: resWidth=${ConfigManager.getGameWidth()} title=${LangLoader.queryEJS("app.title")} v${remote.app.getVersion()} ${window.process.platform}` });
+    rpc("log", { msg: `rl ready: resWidth=${ConfigManager.getGameWidth()} title=${LangLoader.queryEJS("app.title")} v${app.getVersion()} ${app.platform}` });
   } catch (e) {
-    log(`shim self-check FAILED: ${e}`);
+    log(`rl self-check FAILED: ${e}`);
   }
 
-  // What preloader.js did under Electron before the page ran: point the DistributionAPI at the data
-  // directories, load (and cache) the distribution index, pick a default server, then announce it.
+  // What preloader.js did under Electron before the page ran: load (and cache) the distribution index and
+  // pick a default server. `distributionReady` resolves with whether it loaded.
   // (The clean-up of the natives temp folder is not ported yet: it needs fs/os.)
-  document.addEventListener("DOMContentLoaded", () => {
-    const { DistroAPI } = window.require("./assets/js/distromanager");
-    DistroAPI.commonDir = ConfigManager.getCommonDirectory();
-    DistroAPI.instanceDir = ConfigManager.getInstanceDirectory();
+  window.rl.distributionReady = new Promise((resolve) => {
     const onDistroLoad = (data) => {
       if (data != null && (ConfigManager.getSelectedServer() == null || data.getServerById(ConfigManager.getSelectedServer()) == null)) {
         ConfigManager.setSelectedServer(data.getMainServer().rawServer.id);
         ConfigManager.save();
       }
-      ipcRenderer.send("distributionIndexDone", data != null);
+      resolve(data != null);
     };
-    log(`preload: DOMContentLoaded, readyState=${document.readyState}, listeners=${((listeners.distributionIndexDone) || []).length}`);
     DistroAPI.getDistribution().then((d) => { log(`preload: distribution loaded: ${d ? d.servers.length + " servers" : d}`); onDistroLoad(d); }).catch((err) => { log(`Failed to load the distribution index: ${err}`); onDistroLoad(null); });
   });
 

@@ -3,12 +3,12 @@
  * Loaded after core UI functions are initialized in uicore.js.
  */
 // Requirements
-const path = require("path");
-const { Type } = require("helios-distribution-types");
+const path = rl.path;
+const { Type } = rl.types;
 
-const AuthManager = require("./assets/js/authmanager");
-const ConfigManager = require("./assets/js/configmanager");
-const { DistroAPI } = require("./assets/js/distromanager");
+const AuthManager = rl.auth;
+const ConfigManager = rl.config;
+const DistroAPI = rl.DistroAPI;
 
 let rscShouldLoad = false;
 let fatalStartupError = false;
@@ -67,11 +67,7 @@ function getCurrentView() {
 async function showMainUI(data) {
   if (!isDev) {
     loggerAutoUpdater.info("Initializing..");
-    ipcRenderer.send(
-      "autoUpdateAction",
-      "initAutoUpdater",
-      ConfigManager.getAllowPrerelease(),
-    );
+    rl.updater.action("initAutoUpdater", ConfigManager.getAllowPrerelease());
   }
 
   await prepareSettings(true);
@@ -129,7 +125,7 @@ function showFatalStartupError() {
         Lang.queryJS("uibinder.startup.closeButton"),
       );
       setOverlayHandler(() => {
-        const window = remote.getCurrentWindow();
+        const window = rl.window;
         window.close();
       });
       toggleOverlay(true);
@@ -485,7 +481,7 @@ document.addEventListener(
 );
 
 // Actions that must be performed after the distribution index is downloaded.
-ipcRenderer.on("distributionIndexDone", async (event, res) => {
+rl.distributionReady.then(async (res) => {
   if (res) {
     const data = await DistroAPI.getDistribution();
     syncModConfigurations(data);

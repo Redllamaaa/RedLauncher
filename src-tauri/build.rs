@@ -346,9 +346,8 @@ fn build_web(root: &Path) -> R<()> {
     }
     let end = html.len() - after.len() + b.len();
     let scripts = [
-        "./assets/js/tauri-pre.js",
         "./vendor/helios-distribution-types/type.js", "./vendor/helios-distribution-types/java.js", "./vendor/helios-distribution-types/system.js",
-        "./vendor/jquery.js", "./assets/js/tauri-shim.js", "./assets/js/cjs-bundle.js",
+        "./vendor/jquery.js", "./assets/js/rl.js",
         "./assets/js/scripts/uicore.js", "./assets/js/scripts/uibinder.js",
     ]
     .map(|s| format!("<script src=\"{s}\"></script>"))
@@ -372,21 +371,13 @@ fn build_web(root: &Path) -> R<()> {
     copy_dir(&app.join("assets"), &out.join("assets")).map_err(io)?;
 
     // helios-distribution-types' spec files are plain CommonJS with no requires: served as scripts, wrapped
-    // in a function scope like Node's module system does (a bare `var Type` would become a global and clash
+    // in a function scope that fills `window.rlTypes` (a bare `var Type` would become a global and clash
     // with `const { Type } = require(...)` in the renderer scripts).
     for f in ["type", "java", "system"] {
         let src = fs::read_to_string(nm.join(format!("helios-distribution-types/build/spec/{f}.js"))).map_err(|e| format!("{f}.js (run npm ci): {e}"))?;
-        fs::write(out.join(format!("vendor/helios-distribution-types/{f}.js")), format!("(function (exports) {{\n{src}\n}})(window.exports);\n")).map_err(io)?;
+        fs::write(out.join(format!("vendor/helios-distribution-types/{f}.js")), format!("window.rlTypes = window.rlTypes || {{}};\n(function (exports) {{\n{src}\n}})(window.rlTypes);\n")).map_err(io)?;
     }
 
-    // The app's own CommonJS modules that are not ported yet, wrapped as factories (no eval: the page
-    // CSP forbids it). tauri-shim.js runs them on first require().
-    let mut bundle = String::new();
-    for (name, file) in [("distromanager", "distromanager.js")] {
-        let src = fs::read_to_string(app.join("assets/js").join(file)).map_err(io)?;
-        bundle += &format!("__rlDefine(\"{name}\", function (exports, require, module, __dirname) {{\n{src}\n}});\n");
-    }
-    fs::write(out.join("assets/js/cjs-bundle.js"), bundle.trim_end_matches('\n')).map_err(io)?;
     Ok(())
 }
 
