@@ -2727,6 +2727,28 @@ input:checked + .toggleSwitchSlider:before {
   display: block;
   margin: 0 auto;
 }
+/* Rendered release notes (markdown). */
+#newsArticleContentScrollable h1,
+#newsArticleContentScrollable h2,
+#newsArticleContentScrollable h3 {
+  font-size: 14px;
+  margin: 12px 0px 6px 0px;
+}
+#newsArticleContentScrollable p,
+#newsArticleContentScrollable ul,
+#newsArticleContentScrollable ol {
+  margin: 6px 0px;
+}
+#newsArticleContentScrollable ul,
+#newsArticleContentScrollable ol {
+  padding-left: 20px;
+  list-style: revert;
+}
+#newsArticleContentScrollable code {
+  background: rgba(0, 0, 0, 0.35);
+  padding: 1px 4px;
+  border-radius: 3px;
+}
 #newsArticleContentScrollable a {
   color: rgba(202, 202, 202, 0.75);
   transition: 0.25s ease;

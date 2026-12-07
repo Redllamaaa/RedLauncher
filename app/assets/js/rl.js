@@ -298,6 +298,7 @@
     config: ConfigManager, auth: AuthManager, ProcessBuilder, lang: LangLoader, discord, dropin: DropinModUtil,
     DistroAPI, common, java: javaGuard, dl: dlModule, jquery, getLogger, shell, dialog, msft, updater,
     types: window.rlTypes,
+    changelog: () => rpcAsync("changelog", {}),
     mojang: { MojangRestAPI, MojangErrorCode, getServerStatus: (protocol, hostname, port) => rpcAsync("server_status", { op: "getServerStatus", args: [protocol, hostname, port] }) },
     window: win, app, platform: app.platform, arch: app.arch, isDev: app.isDev,
     path: { join: (...parts) => rpc("path", { args: parts }) },

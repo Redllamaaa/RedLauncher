@@ -66,7 +66,7 @@
   "id": "ejs.landing.newsButton",
   "ph": null,
   "out": {
-   "s": "NEWS"
+   "s": "CHANGE LOGS"
   }
  },
  {
@@ -101,14 +101,14 @@
   "id": "ejs.landing.newsErrorLoadSpan",
   "ph": null,
   "out": {
-   "s": "Checking for News.."
+   "s": "Checking for Change Logs.."
   }
  },
  {
   "id": "ejs.landing.newsErrorFailedSpan",
   "ph": null,
   "out": {
-   "s": "Failed to Load News"
+   "s": "Failed to Load Change Logs"
   }
  },
  {
@@ -122,7 +122,7 @@
   "id": "ejs.landing.newsErrorNoneSpan",
   "ph": null,
   "out": {
-   "s": "No News"
+   "s": "No Change Logs"
   }
  },
  {
@@ -1277,7 +1277,7 @@
   "id": "js.landing.news.checking",
   "ph": null,
   "out": {
-   "s": "Checking for News"
+   "s": "Checking for Change Logs"
   }
  },
  {
@@ -2150,7 +2150,7 @@
    "version": "1.2"
   },
   "out": {
-   "s": "NEWS"
+   "s": "CHANGE LOGS"
   }
  },
  {
@@ -2240,7 +2240,7 @@
    "version": "1.2"
   },
   "out": {
-   "s": "Checking for News.."
+   "s": "Checking for Change Logs.."
   }
  },
  {
@@ -2258,7 +2258,7 @@
    "version": "1.2"
   },
   "out": {
-   "s": "Failed to Load News"
+   "s": "Failed to Load Change Logs"
   }
  },
  {
@@ -2294,7 +2294,7 @@
    "version": "1.2"
   },
   "out": {
-   "s": "No News"
+   "s": "No Change Logs"
   }
  },
  {
@@ -5264,7 +5264,7 @@
    "version": "1.2"
   },
   "out": {
-   "s": "Checking for News"
+   "s": "Checking for Change Logs"
   }
  },
  {

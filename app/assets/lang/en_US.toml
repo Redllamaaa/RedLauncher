@@ -8,15 +8,15 @@ serverStatusPlaceholder = "OFFLINE"
 mojangStatus = "MOJANG STATUS"
 mojangStatusTooltipTitle = "Services"
 mojangStatusNETitle = "Non&nbsp;Essential"
-newsButton = "NEWS"
+newsButton = "CHANGE LOGS"
 launchButton = "PLAY"
 launchButtonPlaceholder = "&#8226; No Server Selected"
 launchDetails = "Please wait.."
 newsNavigationStatus = "{currentPage} of {totalPages}"
-newsErrorLoadSpan = "Checking for News.."
-newsErrorFailedSpan = "Failed to Load News"
+newsErrorLoadSpan = "Checking for Change Logs.."
+newsErrorFailedSpan = "Failed to Load Change Logs"
 newsErrorRetryButton = "Try Again"
-newsErrorNoneSpan = "No News"
+newsErrorNoneSpan = "No Change Logs"
 
 [ejs.login]
 loginCancelText = "Cancel"
@@ -209,7 +209,8 @@ doneEnjoyServer = "Done. Enjoy the server!"
 checkConsoleForDetails = "Please check the console (CTRL + Shift + i) for more details."
 
 [js.landing.news]
-checking = "Checking for News"
+checking = "Checking for Change Logs"
+viewOnGithub = "View on GitHub"
 
 [js.landing.discord]
 loading = "Loading game.."

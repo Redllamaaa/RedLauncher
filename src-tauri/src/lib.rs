@@ -1,4 +1,5 @@
 pub mod authmanager;
+mod changelog;
 pub mod config;
 pub mod authhttp;
 pub mod dl;
@@ -179,6 +180,8 @@ fn rlsync(app: &tauri::AppHandle, path: &str, body: &[u8]) -> serde_json::Value 
         }
         // Opens a socket to the game server: called with an async `fetch`.
         "/server_status" => statusping::call(op, &args),
+        // GitHub releases as change logs: network, so an async `fetch`.
+        "/changelog" => changelog::fetch().map(|v| Some(Value::Array(v))),
         // Network and disk, blocks until done: async `fetch` (progress is drained meanwhile).
         "/dl_call" => dl::api::call(&app.state::<AppState>().dl, op, &args, node_platform(), node_arch()),
         // Spawns the game (and extracts natives): blocks briefly, so a plain sync call. `drain` is polled by the renderer.

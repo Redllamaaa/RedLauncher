@@ -25,6 +25,7 @@ semver = "1"
 tauri-plugin-updater = { version = "2", default-features = false, features = ["rustls-tls"] }
 open = "5"
 rfd = "0.15"
+pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
 ureq = { version = "3", features = ["json", "gzip"] }
 zip = { version = "2", default-features = false, features = ["deflate"] }
 tar = "0.4"

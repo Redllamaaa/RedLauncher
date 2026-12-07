@@ -1027,7 +1027,9 @@ document.addEventListener("keydown", (e) => {
 function displayArticle(articleObject, index) {
   newsArticleTitle.innerHTML = articleObject.title;
   newsArticleTitle.href = articleObject.link;
-  newsArticleAuthor.innerHTML = "by " + articleObject.author;
+  newsArticleAuthor.innerHTML = articleObject.author
+    ? "by " + articleObject.author
+    : "";
   newsArticleDate.innerHTML = articleObject.date;
   newsArticleComments.innerHTML = articleObject.comments;
   newsArticleComments.href = articleObject.commentsLink;
@@ -1035,15 +1037,6 @@ function displayArticle(articleObject, index) {
     "<div id=\"newsArticleContentWrapper\"><div class=\"newsArticleSpacerTop\"></div>" +
     articleObject.content +
     "<div class=\"newsArticleSpacerBot\"></div></div>";
-  Array.from(
-    newsArticleContentScrollable.getElementsByClassName("bbCodeSpoilerButton"),
-  ).forEach((v) => {
-    v.onclick = () => {
-      const text =
-        v.parentElement.getElementsByClassName("bbCodeSpoilerText")[0];
-      text.style.display = text.style.display === "block" ? "none" : "block";
-    };
-  });
   newsNavigationStatus.innerHTML = Lang.query(
     "ejs.landing.newsNavigationStatus",
     { currentPage: index, totalPages: newsArr.length },
@@ -1052,86 +1045,27 @@ function displayArticle(articleObject, index) {
 }
 
 /**
- * Load news information from the RSS feed specified in the
- * distribution index.
+ * Load the change logs (the launcher's GitHub release notes).
  */
 async function loadNews() {
-  const distroData = await DistroAPI.getDistribution();
-  if (!distroData.rawDistribution.rss) {
-    loggerLanding.debug("No RSS feed provided.");
-
-    // remove the news button
-    await $("#newsButton").fadeOut(250).promise();
-
-    return null;
+  try {
+    const releases = await rl.changelog();
+    const articles = releases.map((r) => ({
+      link: r.link,
+      title: r.title,
+      date: new Date(r.date).toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      }),
+      author: r.author,
+      content: r.content,
+      comments: Lang.queryJS("landing.news.viewOnGithub"),
+      commentsLink: r.link,
+    }));
+    return { articles };
+  } catch (err) {
+    loggerLanding.error("Unable to load the change logs.", err);
+    return { articles: null };
   }
-
-  const promise = new Promise((resolve, reject) => {
-    const newsFeed = distroData.rawDistribution.rss;
-    const newsHost = new URL(newsFeed).origin + "/";
-    $.ajax({
-      url: newsFeed,
-      success: (data) => {
-        const items = $(data).find("item");
-        const articles = [];
-
-        for (let i = 0; i < items.length; i++) {
-          // JQuery Element
-          const el = $(items[i]);
-
-          // Resolve date.
-          const date = new Date(el.find("pubDate").text()).toLocaleDateString(
-            "en-US",
-            {
-              month: "short",
-              day: "numeric",
-              year: "numeric",
-              hour: "numeric",
-              minute: "numeric",
-            },
-          );
-
-          // Resolve comments.
-          let comments = el.find("slash\\:comments").text() || "0";
-          comments = comments + " Comment" + (comments === "1" ? "" : "s");
-
-          // Fix relative links in content.
-          let content = el.find("content\\:encoded").text();
-          let regex = /src="(?!http:\/\/|https:\/\/)(.+?)"/g;
-          let matches;
-          while ((matches = regex.exec(content))) {
-            content = content.replace(
-              `"${matches[1]}"`,
-              `"${newsHost + matches[1]}"`,
-            );
-          }
-
-          let link = el.find("link").text();
-          let title = el.find("title").text();
-          let author = el.find("dc\\:creator").text();
-
-          // Generate article.
-          articles.push({
-            link,
-            title,
-            date,
-            author,
-            content,
-            comments,
-            commentsLink: link + "#comments",
-          });
-        }
-        resolve({
-          articles,
-        });
-      },
-      timeout: 2500,
-    }).catch((err) => {
-      resolve({
-        articles: null,
-      });
-    });
-  });
-
-  return await promise;
 }
