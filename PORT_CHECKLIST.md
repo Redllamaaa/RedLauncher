@@ -26,9 +26,9 @@ About 5,100 lines of JS remain: UI scripts (~4,500), shim glue (~520), build too
 
 ## D. UI scripts (decision needed)
 `RUST_PORT.md` plans to keep the JS UI. ~4,500 lines of DOM glue.
-- [ ] Decide: keep or port.
+- [x] Decided 2026-12-07: the UI scripts stay JS. Only data logic moves to Rust (done: mods tab tree and toggles, launch sequence, change logs, Discord, dialogs).
 - [x] Keeping the JS UI. `tauri-shim.js` is replaced by `rl.js` (`window.rl`): no `require`/`electron`/`process` emulation; scripts call `rl.*` directly. Debug app boots to the landing view; login, settings, launch flows not re-tested by hand.
-- [ ] If porting, smallest first:
+- [ ] ~~If porting, smallest first~~ (not planned):
   - [ ] `welcome.js` (9), `loginOptions.js` (54)
   - [ ] `login.js` (256)
   - [ ] `uicore.js` (240)
@@ -38,5 +38,5 @@ About 5,100 lines of JS remain: UI scripts (~4,500), shim glue (~520), build too
   - [ ] `settings.js` (1801)
 
 ## E. Tooling and docs
-- [ ] Remove `eslint.config.mjs` and `npm run lint` once no JS is left.
+- [x] N/A: JS stays, so ESLint stays.
 - [ ] Update `CLAUDE.md` and `RUST_PORT.md` after each step.
