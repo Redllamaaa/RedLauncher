@@ -1549,34 +1549,21 @@ function populateAboutVersionInformation() {
 }
 
 /**
- * Fetches the GitHub atom release feed and parses it for the release notes
- * of the current version. This value is displayed on the UI.
+ * Shows the release notes of the current version (Rust renders and escapes them).
  */
-function populateReleaseNotes() {
-  $.ajax({
-    url: "https://github.com/Redllamaaa/RedLauncher/releases.atom",
-    success: (data) => {
-      const version = "v" + rl.app.getVersion();
-      const entries = $(data).find("entry");
-
-      for (let i = 0; i < entries.length; i++) {
-        const entry = $(entries[i]);
-        let id = entry.find("id").text();
-        id = id.substring(id.lastIndexOf("/") + 1);
-
-        if (id === version) {
-          settingsAboutChangelogTitle.innerHTML = entry.find("title").text();
-          settingsAboutChangelogText.innerHTML = entry.find("content").text();
-          settingsAboutChangelogButton.href = entry.find("link").attr("href");
-        }
-      }
-    },
-    timeout: 2500,
-  }).catch((err) => {
-    settingsAboutChangelogText.innerHTML = Lang.queryJS(
+async function populateReleaseNotes() {
+  try {
+    const version = "v" + rl.app.getVersion();
+    const r = (await rl.changelog()).find((x) => x.tag === version);
+    if (!r) return;
+    settingsAboutChangelogTitle.textContent = r.title;
+    settingsAboutChangelogText.innerHTML = r.content;
+    settingsAboutChangelogButton.href = r.link;
+  } catch (err) {
+    settingsAboutChangelogText.textContent = Lang.queryJS(
       "settings.about.releaseNotesFailed",
     );
-  });
+  }
 }
 
 /**

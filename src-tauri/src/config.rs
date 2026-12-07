@@ -289,7 +289,16 @@ impl ConfigManager {
         let fmt = serde_json::ser::PrettyFormatter::with_indent(b"    ");
         let mut ser = serde_json::Serializer::with_formatter(&mut buf, fmt);
         serde::Serialize::serialize(cfg, &mut ser).map_err(|e| e.to_string())?;
-        fs::write(&self.config_path, buf).map_err(|e| e.to_string())
+        // Tokens live in here: write beside the file, then rename, so a crash cannot leave half a config.
+        let tmp = self.config_path.with_extension("json.tmp");
+        let mut opts = fs::OpenOptions::new();
+        opts.write(true).create(true).truncate(true);
+        #[cfg(unix)]
+        std::os::unix::fs::OpenOptionsExt::mode(&mut opts, 0o600);
+        let mut f = opts.open(&tmp).map_err(|e| e.to_string())?;
+        std::io::Write::write_all(&mut f, &buf).map_err(|e| e.to_string())?;
+        f.sync_all().map_err(|e| e.to_string())?;
+        fs::rename(&tmp, &self.config_path).map_err(|e| e.to_string())
     }
 
     pub fn load(&mut self) -> R<()> {

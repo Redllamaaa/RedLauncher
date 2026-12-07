@@ -22,6 +22,7 @@
   }
   const log = (msg) => { try { rpc("log", { msg }); } catch (_) { /* ignore */ } };
   window.addEventListener("error", (e) => log(`renderer error: ${e.message} @ ${e.filename}:${e.lineno}`));
+  window.addEventListener("securitypolicyviolation", (e) => log(`CSP blocked ${e.violatedDirective}: ${e.blockedURI}`));
   window.addEventListener("unhandledrejection", (e) => log(`unhandled rejection: ${e.reason && e.reason.stack ? e.reason.stack.split("\n").slice(0, 4).join(" | ") : e.reason}`));
   log("rl start");
   const proxy = (endpoint) => new Proxy({}, {
@@ -72,8 +73,8 @@
     isDev: rpc("app", { op: "isDev" }),
   };
   const shell = {
-    openExternal: async (url) => rpc("shell", { args: [url] }),
-    openPath: async (p) => rpc("shell", { args: [p] }),
+    openExternal: async (url) => rpc("shell", { op: "openExternal", args: [url] }),
+    openPath: async (p) => rpc("shell", { op: "openPath", args: [p] }),
   };
   // The native open dialog (`/dialog`); the window argument is accepted for Electron's signature only.
   const dialog = {

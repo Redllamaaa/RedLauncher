@@ -212,7 +212,20 @@ fn rlsync(app: &tauri::AppHandle, path: &str, body: &[u8]) -> serde_json::Value 
         }
         "/changelog" => changelog::fetch().map(|v| Some(Value::Array(v))),
         // Network and disk, blocks until done: async `fetch` (progress is drained meanwhile).
-        "/dl_call" => dl::api::call(&app.state::<AppState>().dl, op, &args, node_platform(), node_arch()),
+        "/dl_call" => {
+            if op == "downloadFile" {
+                let url = args.first().and_then(Value::as_str).unwrap_or_default();
+                let path = std::path::Path::new(args.get(1).and_then(Value::as_str).unwrap_or_default());
+                let data = app.state::<AppState>().config.lock().map_err(|e| e.to_string())?.get_data_directory(false)?;
+                let inside = data.as_ref().and_then(Value::as_str).is_some_and(|d| {
+                    path.starts_with(d) && !path.components().any(|c| matches!(c, std::path::Component::ParentDir))
+                });
+                if !url.starts_with("https://") || !inside {
+                    return Err("downloadFile: refused".into());
+                }
+            }
+            dl::api::call(&app.state::<AppState>().dl, op, &args, node_platform(), node_arch())
+        }
         // Spawns the game (and extracts natives): blocks briefly, so a plain sync call. `drain` is polled by the renderer.
         "/processbuilder" => {
             let js_dir = app.path().resource_dir().map(|d| d.join("app/assets/js")).unwrap_or_default();
@@ -281,9 +294,17 @@ fn rlsync(app: &tauri::AppHandle, path: &str, body: &[u8]) -> serde_json::Value 
                 other => Err(format!("unknown updater op {other}")),
             }
         }
-        "/trash" => Ok(Some(shell::trash_item(args.first().and_then(Value::as_str).ok_or("TypeError")?))),
         "/shell" => {
             let target = args.first().and_then(Value::as_str).ok_or("TypeError")?;
+            // Only web links and existing folders: opening an arbitrary path or scheme can run a program.
+            let ok = match op {
+                "openExternal" => target.starts_with("https://") || target.starts_with("http://"),
+                "openPath" => std::path::Path::new(target).is_dir(),
+                _ => false,
+            };
+            if !ok {
+                return Err(format!("shell {op}: refused"));
+            }
             // Electron: openPath resolves to "" on success or an error message.
             Ok(Some(json!(open::that_detached(target).err().map(|e| e.to_string()).unwrap_or_default())))
         }

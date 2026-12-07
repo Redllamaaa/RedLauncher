@@ -7,16 +7,6 @@ use std::sync::{Arc, Mutex};
 
 type R<T> = Result<T, String>;
 
-// ---- trash (`shell.trashItem`) ----
-
-/// `{result, error}` like the main process handler returned.
-pub fn trash_item(path: &str) -> Value {
-    match trash::delete(path) {
-        Ok(()) => json!({ "result": true }),
-        Err(e) => json!({ "result": false, "error": e.to_string() }),
-    }
-}
-
 // ---- auto update (`tauri-plugin-updater`, signed `latest.json` on the GitHub release) ----
 
 /// What `check` found, kept for `download` then `install`.
