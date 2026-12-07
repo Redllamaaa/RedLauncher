@@ -213,32 +213,7 @@
     const t = setInterval(async () => (await dlCall("drain")).forEach(onMessage), 100);
     try { return await call; } finally { clearInterval(t); (await dlCall("drain")).forEach(onMessage); }
   }
-  class FullRepair {
-    constructor(commonDirectory, instanceDirectory, launcherDirectory, serverId, devMode) { Object.assign(this, { commonDirectory, instanceDirectory, launcherDirectory, serverId, devMode }); }
-    spawnReceiver() { this.childProcess = { on() {} }; } // no process: errors reject the calls
-    destroyReceiver() { dlCall("destroy"); }
-    // The receiver's `error` message (with `displayable`) is what the promise rejects with.
-    async _run(call, onMessage) { const r = await withProgress(call, onMessage); if (r.error) throw r.error; }
-    async verifyFiles(onProgress) {
-      let invalid = 0;
-      await this._run(dlCall("validate", this.commonDirectory, this.instanceDirectory, this.launcherDirectory, this.serverId, this.devMode), (m) => {
-        if (m.response === "validateProgress") onProgress(m.percent);
-        else if (m.response === "validateComplete") invalid = m.invalidCount;
-      });
-      return invalid;
-    }
-    download(onProgress) { return this._run(dlCall("download"), (m) => m.response === "downloadProgress" && onProgress(m.percent)); }
-  }
-  class MojangIndexProcessor {
-    constructor(commonDir, version) { Object.assign(this, { commonDir, version }); }
-    getVersionJson() { return dlCall("getVersionJson", this.commonDir, this.version); }
-  }
-  class DistributionIndexProcessor {
-    constructor(commonDir, distribution, serverId) { Object.assign(this, { commonDir, distribution, serverId }); }
-    loadModLoaderVersionJson() { return dlCall("loadModLoaderVersionJson", this.commonDir, this.distribution, this.serverId); }
-  }
   const dlModule = {
-    FullRepair, MojangIndexProcessor, DistributionIndexProcessor,
     downloadFile: (url, path, onProgress) => withProgress(dlCall("downloadFile", url, path), (m) => onProgress && onProgress({ transferred: m.transferred })),
   };
 
@@ -252,19 +227,12 @@
       emit(e, ...a) { (l[e] || []).slice().forEach((f) => f(...a)); },
     };
   };
-  class ProcessBuilder {
-    constructor(server, vanillaManifest, modManifest, authUser, launcherVersion) { Object.assign(this, { server, vanillaManifest, modManifest, authUser, launcherVersion }); }
-    static getClasspathSeparator() { return app.platform === "win32" ? ";" : ":"; }
-    build() {
-      const id = this.server.rawServer.id, C = ConfigManager;
-      const spawned = rpc("processbuilder", { op: "build", args: [{
-        server: this.server, vanillaManifest: this.vanillaManifest, modManifest: this.modManifest, authUser: this.authUser, launcherVersion: this.launcherVersion,
-        cfg: {
-          instanceDir: C.getInstanceDirectory(), commonDir: C.getCommonDirectory(), modConfig: C.getModConfiguration(id).mods, maxRAM: C.getMaxRAM(id), minRAM: C.getMinRAM(id), jvmOptions: C.getJVMOptions(id),
-          fullscreen: C.getFullscreen(), width: C.getGameWidth(), height: C.getGameHeight(), autoConnect: C.getAutoConnect(),
-          tempNativeFolder: C.getTempNativeFolder(), javaExecutable: C.getJavaExecutable(id), detached: C.getLaunchDetached(),
-        },
-      }] });
+  // The launch sequence runs in Rust (`launch.rs`); its progress arrives as `launch` events. `attach`
+  // turns the spawned game into a child with stdout/stderr/close, fed by polling the output Rust queued.
+  const launch = {
+    start: (serverId) => rpcAsync("launch", { args: [serverId] }),
+    onEvent: (f) => window.__TAURI__.event.listen("launch", (e) => f(e.payload)),
+    attach(spawned) {
       const child = Object.assign(emitter(), { stdout: emitter(), stderr: emitter() });
       const timer = setInterval(async () => {
         for (const ev of await rpcAsync("processbuilder", { op: "drain", args: [spawned] })) {
@@ -273,8 +241,8 @@
         }
       }, 200);
       return child;
-    }
-  }
+    },
+  };
 
   // `authmanager.rs`: every call settles as the original's promise did. The reply is `{ ok }` (null =
   // undefined), `{ displayable }` (thrown as the plain object the login views test with
@@ -296,7 +264,7 @@
 
   window.rl = {
     mods: { view: (id) => rpc("mods_call", { op: "view", args: [id] }), save: (id, toggles) => rpc("mods_call", { op: "save", args: [id, toggles] }) },
-    config: ConfigManager, auth: AuthManager, ProcessBuilder, lang: LangLoader, discord, dropin: DropinModUtil,
+    config: ConfigManager, auth: AuthManager, launch, lang: LangLoader, discord, dropin: DropinModUtil,
     DistroAPI, common, java: javaGuard, dl: dlModule, jquery, getLogger, shell, dialog, msft, updater,
     types: window.rlTypes,
     changelog: () => rpcAsync("changelog", {}),
@@ -308,7 +276,7 @@
 
   // Self-check in debug builds: prints to the app's stderr.
   try {
-    rpc("log", { msg: `rl ready: resWidth=${ConfigManager.getGameWidth()} title=${LangLoader.queryEJS("app.title")} v${app.getVersion()} ${app.platform}` });
+    rpc("log", { msg: `rl ready: resWidth=${ConfigManager.getGameWidth()} title=${LangLoader.queryEJS("app.title")} v${app.getVersion()} ${app.platform} events=${typeof window.__TAURI__?.event?.listen}` });
   } catch (e) {
     log(`rl self-check FAILED: ${e}`);
   }

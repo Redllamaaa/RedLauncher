@@ -24,7 +24,11 @@ fn s(a: &[Value], i: usize) -> String {
 }
 
 pub fn call(st: &State, op: &str, a: &[Value], platform: &str, arch: &str) -> Result<Option<Value>, String> {
-    let push = |m: Value| st.queue.lock().unwrap().push(m);
+    call_with(st, op, a, platform, arch, &|m: Value| st.queue.lock().unwrap().push(m))
+}
+
+/// `call` with the progress messages going to `push` instead of the queue (the Rust launch uses it).
+pub fn call_with(st: &State, op: &str, a: &[Value], platform: &str, arch: &str, push: &(dyn Fn(Value) + Sync)) -> Result<Option<Value>, String> {
     let env = || Env { platform: platform.into(), arch: arch.into(), endpoints: Endpoints::default(), retry_unit: Duration::from_secs(1), cfg: Cfg::default() };
     // FullRepair rejects with the `error` message (it carries `displayable`).
     let repair = |r: Result<(), DlError>| Ok(Some(match r { Ok(()) => json!({}), Err(e) => json!({ "error": error_message(&e) }) }));
@@ -32,13 +36,13 @@ pub fn call(st: &State, op: &str, a: &[Value], platform: &str, arch: &str) -> Re
         "validate" => {
             let m = Validate { common_dir: s(a, 0), instance_dir: s(a, 1), launcher_dir: s(a, 2), server_id: s(a, 3), dev_mode: a.get(4).and_then(Value::as_bool).unwrap_or(false) };
             let mut rc = Receiver::new(env());
-            let r = rc.validate(&m, &push);
+            let r = rc.validate(&m, push);
             *st.receiver.lock().unwrap() = Some(rc);
             repair(r)
         }
         "download" => {
             let mut g = st.receiver.lock().unwrap();
-            repair(g.get_or_insert_with(|| Receiver::new(env())).download(&push))
+            repair(g.get_or_insert_with(|| Receiver::new(env())).download(push))
         }
         "destroy" => {
             *st.receiver.lock().unwrap() = None;

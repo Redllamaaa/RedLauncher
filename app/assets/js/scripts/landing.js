@@ -8,12 +8,7 @@ const {
   isDisplayableError,
   validateLocalFile,
 } = rl.common;
-const {
-  FullRepair,
-  DistributionIndexProcessor,
-  MojangIndexProcessor,
-  downloadFile,
-} = rl.dl;
+const { downloadFile } = rl.dl;
 const {
   validateSelectedJvm,
   ensureJavaDirIsRoot,
@@ -25,7 +20,6 @@ const {
 
 // Internal Requirements
 const DiscordWrapper = rl.discord;
-const ProcessBuilder = rl.ProcessBuilder;
 
 // Launch Elements
 const launch_content = document.getElementById("launch_content");
@@ -471,10 +465,7 @@ const GAME_LAUNCH_REGEX =
   /^\[.+\]: (?:MinecraftForge .+ Initialized|ModLauncher .+ starting: .+|Loading Minecraft .+ with Fabric Loader .+)$/;
 const MIN_LINGER = 5000;
 
-async function dlAsync(login = true) {
-  // Login parameter is temporary for debug purposes. Allows testing the validation/downloads without
-  // launching the game.
-
+async function dlAsync() {
   const loggerLaunchSuite = rl.getLogger("LaunchSuite");
 
   setLaunchDetails(Lang.queryJS("landing.dlAsync.loadingServerInfo"));
@@ -495,120 +486,40 @@ async function dlAsync(login = true) {
 
   const serv = distro.getServerById(ConfigManager.getSelectedServer());
 
-  if (login) {
-    if (ConfigManager.getSelectedAccount() == null) {
-      loggerLanding.error("You must be logged into an account.");
-      return;
-    }
+  const authUser = ConfigManager.getSelectedAccount();
+  if (authUser == null) {
+    loggerLanding.error("You must be logged into an account.");
+    return;
   }
 
   setLaunchDetails(Lang.queryJS("landing.dlAsync.pleaseWait"));
   toggleLaunchArea(true);
   setLaunchPercentage(0, 100);
 
-  const fullRepairModule = new FullRepair(
-    ConfigManager.getCommonDirectory(),
-    ConfigManager.getInstanceDirectory(),
-    ConfigManager.getLauncherDirectory(),
-    ConfigManager.getSelectedServer(),
-    DistroAPI.isDevMode(),
-  );
-
-  fullRepairModule.spawnReceiver();
-
-  fullRepairModule.childProcess.on("error", (err) => {
-    loggerLaunchSuite.error("Error during launch", err);
-    showLaunchFailure(
-      Lang.queryJS("landing.dlAsync.errorDuringLaunchTitle"),
-      err.message || Lang.queryJS("landing.dlAsync.errorDuringLaunchText"),
-    );
+  // Rust validates, downloads, builds the command line and starts the game; we only draw its progress.
+  const unlisten = await rl.launch.onEvent(({ kind, value }) => {
+    if (kind === "details") setLaunchDetails(value);
+    else if (kind === "launch") setLaunchPercentage(value);
+    else if (kind === "download") setDownloadPercentage(value);
   });
-  fullRepairModule.childProcess.on("close", (code, _signal) => {
-    if (code !== 0) {
-      loggerLaunchSuite.error(
-        `Full Repair Module exited with code ${code}, assuming error.`,
-      );
-      showLaunchFailure(
-        Lang.queryJS("landing.dlAsync.errorDuringLaunchTitle"),
-        Lang.queryJS("landing.dlAsync.seeConsoleForDetails"),
-      );
-    }
-  });
-
-  loggerLaunchSuite.info("Validating files.");
-  setLaunchDetails(Lang.queryJS("landing.dlAsync.validatingFileIntegrity"));
-  let invalidFileCount;
+  let result;
   try {
-    invalidFileCount = await fullRepairModule.verifyFiles((percent) => {
-      setLaunchPercentage(percent);
-    });
-    setLaunchPercentage(100);
-  } catch (err) {
-    loggerLaunchSuite.error("Error during file validation.");
-    showLaunchFailure(
-      Lang.queryJS("landing.dlAsync.errorDuringFileVerificationTitle"),
-      err.displayable || Lang.queryJS("landing.dlAsync.seeConsoleForDetails"),
-    );
+    result = await rl.launch.start(serv.rawServer.id);
+  } finally {
+    unlisten();
+    // Remove download bar.
+    rl.window.setProgressBar(-1);
+  }
+  if (result.failure) {
+    loggerLaunchSuite.error("Error during launch", result.failure);
+    showLaunchFailure(result.failure.title, result.failure.desc);
     return;
   }
 
-  if (invalidFileCount > 0) {
-    loggerLaunchSuite.info("Downloading files.");
-    setLaunchDetails(Lang.queryJS("landing.dlAsync.downloadingFiles"));
-    setLaunchPercentage(0);
-    try {
-      await fullRepairModule.download((percent) => {
-        setDownloadPercentage(percent);
-      });
-      setDownloadPercentage(100);
-    } catch (err) {
-      loggerLaunchSuite.error("Error during file download.");
-      showLaunchFailure(
-        Lang.queryJS("landing.dlAsync.errorDuringFileDownloadTitle"),
-        err.displayable || Lang.queryJS("landing.dlAsync.seeConsoleForDetails"),
-      );
-      return;
-    }
-  } else {
-    loggerLaunchSuite.info("No invalid files, skipping download.");
-  }
-
-  setDownloadPercentage(100);
-
-  // Remove download bar.
-  rl.window.setProgressBar(-1);
-
-  fullRepairModule.destroyReceiver();
-
-  setLaunchDetails(Lang.queryJS("landing.dlAsync.preparingToLaunch"));
-
-  const mojangIndexProcessor = new MojangIndexProcessor(
-    ConfigManager.getCommonDirectory(),
-    serv.rawServer.minecraftVersion,
-  );
-  const distributionIndexProcessor = new DistributionIndexProcessor(
-    ConfigManager.getCommonDirectory(),
-    distro,
-    serv.rawServer.id,
-  );
-
-  const modLoaderData =
-    await distributionIndexProcessor.loadModLoaderVersionJson(serv);
-  const versionData = await mojangIndexProcessor.getVersionJson();
-
-  if (login) {
-    const authUser = ConfigManager.getSelectedAccount();
+  {
     loggerLaunchSuite.info(
-      `Sending selected account (${authUser.displayName}) to ProcessBuilder.`,
+      `Game started for ${authUser.displayName}.`,
     );
-    let pb = new ProcessBuilder(
-      serv,
-      versionData,
-      modLoaderData,
-      authUser,
-      rl.app.getVersion(),
-    );
-    setLaunchDetails(Lang.queryJS("landing.dlAsync.launchingGame"));
 
     // const SERVER_JOINED_REGEX = /\[.+\]: \[CHAT\] [a-zA-Z0-9_]{1,16} joined the game/
     const SERVER_JOINED_REGEX = new RegExp(
@@ -669,14 +580,11 @@ async function dlAsync(login = true) {
     };
 
     try {
-      // Build Minecraft process.
-      proc = pb.build();
+      proc = rl.launch.attach(result.spawned);
 
       // Bind listeners to stdout.
       proc.stdout.on("data", tempListener);
       proc.stderr.on("data", gameErrorListener);
-
-      setLaunchDetails(Lang.queryJS("landing.dlAsync.doneEnjoyServer"));
 
       // Init Discord Hook
       if (

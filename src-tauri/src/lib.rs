@@ -1,5 +1,6 @@
 pub mod authmanager;
 mod changelog;
+mod launch;
 mod settingsmods;
 pub mod config;
 pub mod authhttp;
@@ -182,6 +183,12 @@ fn rlsync(app: &tauri::AppHandle, path: &str, body: &[u8]) -> serde_json::Value 
         // Opens a socket to the game server: called with an async `fetch`.
         "/server_status" => statusping::call(op, &args),
         // GitHub releases as change logs: network, so an async `fetch`.
+        // The whole launch sequence: blocks until the game runs (async `fetch`), progress goes out as `launch` events.
+        "/launch" => {
+            let js_dir = app.path().resource_dir().map(|d| d.join("app/assets/js")).unwrap_or_default();
+            let sid = args.first().and_then(Value::as_str).unwrap_or_default();
+            launch::run(app, sid, node_platform(), node_arch(), &js_dir.to_string_lossy()).map(Some)
+        }
         "/mods_call" => {
             let state = app.state::<AppState>();
             let sid = args.first().and_then(Value::as_str).unwrap_or_default().to_string();
