@@ -429,8 +429,7 @@ pub fn load_mojang_launcher_data() -> Value {
 }
 
 /// `extractJdk`: unpack next to the archive, delete the archive, return the java executable of the
-/// first top-level entry (`None` for an empty archive). Like the original, a failed zip extraction
-/// is swallowed; a failed tar.gz one is an error.
+/// first top-level entry (`None` for an empty archive). A failed extraction is an error (the archive is kept).
 pub fn extract_jdk(env: &Env, archive: &str) -> R<Option<String>> {
     let dir = Path::new(archive).parent().unwrap_or(Path::new("."));
     let root_of = |name: &str| java_exec_from_root(env, &path_join_all(&[&dir.to_string_lossy(), name.split('/').next().unwrap_or("")]));
@@ -438,9 +437,8 @@ pub fn extract_jdk(env: &Env, archive: &str) -> R<Option<String>> {
     if archive.ends_with("zip") {
         let mut z = zip::ZipArchive::new(std::fs::File::open(archive).map_err(|e| io(&e))?).map_err(|e| io(&e))?;
         let first = z.file_names().next().map(root_of);
-        if z.extract(dir).is_ok() {
-            let _ = std::fs::remove_file(archive);
-        }
+        z.extract(dir).map_err(|e| io(&e))?;
+        let _ = std::fs::remove_file(archive);
         Ok(first)
     } else {
         let gz = flate2::read::GzDecoder::new(std::fs::File::open(archive).map_err(|e| io(&e))?);

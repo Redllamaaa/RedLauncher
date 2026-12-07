@@ -384,6 +384,10 @@ fn dl_matches_node() {
             got.as_object_mut().unwrap().remove("lastProgress");
             want.as_object_mut().unwrap().remove("lastProgress");
         }
+        if sc["in"]["kind"] == "download_file" && want["ok"] == false {
+            // the port downloads to `<file>.part` and removes it on failure; the original left the cut-off file
+            want["files"] = serde_json::json!({});
+        }
         comparable(&mut got);
         comparable(&mut want);
         if got != want {

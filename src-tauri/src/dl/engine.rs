@@ -34,13 +34,19 @@ pub struct Progress {
     pub total: u64,
 }
 
+/// One agent for the whole process: it pools connections across the 15 workers and retries.
 pub fn agent() -> ureq::Agent {
-    ureq::Agent::config_builder()
-        .http_status_as_error(false)
-        .timeout_connect(Some(Duration::from_secs(30)))
-        .timeout_recv_response(Some(Duration::from_secs(30)))
-        .build()
-        .into()
+    static AGENT: std::sync::OnceLock<ureq::Agent> = std::sync::OnceLock::new();
+    AGENT
+        .get_or_init(|| {
+            ureq::Agent::config_builder()
+                .http_status_as_error(false)
+                .timeout_connect(Some(Duration::from_secs(30)))
+                .timeout_recv_response(Some(Duration::from_secs(30)))
+                .build()
+                .into()
+        })
+        .clone()
 }
 
 /// The `host:port` that node's `connect ECONNREFUSED host:port` names.
@@ -95,7 +101,6 @@ fn retryable(e: &DlError) -> bool {
 }
 
 fn attempt(url: &str, path: &Path, on_progress: &mut dyn FnMut(Progress), cancel: Option<&AtomicBool>) -> R<()> {
-    // The original creates the file before it sends the request, so a failed download leaves it behind.
     let mut file = std::fs::File::create(path).map_err(|e| DlError::other(e.to_string()))?;
     let resp = agent().get(url).call().map_err(|e| request_error(&e, url))?;
     let status = resp.status().as_u16();
@@ -129,13 +134,18 @@ pub fn download_file_cancellable(url: &str, path: &str, cfg: &Cfg, on_progress: 
     if let Some(dir) = p.parent() {
         std::fs::create_dir_all(dir).map_err(|e| DlError::other(e.to_string()))?;
     }
+    // Download beside the target and rename when complete: a cut-off download is never mistaken
+    // for a finished file (a file with no declared hash is "valid" as soon as it exists).
+    let mut part = p.as_os_str().to_owned();
+    part.push(".part");
+    let part = std::path::PathBuf::from(part);
     let mut retries = 0;
     loop {
         if retries > 0 {
             eprintln!("[DownloadEngine] Retry attempt #{retries} for {url}.");
         }
-        let err = match attempt(url, p, on_progress, cancel) {
-            Ok(()) => return Ok(()),
+        let err = match attempt(url, &part, on_progress, cancel) {
+            Ok(()) => return std::fs::rename(&part, p).map_err(|e| DlError::other(e.to_string())),
             Err(e) => e,
         };
         retries += 1;
@@ -148,6 +158,7 @@ pub fn download_file_cancellable(url: &str, path: &str, cfg: &Cfg, on_progress: 
             } else {
                 eprintln!("[DownloadEngine] Unknown or unretryable exception thrown during request to {url}. Rethrowing exception.");
             }
+            let _ = std::fs::remove_file(&part);
             return Err(err);
         }
     }
