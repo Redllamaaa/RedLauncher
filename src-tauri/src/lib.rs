@@ -172,7 +172,7 @@ fn rlsync(app: &tauri::AppHandle, path: &str, body: &[u8]) -> serde_json::Value 
         "/authmanager" => {
             let state = app.state::<AppState>();
             let now = || std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0.0, |d| d.as_millis() as f64);
-            let env = authmanager::Env { cfg: &state.config, lang: &state.lang, ms: &microsoft::Endpoints::default(), mojang: mojangrest::AUTH_ENDPOINT, client_id: req["clientId"].as_str().unwrap_or_default(), now: &now };
+            let env = authmanager::Env { cfg: &state.config, lang: &state.lang, ms: &microsoft::Endpoints::default(), client_id: req["clientId"].as_str().unwrap_or_default(), now: &now };
             authmanager::call(&env, op, &args)
         }
         // Blocks until the login/logout window is done: async `fetch`.

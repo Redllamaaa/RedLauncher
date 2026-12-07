@@ -327,6 +327,7 @@ impl ConfigManager {
                     self.config = Some(validated);
                     self.aliased = false;
                     self.shared = shared;
+                    self.drop_non_microsoft_accounts()?;
                     self.save()?;
                 }
                 None => {
@@ -474,23 +475,6 @@ impl ConfigManager {
         Ok(self.db()?.get(uuid).cloned())
     }
 
-    pub fn update_mojang_auth_account(&mut self, uuid: &str, access_token: Value) -> R<Value> {
-        let acc = self.account_mut(uuid)?;
-        set_path(acc, &["accessToken"], access_token)?;
-        set_path(acc, &["type"], json!("mojang"))?;
-        Ok(acc.clone())
-    }
-
-    pub fn add_mojang_auth_account(&mut self, uuid: &str, access_token: Value, username: &str, display_name: &str) -> R<Value> {
-        self.set(&["selectedAccount"], json!(uuid))?;
-        let acc = json!({
-            "type": "mojang", "accessToken": access_token, "username": js_trim(username),
-            "uuid": js_trim(uuid), "displayName": js_trim(display_name)
-        });
-        self.db_mut()?.insert(uuid.to_string(), acc.clone());
-        Ok(acc)
-    }
-
     pub fn update_microsoft_auth_account(
         &mut self, uuid: &str, access_token: Value, ms_access: Value, ms_refresh: Value, ms_expires: Value, mc_expires: Value,
     ) -> R<Value> {
@@ -532,6 +516,15 @@ impl ConfigManager {
             }
         }
         Ok(true)
+    }
+
+    /// The Mojang (Yggdrasil) login no longer exists: forget accounts saved by older versions.
+    fn drop_non_microsoft_accounts(&mut self) -> R<()> {
+        let old: Vec<String> = self.db()?.as_object().into_iter().flatten().filter(|(_, a)| a["type"] != "microsoft").map(|(k, _)| k.clone()).collect();
+        for uuid in old {
+            self.remove_auth_account(&uuid)?;
+        }
+        Ok(())
     }
 
     pub fn get_selected_account(&self) -> R<Option<Value>> {
@@ -669,8 +662,6 @@ pub fn call(cm: &mut ConfigManager, op: &str, args: &[Value]) -> Result<Option<V
         "getAuthAccount" => cm.get_auth_account(s(&a[0])),
         "getSelectedAccount" => cm.get_selected_account(),
         "setSelectedAccount" => cm.set_selected_account(s(&a[0])),
-        "addMojangAuthAccount" => cm.add_mojang_auth_account(s(&a[0]), a[1].clone(), s(&a[2]), s(&a[3])).map(Some),
-        "updateMojangAuthAccount" => cm.update_mojang_auth_account(s(&a[0]), a[1].clone()).map(Some),
         "addMicrosoftAuthAccount" => cm
             .add_microsoft_auth_account(s(&a[0]), a[1].clone(), s(&a[2]), a[3].clone(), a[4].clone(), a[5].clone(), a[6].clone())
             .map(Some),
@@ -703,3 +694,24 @@ pub fn call(cm: &mut ConfigManager, op: &str, args: &[Value]) -> Result<Option<V
     }
 }
 
+
+#[cfg(test)]
+mod legacy_account_tests {
+    use super::*;
+
+    #[test]
+    fn load_forgets_mojang_accounts_and_reselects() {
+        let d = std::env::temp_dir().join(format!("rl-cfg-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&d);
+        fs::create_dir_all(&d).unwrap();
+        let acc = |t: &str| json!({ "type": t, "accessToken": "x", "username": "u", "uuid": "i", "displayName": "u" });
+        let cfg = json!({ "selectedAccount": "a", "authenticationDatabase": { "a": acc("mojang"), "b": acc("microsoft") } });
+        fs::write(d.join("config.json"), cfg.to_string()).unwrap();
+        let mut cm = ConfigManager::new(&d, &d, 8 << 30);
+        cm.load().unwrap();
+        assert!(cm.get_auth_account("a").unwrap().is_none());
+        assert!(cm.get_auth_account("b").unwrap().is_some());
+        assert_eq!(cm.get(&["selectedAccount"], false).unwrap(), Some(json!("b")));
+        let _ = fs::remove_dir_all(&d);
+    }
+}

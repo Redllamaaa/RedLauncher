@@ -10,7 +10,7 @@
 //! left the key out, except a Mojang refresh reply without one, which counts as a failed refresh.
 use crate::config::{self, ConfigManager};
 use crate::lang::Lang;
-use crate::{microsoft, mojangrest};
+use crate::microsoft;
 use serde_json::{json, Value};
 use std::sync::Mutex;
 
@@ -18,7 +18,6 @@ pub struct Env<'a> {
     pub cfg: &'a Mutex<ConfigManager>,
     pub lang: &'a Lang,
     pub ms: &'a microsoft::Endpoints,
-    pub mojang: &'a str,
     /// `AZURE_CLIENT_ID` from `rl.js`.
     pub client_id: &'a str,
     /// `new Date().getTime()`, read when the original reads it.
@@ -51,15 +50,6 @@ fn displayable(e: &Env, group: &str, key: &str) -> Rej {
     Rej::Display(json!({ "title": q("Title"), "desc": q("Desc") }))
 }
 
-/// `mojangErrorDisplayable`, indexed by `MojangErrorCode` (0..=13).
-fn mojang_err(e: &Env, code: usize) -> Rej {
-    const KEYS: [&str; 14] = [
-        "methodNotAllowed", "notFound", "accountMigrated", "invalidCredentials", "tooManyAttempts", "invalidToken", "tokenHasProfile",
-        "credentialsMissing", "invalidSaltVersion", "unsupportedMediaType", "accountGone", "unreachable", "gameNotPurchased", "unknownError",
-    ];
-    displayable(e, "mojang", KEYS[code.min(13)])
-}
-
 /// `microsoftErrorDisplayable`; a code it does not know cannot come out of `microsoft.rs`.
 fn ms_err(e: &Env, code: &Value) -> Rej {
     let key = match code.as_u64() {
@@ -70,14 +60,6 @@ fn ms_err(e: &Env, code: &Value) -> Rej {
         _ => "unknown",
     };
     displayable(e, "microsoft", key)
-}
-
-fn arg(args: &[Value], i: usize) -> Value {
-    args.get(i).cloned().unwrap_or(Value::Null)
-}
-
-fn mojang(e: &Env, op: &str, args: &[Value]) -> Value {
-    mojangrest::auth_call(e.mojang, op, args).ok().flatten().unwrap_or(Value::Null)
 }
 
 fn field(v: &Value, k: &str) -> Value {
@@ -102,78 +84,6 @@ fn to_num(v: Option<&Value>) -> f64 {
 /// `calculateExpiryDate`: 10 seconds early to avoid close calls. NaN (a reply without `expires_in`) stores `null`.
 fn expiry(now: f64, expires_in: Option<&Value>) -> Value {
     config::num(now + (to_num(expires_in) - 10.0) * 1000.0)
-}
-
-// ---- Mojang ----
-
-fn add_mojang_account(e: &Env, args: &[Value]) -> R {
-    let inner = || -> R {
-        let client = with(e, |c| c.get(&["clientToken"], false))?.unwrap_or(Value::Null);
-        let resp = mojang(e, "authenticate", &[arg(args, 0), arg(args, 1), client]);
-        if !is_ok(&resp) {
-            return Err(mojang_err(e, resp["mojangErrorCode"].as_u64().unwrap_or(13) as usize));
-        }
-        let session = &resp["data"];
-        let Some(profile) = session.get("selectedProfile").filter(|p| !p.is_null()) else {
-            return Err(mojang_err(e, 12));
-        };
-        let (Some(id), Some(name), Some(username)) = (profile["id"].as_str(), profile["name"].as_str(), args.first().and_then(Value::as_str)) else {
-            return type_error();
-        };
-        with(e, |c| {
-            let ret = c.add_mojang_auth_account(id, field(session, "accessToken"), username, name)?;
-            if c.get(&["clientToken"], false)?.map_or(true, |t| t.is_null()) {
-                c.set(&["clientToken"], field(session, "clientToken"))?;
-            }
-            c.save()?;
-            Ok(ret)
-        })
-    };
-    // The original's `catch` turns anything thrown into the unknown error.
-    inner().or_else(|r| match r {
-        Rej::Error(_) => Err(mojang_err(e, 13)),
-        d => Err(d),
-    })
-}
-
-fn remove_mojang_account(e: &Env, args: &[Value]) -> R {
-    let uuid = args.first().and_then(Value::as_str).unwrap_or_default();
-    let Some(acc) = with(e, |c| c.get_auth_account(uuid))?.filter(|a| !a.is_null()) else {
-        return type_error();
-    };
-    let client = with(e, |c| c.get(&["clientToken"], false))?.unwrap_or(Value::Null);
-    if !is_ok(&mojang(e, "invalidate", &[field(&acc, "accessToken"), client])) {
-        return Err(Rej::Error("Error while removing account".into()));
-    }
-    with(e, |c| {
-        c.remove_auth_account(uuid)?;
-        c.save()
-    })?;
-    Ok(Value::Null)
-}
-
-/// `Some(valid)`; `None` is the original's fall-through when the validate request itself fails
-/// (the caller then drops the account).
-fn validate_mojang(e: &Env, cur: &Value) -> R<Option<bool>> {
-    let client = with(e, |c| c.get(&["clientToken"], false))?.unwrap_or(Value::Null);
-    let resp = mojang(e, "validate", &[field(cur, "accessToken"), client.clone()]);
-    if !is_ok(&resp) {
-        return Ok(None);
-    }
-    if resp["data"] != json!(true) {
-        let refreshed = mojang(e, "refresh", &[field(cur, "accessToken"), client]);
-        if !is_ok(&refreshed) {
-            return Ok(Some(false));
-        }
-        let Some(uuid) = cur["uuid"].as_str() else { return type_error() };
-        // JS would store `undefined` (the key vanishes); a reply with no token is a failed refresh here.
-        let Some(token) = refreshed["data"].get("accessToken").filter(|t| !t.is_null()) else { return Ok(Some(false)) };
-        with(e, |c| {
-            c.update_mojang_auth_account(uuid, token.clone())?;
-            c.save()
-        })?;
-    }
-    Ok(Some(true))
 }
 
 // ---- Microsoft ----
@@ -290,19 +200,18 @@ fn validate_selected(e: &Env) -> R {
     let Some(cur) = with(e, |c| c.get_selected_account())?.filter(|a| !a.is_null()) else {
         return type_error();
     };
+    // Only Microsoft accounts exist; anything else (an old Mojang login) must sign in again.
     if cur["type"] == "microsoft" {
         validate_microsoft(e, &cur).map(|v| json!(v))
     } else {
-        validate_mojang(e, &cur).map(|v| v.map_or(Value::Null, |b| json!(b)))
+        Ok(json!(false))
     }
 }
 
 /// The renderer's `AuthManager.<op>(...args)`, as the envelope described at the top.
 pub fn call(e: &Env, op: &str, args: &[Value]) -> Result<Option<Value>, String> {
     let r = match op {
-        "addMojangAccount" => add_mojang_account(e, args),
         "addMicrosoftAccount" => add_microsoft_account(e, args),
-        "removeMojangAccount" => remove_mojang_account(e, args),
         "removeMicrosoftAccount" => remove_microsoft_account(e, args),
         "validateSelected" => validate_selected(e),
         other => return Err(format!("unknown authmanager op {other}")),

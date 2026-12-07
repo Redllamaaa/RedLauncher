@@ -20,6 +20,9 @@ fn matches_node_authmanager() {
     let root = root.to_str().unwrap();
     for sc in &g {
         let name = sc["name"].as_str().unwrap();
+        if name.to_lowercase().contains("mojang") {
+            continue; // Mojang accounts were removed
+        }
         let (port, seen) = serve(sc["responses"].as_array().unwrap().clone());
         let base = if sc["refused"] == true {
             "http://127.0.0.1:1".to_string()
@@ -44,8 +47,7 @@ fn matches_node_authmanager() {
             mc_profile: format!("{base}/profile"),
             retry_base_ms: 5,
         };
-        let mojang = format!("{base}/auth");
-        let env = authmanager::Env { cfg: &cfg, lang: &lang, ms: &ms, mojang: &mojang, client_id: AZURE_CLIENT_ID, now: &|| NOW };
+        let env = authmanager::Env { cfg: &cfg, lang: &lang, ms: &ms, client_id: AZURE_CLIENT_ID, now: &|| NOW };
         for (i, call) in sc["calls"].as_array().unwrap().iter().enumerate() {
             let call = call.as_array().unwrap();
             let got = authmanager::call(&env, call[0].as_str().unwrap(), &call[1..]).unwrap().unwrap();

@@ -200,7 +200,6 @@
     getDefaultStatuses: () => rpc("mojang_rest", { op: "getDefaultStatuses", args: [] }),
     statusToHex: (s) => rpc("mojang_rest", { op: "statusToHex", args: [s] }),
   };
-  const MojangErrorCode = Object.fromEntries(["ERROR_METHOD_NOT_ALLOWED", "ERROR_NOT_FOUND", "ERROR_USER_MIGRATED", "ERROR_INVALID_CREDENTIALS", "ERROR_RATELIMIT", "ERROR_INVALID_TOKEN", "ERROR_ACCESS_TOKEN_HAS_PROFILE", "ERROR_CREDENTIALS_MISSING", "ERROR_INVALID_SALT_VERSION", "ERROR_UNSUPPORTED_MEDIA_TYPE", "ERROR_GONE", "ERROR_UNREACHABLE", "ERROR_NOT_PAID", "UNKNOWN"].map((k, i) => [k, i]));
   // dl (`dl/api.rs`). A call blocks in Rust until done; its progress messages are
   // drained every 100 ms meanwhile (there is no child process to send them over).
   const dlCall = (op, ...args) => rpcAsync("dl_call", { op, args });
@@ -242,7 +241,7 @@
   // `authmanager.rs`: every call settles as the original's promise did. The reply is `{ ok }` (null =
   // undefined), `{ displayable }` (thrown as the plain object the login views test with
   // `isDisplayableError`) or `{ error }` (a rejected Error).
-  const AuthManager = Object.fromEntries(["addMojangAccount", "addMicrosoftAccount", "removeMojangAccount", "removeMicrosoftAccount", "validateSelected"].map((op) => [op, async (...args) => {
+  const AuthManager = Object.fromEntries(["addMicrosoftAccount", "removeMicrosoftAccount", "validateSelected"].map((op) => [op, async (...args) => {
     const r = await rpcAsync("authmanager", { op, args, clientId: AZURE_CLIENT_ID });
     if (r.displayable) throw r.displayable;
     if (r.error !== undefined) throw new Error(r.error);
@@ -263,7 +262,7 @@
     DistroAPI, common, java: javaGuard, dl: dlModule, jquery, getLogger, shell, dialog, msft, updater,
     types: window.rlTypes,
     changelog: () => rpcAsync("changelog", {}),
-    mojang: { MojangRestAPI, MojangErrorCode, getServerStatus: (protocol, hostname, port) => rpcAsync("server_status", { op: "getServerStatus", args: [protocol, hostname, port] }) },
+    mojang: { MojangRestAPI, getServerStatus: (protocol, hostname, port) => rpcAsync("server_status", { op: "getServerStatus", args: [protocol, hostname, port] }) },
     window: win, app, platform: app.platform, arch: app.arch, isDev: app.isDev,
     path: { join: (...parts) => rpc("path", { args: parts }) },
     os: proxy("os"), semver: proxy("semver"),
