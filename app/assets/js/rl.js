@@ -75,9 +75,9 @@
     openExternal: async (url) => rpc("shell", { args: [url] }),
     openPath: async (p) => rpc("shell", { args: [p] }),
   };
-  // Not ported yet: the file selectors always report "cancelled".
+  // The native open dialog (`/dialog`); the window argument is accepted for Electron's signature only.
   const dialog = {
-    showOpenDialog: async () => { log("dialog.showOpenDialog not ported yet"); return { canceled: true, filePaths: [] }; },
+    showOpenDialog: (_win, options) => rpcAsync("dialog", { args: [options] }),
   };
   const getLogger = (name) => {
     const f = (level) => (...a) => console[level](`[${name}]`, ...a);

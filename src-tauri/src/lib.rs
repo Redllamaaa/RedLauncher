@@ -201,6 +201,19 @@ fn rlsync(app: &tauri::AppHandle, path: &str, body: &[u8]) -> serde_json::Value 
             Ok(Some(json!(config::path_join_all(&parts))))
         }
         "/window" => window_call(app, op, &args),
+        // The native open dialog (Electron's `dialog.showOpenDialog`); blocks until closed, fine on this thread.
+        "/dialog" => {
+            let o = args.first().cloned().unwrap_or_default();
+            let mut d = rfd::FileDialog::new();
+            if let Some(t) = o["title"].as_str() { d = d.set_title(t); }
+            for f in o["filters"].as_array().into_iter().flatten() {
+                let exts: Vec<&str> = f["extensions"].as_array().into_iter().flatten().filter_map(Value::as_str).filter(|e| *e != "*").collect();
+                if !exts.is_empty() { d = d.add_filter(f["name"].as_str().unwrap_or_default(), &exts); }
+            }
+            let dir = o["properties"].as_array().into_iter().flatten().any(|p| p == "openDirectory");
+            let picked = if dir { d.pick_folder() } else { d.pick_file() };
+            Ok(Some(json!({ "canceled": picked.is_none(), "filePaths": picked.map(|p| vec![p.to_string_lossy().into_owned()]).unwrap_or_default() })))
+        }
         "/discord" => {
             let d = &app.state::<AppState>().discord;
             match op {
@@ -349,6 +362,8 @@ pub fn run() {
             sys.refresh_memory();
             let mut cm = config::ConfigManager::new(&launcher_dir(app.handle())?, &sys_root(), sys.total_memory());
             cm.load()?;
+            // What preloader.js did: clear the natives folder in case a previous launch ended unexpectedly.
+            let _ = std::fs::remove_dir_all(std::env::temp_dir().join(cm.get_temp_native_folder()));
             app.manage(AppState { config: Mutex::new(cm), distro: Mutex::new(distroapi::DistributionApi::default()), mojang: Mutex::new(mojangrest::MojangRest::default()), lang: lang::Lang::setup().map_err(|e| format!("{e:?}"))?, dl: Default::default(), pb: Default::default(), discord: Default::default(), updater: Default::default() });
             Ok(())
         })

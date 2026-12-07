@@ -10,6 +10,10 @@ About 5,100 lines of JS remain: UI scripts (~4,500), shim glue (~520), build too
 - [ ] (user) Add the `nativeclient` redirect URI to the Azure app so Microsoft auth can be tested end to end.
 - [x] `Forge` module type: deleted forgepatcher (rs, shim, landing.js call, tests) and processbuilder's erroring Forge branch; restore from git if a Forge server returns.
 
+## Leftovers (done 2026-12-07)
+- [x] File selectors: `/dialog` endpoint on `rfd` (native open dialog, files or folders, extension filters). Builds; the dialog itself not clicked through.
+- [x] Natives temp folder cleanup at startup (`lib.rs` setup), verified by a leftover `/tmp/WCNatives` being removed.
+
 ## B. Delete dead glue
 - [x] `distromanager.js` is NOT dead: now built into `rl.js` (`rl.DistroAPI`); the file is gone.
 - [x] `ipcconstants.js` removed (constants now in `tauri-shim.js`). `tauri-pre.js` is gone too (the vendored types now fill `window.rlTypes`).
