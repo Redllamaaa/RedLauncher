@@ -1,13 +1,13 @@
 {
-  "version": "2.2.0",
+  "version": "1.0.0",
   "servers": [
     {
-      "id": "tsmp-26-3",
-      "name": "TSMP 26.3",
-      "description": "TSMP, 26.3 (Fabric v0.20.1)",
+      "id": "cutie-26-3",
+      "name": "Cutie 26.3",
+      "description": "Cutie, 26.3 (Fabric v0.20.1)",
       "icon": "https://raw.githubusercontent.com/Redllamaaa/RedLauncherOLD/master/app/assets/images/distribution_icons/tsmp4deathhill.png",
       "version": "1.0.0",
-      "address": "135.125.123.114:25578",
+      "address": "cutie.redllamaaa.uk",
       "minecraftVersion": "26.3",
       "mainServer": true,
       "autoconnect": true,
