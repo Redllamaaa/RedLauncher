@@ -827,23 +827,6 @@ newsArticleContentScrollable.onscroll = (e) => {
   }
 };
 
-/**
- * Reload the news without restarting.
- *
- * @returns {Promise.<void>} A promise which resolves when the news
- * content has finished loading and transitioning.
- */
-function reloadNews() {
-  return new Promise((resolve, reject) => {
-    $("#newsContent").fadeOut(250, () => {
-      $("#newsErrorLoading").fadeIn(250);
-      initNews().then(() => {
-        resolve();
-      });
-    });
-  });
-}
-
 let newsAlertShown = false;
 
 /**

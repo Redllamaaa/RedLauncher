@@ -17,7 +17,6 @@ use std::time::Duration;
 type R<T> = Result<T, String>;
 
 const DISTRO_FILE: &str = "distribution.json";
-const DISTRO_FILE_DEV: &str = "distribution_dev.json";
 const RETRY_STATUS: [u16; 10] = [408, 413, 429, 500, 502, 503, 504, 521, 522, 524];
 const RETRIES: u32 = 1;
 
@@ -28,7 +27,6 @@ pub struct Params {
     pub common_dir: String,
     pub instance_dir: String,
     pub remote_url: String,
-    pub dev_mode: bool,
     /// `process.platform` / `process.arch` in Node's naming (for the Java option merge).
     pub platform: String,
     pub arch: String,
@@ -99,16 +97,12 @@ impl DistributionApi {
     }
 
     fn load_distribution_nullable(&self, p: &Params) -> R<Option<Value>> {
-        if !p.dev_mode {
-            match self.pull_remote(p) {
-                Some(distro) => {
-                    write_json(&path_join_all(&[&p.launcher_dir, DISTRO_FILE]), &distro)?;
-                    Ok(Some(distro))
-                }
-                None => Ok(self.pull_local(p)),
+        match self.pull_remote(p) {
+            Some(distro) => {
+                write_json(&path_join_all(&[&p.launcher_dir, DISTRO_FILE]), &distro)?;
+                Ok(Some(distro))
             }
-        } else {
-            Ok(self.pull_local(p))
+            None => Ok(self.pull_local(p)),
         }
     }
 
@@ -133,8 +127,7 @@ impl DistributionApi {
     }
 
     fn pull_local(&self, p: &Params) -> Option<Value> {
-        let file = if p.dev_mode { DISTRO_FILE_DEV } else { DISTRO_FILE };
-        read_distribution_from_file(&path_join_all(&[&p.launcher_dir, file]))
+        read_distribution_from_file(&path_join_all(&[&p.launcher_dir, DISTRO_FILE]))
     }
 }
 

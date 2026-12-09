@@ -29,7 +29,7 @@ pub fn call_with(st: &State, op: &str, a: &[Value], platform: &str, arch: &str, 
     let repair = |r: Result<(), DlError>| Ok(Some(match r { Ok(()) => json!({}), Err(e) => json!({ "error": error_message(&e) }) }));
     match op {
         "validate" => {
-            let m = Validate { common_dir: s(a, 0), instance_dir: s(a, 1), launcher_dir: s(a, 2), server_id: s(a, 3), dev_mode: a.get(4).and_then(Value::as_bool).unwrap_or(false) };
+            let m = Validate { common_dir: s(a, 0), instance_dir: s(a, 1), launcher_dir: s(a, 2), server_id: s(a, 3) };
             let mut rc = Receiver::new(env());
             let r = rc.validate(&m, push);
             *st.receiver.lock().unwrap() = Some(rc);

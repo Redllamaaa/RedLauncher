@@ -123,7 +123,6 @@ fn rlsync(app: &tauri::AppHandle, path: &str, body: &[u8]) -> serde_json::Value 
                 common_dir: sv("commonDir"),
                 instance_dir: sv("instanceDir"),
                 remote_url: sv("remoteUrl"),
-                dev_mode: p["devMode"].as_bool().unwrap_or(false),
                 platform: node_platform().into(),
                 arch: node_arch().into(),
             };

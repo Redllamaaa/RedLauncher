@@ -31,7 +31,7 @@ pub fn run(app: &tauri::AppHandle, server_id: &str, platform: &str, arch: &str, 
 
     details("validatingFileIntegrity");
     let invalid = AtomicU64::new(0);
-    let r = dl_call("validate", &[common.clone(), instance.clone(), launcher, json!(server_id), json!(false)], &|m| match m["response"].as_str() {
+    let r = dl_call("validate", &[common.clone(), instance.clone(), launcher, json!(server_id)], &|m| match m["response"].as_str() {
         Some("validateProgress") => emit("launch", m["percent"].clone()),
         Some("validateComplete") => invalid.store(m["invalidCount"].as_u64().unwrap_or(0), Ordering::SeqCst),
         _ => {}

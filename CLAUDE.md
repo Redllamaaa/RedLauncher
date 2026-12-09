@@ -22,11 +22,5 @@ There is no test suite. Releases are built by the manual `workflow_dispatch` wor
 - **Shell** — `src-tauri/` (Rust): window, IPC endpoints, updater, the distribution, download, Java and auth code originally from helios-core. `app/assets/js/rl.js` is the renderer's client for it (`window.rl`: plain proxies over sync/async requests to Rust, no `require` emulation); `src-tauri/build.rs` renders `app/app.ejs` to `web/`.
 - **Renderer** — `app/assets/js/scripts/*.js` (`uicore.js`, `uibinder.js`, per-view scripts) run in the webview against the shim.
 - **Shared modules** in `app/assets/js/`: `configmanager.js` (persisted launcher/game config — the central state store), `authmanager.js` (account add/remove/validate), `processbuilder.js` (builds the Java launch args/classpath and spawns Minecraft, including Forge/Fabric handling and mod-config), `forgepatcher.js`, `dropinmodutil.js` (user drop-in mods), `serverstatus.js`, `discordwrapper.js`, `app/assets/lang/*.toml` strings (`_custom.toml` overrides; loaded by `src-tauri/src/lang.rs`).
-- **Distribution index** — `app/assets/distribution.json` defines the servers, modpack files and `untrackedFiles` rules. `rl.js` points `REMOTE_DISTRO_URL` at this file on GitHub `master`, so the launcher reads it **remotely from the master branch**; changes to it take effect for users once merged. Its `version`/server `version` fields are separate from `package.json`'s version.
+- **Distribution index** — served from `https://cdn.redllamaaa.uk/launcher/distribution.json` (set as `REMOTE_DISTRO_URL` in `rl.js`; managed on the dashboard, not in this repo). Its `version`/server `version` fields are separate from `package.json`'s version.
 - **Auto-update** — `tauri-plugin-updater` against GitHub releases (`src-tauri/tauri.conf.json`).
-
-<!-- graphicle:start (added by graphicle setup; graphicle disconnect removes it) -->
-## Graphicle
-Use the `graphicle` MCP server for where or how something works, for questions across files or history, and before changing unfamiliar code: `recall_project` or `query_graph` with the question, then `get_node` and `get_neighbors` for one symbol; answers cite file and lines. For an exact identifier you already know, grep is enough.
-Without the server, run `graphicle context "<question>"` in a terminal.
-<!-- graphicle:end -->

@@ -209,14 +209,12 @@
   // DistributionAPI: loading, the disk cache and the fallbacks live in Rust (`distroapi.rs`). Like the
   // original it caches the loaded distribution, so repeat calls cost nothing.
   class DistributionAPI {
-    constructor(launcherDirectory, commonDir, instanceDir, remoteUrl, devMode) { Object.assign(this, { launcherDirectory, commonDir, instanceDir, remoteUrl, devMode }); }
+    constructor(launcherDirectory, commonDir, instanceDir, remoteUrl) { Object.assign(this, { launcherDirectory, commonDir, instanceDir, remoteUrl }); }
     _call(op) {
-      const { launcherDirectory, commonDir, instanceDir, remoteUrl, devMode } = this;
-      return rpcAsync("distro_api", { op, params: { launcherDirectory, commonDir, instanceDir, remoteUrl, devMode } });
+      const { launcherDirectory, commonDir, instanceDir, remoteUrl } = this;
+      return rpcAsync("distro_api", { op, params: { launcherDirectory, commonDir, instanceDir, remoteUrl } });
     }
     async _wrap(op) { const model = await this._call(op); this.distribution = model ? DistroModel.fromModel(model) : model; return this.distribution; }
-    toggleDevMode(dev) { this.devMode = dev; }
-    isDevMode() { return this.devMode; }
     async getDistribution() { return this.distribution !== undefined ? this.distribution : this._wrap("getDistribution"); }
     async getDistributionLocalLoadOnly() { return this.distribution !== undefined ? this.distribution : this._wrap("getDistributionLocalLoadOnly"); }
     async refreshDistributionOrFallback() { return this._wrap("refreshDistributionOrFallback"); }
@@ -243,7 +241,7 @@
       let invalid = 0;
       try {
         fail(await withProgress(
-          () => dlCall("validate", ConfigManager.getCommonDirectory(), ConfigManager.getInstanceDirectory(), ConfigManager.getLauncherDirectory(), serverId, false),
+          () => dlCall("validate", ConfigManager.getCommonDirectory(), ConfigManager.getInstanceDirectory(), ConfigManager.getLauncherDirectory(), serverId),
           (m) => { if (m.response === "validateComplete") invalid = m.invalidCount; else if (m.response === "validateProgress") onPercent(m.percent / 2); },
         ));
         if (invalid > 0) {
@@ -303,7 +301,7 @@
     isDisplayableError: (it) => typeof it == "object" && it != null && Object.prototype.hasOwnProperty.call(it, "title") && Object.prototype.hasOwnProperty.call(it, "desc"),
   };
 
-  const DistroAPI = new DistributionAPI(ConfigManager.getLauncherDirectory(), ConfigManager.getCommonDirectory(), ConfigManager.getInstanceDirectory(), REMOTE_DISTRO_URL, false);
+  const DistroAPI = new DistributionAPI(ConfigManager.getLauncherDirectory(), ConfigManager.getCommonDirectory(), ConfigManager.getInstanceDirectory(), REMOTE_DISTRO_URL);
 
   window.rl = {
     mods: { view: (id) => rpc("mods_call", { op: "view", args: [id] }), save: (id, toggles) => rpc("mods_call", { op: "save", args: [id, toggles] }) },

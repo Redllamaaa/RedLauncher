@@ -1264,15 +1264,6 @@ Array.from(
 });
 
 /**
- * Save mod configuration for the current selected server.
- */
-function saveAllModConfigurations() {
-  saveModConfiguration();
-  ConfigManager.save();
-  saveDropinModConfiguration();
-}
-
-/**
  * Function to refresh the current tab whenever the selected
  * server is changed.
  */

@@ -17,7 +17,6 @@ pub struct Validate {
     pub common_dir: String,
     pub instance_dir: String,
     pub server_id: String,
-    pub dev_mode: bool,
 }
 
 /// Node's `process.platform` / `process.arch`, plus what tests shorten or redirect.
@@ -48,7 +47,6 @@ impl Receiver {
             common_dir: m.common_dir.clone(),
             instance_dir: m.instance_dir.clone(),
             remote_url: String::new(),
-            dev_mode: m.dev_mode,
             platform: self.env.platform.clone(),
             arch: self.env.arch.clone(),
         };
