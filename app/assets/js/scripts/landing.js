@@ -295,6 +295,39 @@ function showLaunchFailure(title, desc) {
   toggleLaunchArea(false);
 }
 
+/* Modpack changelog */
+
+const packSeenKey = (serv) => `rl.packVersionSeen.${serv.rawServer.id}`;
+
+/** Remember the current pack version as seen (fresh installs have nothing to be told about). */
+function markPackSeen(serv) {
+  if (serv?.rawServer.version) localStorage.setItem(packSeenKey(serv), serv.rawServer.version);
+}
+
+/**
+ * Once per pack update, list what changed. The server's `changelog` in distribution.json is
+ * `[{version, notes: ["..."]}]`, newest first; entries newer than the last version this
+ * install has seen are shown. Unknown last version (an update from before this existed) shows
+ * only the newest entry.
+ */
+function showPackChangelog(serv) {
+  const raw = serv?.rawServer;
+  if (!raw?.version || !Array.isArray(raw.changelog)) return;
+  const seen = localStorage.getItem(packSeenKey(serv));
+  if (seen === raw.version) return;
+  const at = raw.changelog.findIndex((e) => e.version === seen);
+  const entries = raw.changelog.slice(0, at === -1 ? 1 : at);
+  markPackSeen(serv);
+  if (entries.length === 0) return;
+  const esc = (t) => Object.assign(document.createElement("div"), { textContent: t }).innerHTML;
+  const html = entries
+    .map((e) => `<strong>${esc(e.version)}</strong><ul>${(e.notes || []).map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`)
+    .join("");
+  setOverlayContent(Lang.queryJS("landing.packChangelog.title"), html, Lang.queryJS("landing.launch.okay"));
+  setOverlayHandler(null);
+  toggleOverlay(true);
+}
+
 /**
  * The game exited with an error: offer the logs folder and a copyable report.
  */

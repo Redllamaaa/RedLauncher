@@ -85,13 +85,16 @@ async function showMainUI(data) {
       validateSelectedAccount();
     }
 
+    const mainServ = data.getServerById(ConfigManager.getSelectedServer());
     if (ConfigManager.isFirstLaunch()) {
+      markPackSeen(mainServ);
       currentView = VIEWS.welcome;
       $(VIEWS.welcome).fadeIn(200);
     } else {
       if (isLoggedIn) {
         currentView = VIEWS.landing;
         $(VIEWS.landing).fadeIn(200);
+        showPackChangelog(mainServ);
       } else {
         loginOptionsCancelEnabled(false);
         loginOptionsViewOnLoginSuccess = VIEWS.landing;

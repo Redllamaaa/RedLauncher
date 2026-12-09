@@ -214,6 +214,9 @@ done = "Repaired {count} file(s)"
 clean = "All files are fine"
 failed = "Repair failed"
 
+[js.landing.packChangelog]
+title = "What's New in the Pack"
+
 [js.landing.crash]
 title = "Minecraft Crashed"
 desc = "The game exited unexpectedly (code {code}).<br><br>Open the logs folder to see what happened, or copy the crash report to send to us."
