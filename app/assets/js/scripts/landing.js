@@ -305,24 +305,26 @@ function markPackSeen(serv) {
 }
 
 /**
- * Once per pack update, list what changed. The server's `changelog` in distribution.json is
- * `[{version, notes: ["..."]}]`, newest first; entries newer than the last version this
- * install has seen are shown. Unknown last version (an update from before this existed) shows
- * only the newest entry.
+ * Once per pack update, list what changed. The notes come from `app/assets/changelog.md` on GitHub
+ * (`## <version>` sections, newest first); sections newer than the last version this install has seen
+ * are shown. Unknown last version (an update from before this existed) shows only the newest one.
+ * Nothing is shown, or marked seen, while the file has no section for the pack's current version.
  */
-function showPackChangelog(serv) {
-  const raw = serv?.rawServer;
-  if (!raw?.version || !Array.isArray(raw.changelog)) return;
-  const seen = localStorage.getItem(packSeenKey(serv));
-  if (seen === raw.version) return;
-  const at = raw.changelog.findIndex((e) => e.version === seen);
-  const entries = raw.changelog.slice(0, at === -1 ? 1 : at);
+async function showPackChangelog(serv) {
+  const version = serv?.rawServer.version;
+  if (!version || localStorage.getItem(packSeenKey(serv)) === version) return;
+  let entries;
+  try {
+    entries = await rl.packChangelog();
+  } catch (err) {
+    rl.getLogger("PackChangelog").warn("Could not load the pack changelog.", err);
+    return;
+  }
+  if (entries[0]?.version !== version) return;
+  const at = entries.findIndex((e) => e.version === localStorage.getItem(packSeenKey(serv)));
+  const news = entries.slice(0, at === -1 ? 1 : at);
   markPackSeen(serv);
-  if (entries.length === 0) return;
-  const esc = (t) => Object.assign(document.createElement("div"), { textContent: t }).innerHTML;
-  const html = entries
-    .map((e) => `<strong>${esc(e.version)}</strong><ul>${(e.notes || []).map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`)
-    .join("");
+  const html = news.map((e) => `<strong>${e.version}</strong>${e.content}`).join("");
   setOverlayContent(Lang.queryJS("landing.packChangelog.title"), html, Lang.queryJS("landing.launch.okay"));
   setOverlayHandler(null);
   toggleOverlay(true);

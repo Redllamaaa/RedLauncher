@@ -41,6 +41,32 @@ pub fn parse(releases: &Value) -> Vec<Value> {
         .collect()
 }
 
+const PACK_URL: &str = "https://raw.githubusercontent.com/Redllamaaa/RedLauncherOLD/master/app/assets/changelog.md";
+
+/// The modpack's `changelog.md`: every `## <version> [anything]` heading starts an entry (newest first),
+/// the markdown under it is the notes. Text before the first heading is ignored.
+/// `[{ version, content (HTML) }]`
+pub fn parse_pack(md: &str) -> Vec<Value> {
+    let mut entries: Vec<(String, String)> = vec![];
+    for line in md.lines() {
+        if let Some(h) = line.strip_prefix("## ") {
+            let v = h.split_whitespace().next().unwrap_or_default();
+            entries.push((v.strip_prefix('v').unwrap_or(v).to_string(), String::new()));
+        } else if let Some((_, body)) = entries.last_mut() {
+            body.push_str(line);
+            body.push('\n');
+        }
+    }
+    entries.into_iter().map(|(version, body)| json!({ "version": version, "content": render(&body) })).collect()
+}
+
+/// Blocks on the network: call from an async endpoint.
+pub fn fetch_pack() -> Result<Vec<Value>, String> {
+    let agent: ureq::Agent = ureq::Agent::config_builder().timeout_global(Some(Duration::from_secs(10))).build().into();
+    let md = agent.get(PACK_URL).header("User-Agent", "RedLauncher").call().map_err(|e| e.to_string())?.body_mut().read_to_string().map_err(|e| e.to_string())?;
+    Ok(parse_pack(&md))
+}
+
 /// Blocks on the network: call from an async endpoint.
 pub fn fetch() -> Result<Vec<Value>, String> {
     let agent: ureq::Agent = ureq::Agent::config_builder().timeout_global(Some(Duration::from_secs(10))).build().into();
@@ -57,6 +83,16 @@ pub fn fetch() -> Result<Vec<Value>, String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn parses_pack_changelog() {
+        let out = parse_pack("# Pack\nignored\n\n## v1.0.1 - 2026-12-09\n- <b>x</b>\n- y\n\n## 1.0.0\n- first\n");
+        assert_eq!(out.len(), 2);
+        assert_eq!(out[0]["version"], "1.0.1");
+        let c = out[0]["content"].as_str().unwrap();
+        assert!(c.contains("<li>y</li>") && c.contains("&lt;b&gt;") && !c.contains("ignored"));
+        assert_eq!(out[1]["version"], "1.0.0");
+    }
 
     #[test]
     fn parses_releases_and_escapes_html() {

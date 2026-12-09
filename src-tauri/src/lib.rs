@@ -211,6 +211,7 @@ fn rlsync(app: &tauri::AppHandle, path: &str, body: &[u8]) -> serde_json::Value 
             }
         }
         "/changelog" => changelog::fetch().map(|v| Some(Value::Array(v))),
+        "/pack_changelog" => changelog::fetch_pack().map(|v| Some(Value::Array(v))),
         // Network and disk, blocks until done: async `fetch` (progress goes out as `dl-progress` events meanwhile).
         "/dl_call" => {
             if op == "downloadFile" {
