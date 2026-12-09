@@ -100,17 +100,31 @@ fn retryable(e: &DlError) -> bool {
     }
 }
 
-fn attempt(url: &str, path: &Path, on_progress: &mut dyn FnMut(Progress), cancel: Option<&AtomicBool>) -> R<()> {
-    let mut file = std::fs::File::create(path).map_err(|e| DlError::other(e.to_string()))?;
-    let resp = agent().get(url).call().map_err(|e| request_error(&e, url))?;
+/// Downloads `url` into `path`. With `resume`, continues after the bytes already in `path` when the
+/// server answers `206 Partial Content`; any other answer starts the file over.
+fn attempt(url: &str, path: &Path, resume: bool, on_progress: &mut dyn FnMut(Progress), cancel: Option<&AtomicBool>) -> R<()> {
+    let have = if resume { std::fs::metadata(path).map(|m| m.len()).unwrap_or(0) } else { 0 };
+    let mut req = agent().get(url);
+    if have > 0 {
+        req = req.header("Range", format!("bytes={have}-"));
+    }
+    let resp = req.call().map_err(|e| request_error(&e, url))?;
     let status = resp.status().as_u16();
     if !(200..300).contains(&status) {
         return Err(http_error(status));
     }
-    let total = resp.headers().get("content-length").and_then(|v| v.to_str().ok()).and_then(|v| v.parse().ok()).unwrap_or(0);
+    let resumed = have > 0 && status == 206;
+    let mut file = if resumed {
+        std::fs::OpenOptions::new().append(true).open(path)
+    } else {
+        std::fs::File::create(path)
+    }
+    .map_err(|e| DlError::other(e.to_string()))?;
+    let start = if resumed { have } else { 0 };
+    let total = resp.headers().get("content-length").and_then(|v| v.to_str().ok()).and_then(|v| v.parse::<u64>().ok()).map_or(0, |n| n + start);
     let mut body = resp.into_body();
     let mut reader = body.as_reader();
-    let (mut buf, mut transferred) = (vec![0u8; 64 * 1024], 0u64);
+    let (mut buf, mut transferred) = (vec![0u8; 64 * 1024], start);
     loop {
         if cancel.map_or(false, |c| c.load(Ordering::Relaxed)) {
             return Err(DlError::other("download cancelled"));
@@ -139,12 +153,13 @@ pub fn download_file_cancellable(url: &str, path: &str, cfg: &Cfg, on_progress: 
     let mut part = p.as_os_str().to_owned();
     part.push(".part");
     let part = std::path::PathBuf::from(part);
+    let _ = std::fs::remove_file(&part); // a leftover from an earlier run is not resumed
     let mut retries = 0;
     loop {
         if retries > 0 {
             eprintln!("[DownloadEngine] Retry attempt #{retries} for {url}.");
         }
-        let err = match attempt(url, &part, on_progress, cancel) {
+        let err = match attempt(url, &part, retries > 0, on_progress, cancel) {
             Ok(()) => return std::fs::rename(&part, p).map_err(|e| DlError::other(e.to_string())),
             Err(e) => e,
         };
