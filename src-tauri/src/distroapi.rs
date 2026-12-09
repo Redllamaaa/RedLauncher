@@ -207,7 +207,8 @@ fn expand_fabric(raw: &mut Value, common_dir: &str) -> R<()> {
     Ok(())
 }
 
-/// A `FabricMod` with no artifact and a `github.<owner>:<repo>:<tag>@jar` id gets its jar from that release.
+/// A `FabricMod` with no artifact and a `github.<owner>:<repo>:<tag>@jar` id gets its jar from that release;
+/// tag `latest` always follows the repo's newest release (re-checked each load, the cache is the offline fallback).
 /// A `modrinth.<slug>:<name>:<version>@jar` id gets its url and
 /// size from Modrinth (the Fabric build with that exact `version_number`). Resolutions are kept in
 /// `<common>/modrinth-cache.json` (a published version never changes), so only new mods hit the API.
@@ -217,6 +218,7 @@ fn expand_modrinth(raw: &mut Value, common_dir: &str) -> R<()> {
     let mut cache: Value = fs::read(&cache_path).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or(json!({}));
     let mut dirty = false;
     let uncached = |cache: &Value, id: &str| cache[id]["sha1"].is_null() && cache[id]["sha256"].is_null();
+    let is_latest = |id: &str| id.starts_with("github.") && id.trim_end_matches("@jar").ends_with(":latest");
     let is_target = |m: &Value| m["type"] == "FabricMod" && m.get("artifact").is_none();
     // Look every new mod up at once (one request each, in parallel); the first failure aborts the load as before.
     let mut missing: Vec<(String, String)> = vec![];
@@ -224,15 +226,20 @@ fn expand_modrinth(raw: &mut Value, common_dir: &str) -> R<()> {
         let mc = server["minecraftVersion"].as_str().unwrap_or("");
         for m in server["modules"].as_array().into_iter().flatten().filter(|m| is_target(m)) {
             let id = m["id"].as_str().unwrap_or("");
-            if uncached(&cache, id) && !missing.iter().any(|(i, _)| i == id) {
+            if (uncached(&cache, id) || is_latest(id)) && !missing.iter().any(|(i, _)| i == id) {
                 missing.push((id.to_string(), mc.to_string()));
             }
         }
     }
     for ((id, _), found) in missing.iter().zip(par_map(&missing, |(id, mc)| resolve_mod(id, mc))) {
-        if let Some(artifact) = found? {
-            cache[id] = artifact;
-            dirty = true;
+        match found {
+            Ok(Some(artifact)) => {
+                dirty |= cache[id] != artifact;
+                cache[id] = artifact;
+            }
+            Ok(None) => {}
+            Err(_) if is_latest(id) && !uncached(&cache, id) => {} // offline: keep the last resolved release
+            Err(e) => return Err(e),
         }
     }
     for m in modules_mut(raw).filter(|m| is_target(m)) {
@@ -263,7 +270,8 @@ fn resolve_mod(id: &str, mc: &str) -> R<Option<Value>> {
     } else if let Some(owner) = parts[0].strip_prefix("github.") {
         // github.<owner>:<repo>:<tag>@jar -> the first non-sources .jar asset of that release
         let repo = parts.get(1).unwrap_or(&"");
-        let rel = fetch_json(&format!("https://api.github.com/repos/{owner}/{repo}/releases/tags/{ver}")).map_err(|e| format!("GitHub {owner}/{repo}: {}", e.message))?;
+        let url = if ver == "latest" { format!("https://api.github.com/repos/{owner}/{repo}/releases/latest") } else { format!("https://api.github.com/repos/{owner}/{repo}/releases/tags/{ver}") };
+        let rel = fetch_json(&url).map_err(|e| format!("GitHub {owner}/{repo}: {}", e.message))?;
         let a = rel["assets"].as_array().into_iter().flatten().find(|a| a["name"].as_str().is_some_and(|n| n.ends_with(".jar") && !n.contains("-sources") && !n.contains("-dev")))
             .ok_or(format!("GitHub: no .jar asset on {owner}/{repo} {ver}"))?;
         Ok(Some(json!({"url": a["browser_download_url"], "size": a["size"], "sha256": a["digest"].as_str().and_then(|d| d.strip_prefix("sha256:"))})))

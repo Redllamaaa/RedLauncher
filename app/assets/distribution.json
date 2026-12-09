@@ -577,7 +577,7 @@
         },
         {
           "id": "modrinth.modernfix-mvus:modernfix-mvus:5.27.20-build.2@jar",
-          "name": "ModernFix-mVUS",
+          "name": "ModernFix",
           "type": "FabricMod"
         },
         {
@@ -658,6 +658,11 @@
         {
           "id": "modrinth.yacl:yacl:3.9.7+26.3-fabric@jar",
           "name": "YetAnotherConfigLib (YACL)",
+          "type": "FabricMod"
+        },
+        {
+          "id": "github.Redllamaaa:reds_woods:latest@jar",
+          "name": "Red's Woods",
           "type": "FabricMod"
         }
       ]
