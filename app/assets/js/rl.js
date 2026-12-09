@@ -4,7 +4,12 @@
 (function () {
   const base = /Windows/.test(navigator.userAgent) ? "http://rlsync.localhost" : "rlsync://localhost";
 
+  const configCache = new Map();
+  // Rust-side calls other than these can change the config behind the cache's back (auth, mods save, java...).
+  const dropCache = (endpoint) => { if (endpoint !== "config_call" && endpoint !== "lang_query" && endpoint !== "log") configCache.clear(); };
+
   function rpc(endpoint, body) {
+    dropCache(endpoint);
     const x = new XMLHttpRequest();
     x.open("POST", `${base}/${endpoint}`, false); // synchronous on purpose
     x.setRequestHeader("Content-Type", "text/plain"); // avoids a CORS preflight
@@ -17,6 +22,7 @@
   async function rpcAsync(endpoint, body) {
     const res = await fetch(`${base}/${endpoint}`, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(body) });
     const r = await res.json();
+    dropCache(endpoint); // also after: the call may have changed the config while it ran
     if (r.err !== undefined) throw new Error(r.err);
     return r.undef ? undefined : r.v;
   }
@@ -28,16 +34,36 @@
   const proxy = (endpoint) => new Proxy({}, {
     get: (_, op) => (typeof op === "string" ? (...args) => rpc(endpoint, { op, args }) : undefined),
   });
+  // Each rpc is a blocking round trip. Config getters are answered from a cache that any non-getter call
+  // (set*, add*, remove*, save, ...) clears; objects are cloned so callers cannot edit the cached copy.
+  const configProxy = new Proxy({}, {
+    get: (_, op) => {
+      if (typeof op !== "string") return undefined;
+      const isGetter = /^(get|is)[A-Z]/.test(op);
+      return (...args) => {
+        if (!isGetter) { configCache.clear(); return rpc("config_call", { op, args }); }
+        const key = op + JSON.stringify(args);
+        if (!configCache.has(key)) configCache.set(key, rpc("config_call", { op, args }));
+        const v = configCache.get(key);
+        return v !== null && typeof v === "object" ? structuredClone(v) : v;
+      };
+    },
+  });
 
   // ---- ported modules ----
-  const ConfigManager = proxy("config_call");
+  const ConfigManager = configProxy;
   // java: running `java` and the JDK download/extract are async (`java_call`), the path helpers sync.
   const javaCall = (op) => (...args) => rpcAsync("java_call", { op, args });
   const javaGuard = {
     ...Object.fromEntries(["validateSelectedJvm", "discoverBestJvmInstallation", "latestOpenJDK", "extractJdk", "loadMojangLauncherData"].map((op) => [op, javaCall(op)])),
     ...Object.fromEntries(["javaExecFromRoot", "ensureJavaDirIsRoot", "isJavaExecPath"].map((op) => [op, (...args) => rpc("java_call", { op, args })])),
   };
-  const lang = (id, ph) => rpc("lang_query", { id, ph: ph || null });
+  const langCache = new Map();
+  const lang = (id, ph) => {
+    const key = id + JSON.stringify(ph || null);
+    if (!langCache.has(key)) langCache.set(key, rpc("lang_query", { id, ph: ph || null }));
+    return langCache.get(key);
+  };
   const LangLoader = {
     query: lang,
     queryJS: (id, ph) => lang(`js.${id}`, ph),

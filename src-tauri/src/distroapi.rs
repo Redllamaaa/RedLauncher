@@ -7,7 +7,7 @@
 //! HTTP behavior follows `got` 11's defaults where it is observable: GET with up to 2 retries on
 //! 408/413/429/500/502/503/504/521/522/524 and on connection errors, waiting 1 s then 2 s.
 //! Deviations: no random jitter on the wait, `Retry-After` is ignored, and the whole request has a
-//! 30 s timeout (`got` had none, so a stalled server would hang the launcher forever).
+//! 8 s timeout (`got` had none, so a stalled server would hang the launcher forever).
 use crate::config::path_join_all;
 use crate::distribution;
 use serde_json::{json, Value};
@@ -20,7 +20,7 @@ type R<T> = Result<T, String>;
 const DISTRO_FILE: &str = "distribution.json";
 const DISTRO_FILE_DEV: &str = "distribution_dev.json";
 const RETRY_STATUS: [u16; 10] = [408, 413, 429, 500, 502, 503, 504, 521, 522, 524];
-const RETRIES: u32 = 2;
+const RETRIES: u32 = 1;
 
 /// What the JS object holds in fields; the renderer sends it with every call.
 #[derive(Debug, Clone, Default)]
@@ -257,7 +257,7 @@ fn expand_modrinth(raw: &mut Value, common_dir: &str) -> R<()> {
 }
 
 fn fetch_json(url: &str) -> Result<Value, FetchError> {
-    let agent: ureq::Agent = ureq::Agent::config_builder().timeout_global(Some(Duration::from_secs(30))).build().into();
+    let agent: ureq::Agent = ureq::Agent::config_builder().timeout_global(Some(Duration::from_secs(8))).build().into();
     let mut resp = agent.get(url).call().map_err(|e| FetchError {
         retryable: match &e {
             ureq::Error::StatusCode(code) => RETRY_STATUS.contains(code),

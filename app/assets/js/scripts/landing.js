@@ -463,7 +463,6 @@ let hasRPC = false;
 const GAME_JOINED_REGEX = /\[.+\]: Sound engine started/;
 const GAME_LAUNCH_REGEX =
   /^\[.+\]: (?:MinecraftForge .+ Initialized|ModLauncher .+ starting: .+|Loading Minecraft .+ with Fabric Loader .+)$/;
-const MIN_LINGER = 5000;
 
 async function dlAsync() {
   const loggerLaunchSuite = rl.getLogger("LaunchSuite");
@@ -535,20 +534,13 @@ async function dlAsync() {
       proc.stdout.removeListener("data", tempListener);
       proc.stderr.removeListener("data", gameErrorListener);
     };
-    const start = Date.now();
-
     // Attach a temporary listener to the client output.
     // Will wait for a certain bit of text meaning that
     // the client application has started, and we can hide
     // the progress bar stuff.
     const tempListener = function (data) {
       if (GAME_LAUNCH_REGEX.test(data.trim())) {
-        const diff = Date.now() - start;
-        if (diff < MIN_LINGER) {
-          setTimeout(onLoadComplete, MIN_LINGER - diff);
-        } else {
-          onLoadComplete();
-        }
+        onLoadComplete();
       }
     };
 

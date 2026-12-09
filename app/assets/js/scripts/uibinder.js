@@ -69,10 +69,9 @@ async function showMainUI(data) {
     rl.updater.action("initAutoUpdater", ConfigManager.getAllowPrerelease());
   }
 
-  await prepareSettings(true);
   updateSelectedServer(data.getServerById(ConfigManager.getSelectedServer()));
   refreshServerStatus();
-  setTimeout(() => {
+  {
     document.getElementById("frameBar").style.backgroundColor =
       "rgba(0, 0, 0, 0.5)";
     document.body.style.backgroundImage = `url('assets/images/backgrounds/${document.body.getAttribute("bkid")}.jpg')`;
@@ -88,26 +87,26 @@ async function showMainUI(data) {
 
     if (ConfigManager.isFirstLaunch()) {
       currentView = VIEWS.welcome;
-      $(VIEWS.welcome).fadeIn(1000);
+      $(VIEWS.welcome).fadeIn(200);
     } else {
       if (isLoggedIn) {
         currentView = VIEWS.landing;
-        $(VIEWS.landing).fadeIn(1000);
+        $(VIEWS.landing).fadeIn(200);
       } else {
         loginOptionsCancelEnabled(false);
         loginOptionsViewOnLoginSuccess = VIEWS.landing;
         loginOptionsViewOnLoginCancel = VIEWS.loginOptions;
         currentView = VIEWS.loginOptions;
-        $(VIEWS.loginOptions).fadeIn(1000);
+        $(VIEWS.loginOptions).fadeIn(200);
       }
     }
 
-    setTimeout(() => {
-      $("#loadingContainer").fadeOut(500, () => {
-        $("#loadSpinnerImage").removeClass("rotating");
-      });
-    }, 250);
-  }, 750);
+    $("#loadingContainer").fadeOut(200, () => {
+      $("#loadSpinnerImage").removeClass("rotating");
+    });
+    // The settings view is not visible at startup: build it once the first frame has painted (WebKitGTK has no requestIdleCallback).
+    setTimeout(() => prepareSettings(true).catch((e) => loggerUICore.error("prepareSettings failed", e)), 50);
+  }
   // Disable tabbing to the news container.
   initNews().then(() => {
     $("#newsContainer *").attr("tabindex", "-1");
