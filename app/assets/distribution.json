@@ -659,11 +659,6 @@
           "id": "modrinth.yacl:yacl:3.9.7+26.3-fabric@jar",
           "name": "YetAnotherConfigLib (YACL)",
           "type": "FabricMod"
-        },
-        {
-          "id": "github.Redllamaaa:reds_woods:v1.6.78-3019fe9@jar",
-          "name": "Red's Woods",
-          "type": "FabricMod"
         }
       ]
     }
