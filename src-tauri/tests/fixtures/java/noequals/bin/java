@@ -1,5 +1,0 @@
-#!/bin/sh
-cat >&2 <<'EOF2'
-Property settings:
-    java.version
-EOF2

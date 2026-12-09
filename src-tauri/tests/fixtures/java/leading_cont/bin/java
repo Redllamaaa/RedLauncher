@@ -1,7 +1,0 @@
-#!/bin/sh
-cat >&2 <<'EOF2'
-Property settings:
-        orphan
-    java.version = 17.0.1
-    sun.arch.data.model = 64
-EOF2
