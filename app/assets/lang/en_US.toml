@@ -214,6 +214,9 @@ done = "Repaired {count} file(s)"
 clean = "All files are fine"
 failed = "Repair failed"
 
+[js.landing.update]
+tooltip = "Update {version} Available"
+
 [js.landing.packChangelog]
 title = "What's New in the Pack"
 

@@ -16,12 +16,12 @@ pub struct Updater {
 }
 
 impl Updater {
-    /// `{version, releaseNotes}` or null. ponytail: the endpoint is `releases/latest`, which has no
+    /// `{version, releaseName, releaseNotes (HTML)}` or null. ponytail: the endpoint is `releases/latest`, which has no
     /// prereleases, so "allow prerelease" does nothing; add a second endpoint if it is needed.
     pub fn check(&self, app: &tauri::AppHandle) -> R<Value> {
         use tauri_plugin_updater::UpdaterExt;
         let u = tauri::async_runtime::block_on(app.updater().map_err(|e| e.to_string())?.check()).map_err(|e| e.to_string())?;
-        let info = u.as_ref().map_or(Value::Null, |u| json!({ "version": u.version, "releaseNotes": u.body }));
+        let info = u.as_ref().map_or(Value::Null, |u| json!({ "version": u.version, "releaseName": format!("v{}", u.version), "releaseNotes": crate::changelog::render(u.body.as_deref().unwrap_or("_No release notes._")) }));
         *self.found.lock().unwrap() = u;
         Ok(info)
     }

@@ -6,7 +6,7 @@ use std::time::Duration;
 
 const RELEASES_URL: &str = "https://api.github.com/repos/Redllamaaa/RedLauncherOLD/releases?per_page=30";
 
-fn render(markdown: &str) -> String {
+pub fn render(markdown: &str) -> String {
     // Raw HTML events become plain text, which the HTML writer escapes.
     let events = Parser::new_ext(markdown, Options::ENABLE_STRIKETHROUGH | Options::ENABLE_TABLES | Options::ENABLE_TASKLISTS)
         .map(|e| match e {
