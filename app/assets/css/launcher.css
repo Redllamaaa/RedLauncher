@@ -1435,6 +1435,28 @@ input:checked + .toggleSwitchSlider:before {
   background: rgba(54, 54, 54, 0.25);
   text-shadow: 0px 0px 20px white;
 }
+/* Repair button in the launcher tab: same look as the other bordered buttons, sized to its text. */
+#settingsRepairButton {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(126, 126, 126, 0.57);
+  border-radius: 3px;
+  color: white;
+  padding: 10px 20px;
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  transition: 0.25s ease;
+}
+#settingsRepairButton:hover:not(:disabled),
+#settingsRepairButton:focus:not(:disabled) {
+  background: rgba(54, 54, 54, 0.25);
+  text-shadow: 0px 0px 20px white;
+}
+#settingsRepairButton:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
 /* Refresh instructions on the file system button. */
 #settingsDropinRefreshNote {
   font-size: 10px;
