@@ -30,6 +30,8 @@ impl Default for Endpoints {
 
 const UNKNOWN: u64 = 0;
 const NO_PROFILE: u64 = 1;
+/// No response at all (offline, DNS, refused): not an answer about the account.
+pub const NETWORK: u64 = 3;
 
 /// `decipherErrorCode`: only a numeric `XErr` of the three known values counts.
 fn decipher(body: &Value) -> u64 {
@@ -44,6 +46,7 @@ fn fail(op: &str, f: &Failure, profile_url: &str, url: &str) -> Value {
     let code = match f {
         Failure::Http { status: 404, .. } if url == profile_url => NO_PROFILE,
         Failure::Http { body, .. } => decipher(body),
+        Failure::Transport { .. } => NETWORK,
         _ => UNKNOWN,
     };
     json!({ "data": null, "responseStatus": 1, "error": f.message(), "microsoftErrorCode": code })

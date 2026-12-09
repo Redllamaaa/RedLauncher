@@ -27,6 +27,8 @@ pub struct Env<'a> {
 enum Rej {
     Display(Value),
     Error(String),
+    /// The request never got an answer (offline).
+    Offline,
 }
 impl From<String> for Rej {
     fn from(s: String) -> Self {
@@ -105,7 +107,15 @@ struct Flow {
 /// `fullMicrosoftAuthFlow`: `entry` is the auth code (Full), refresh token (MsRefresh) or MS access token (McRefresh).
 fn flow(e: &Env, entry: Option<&Value>, mode: Mode) -> R<Flow> {
     let unknown = || ms_err(e, &json!(0));
-    let step = |r: Value| if is_ok(&r) { Ok(r["data"].clone()) } else { Err(ms_err(e, &r["microsoftErrorCode"])) };
+    let step = |r: Value| {
+        if is_ok(&r) {
+            Ok(r["data"].clone())
+        } else if r["microsoftErrorCode"] == microsoft::NETWORK {
+            Err(Rej::Offline)
+        } else {
+            Err(ms_err(e, &r["microsoftErrorCode"]))
+        }
+    };
     let (access_token, raw) = if mode != Mode::McRefresh {
         let t = step(microsoft::get_access_token(e.ms, entry, mode == Mode::MsRefresh, Some(&json!(e.client_id))))?;
         if t.is_null() {
@@ -193,7 +203,9 @@ fn validate_microsoft(e: &Env, cur: &Value) -> R<bool> {
             })
         }
     })();
-    Ok(refreshed.is_ok())
+    // ponytail: offline keeps the saved login (the game starts; online servers need the network anyway).
+    // A real "log in again" answer from Microsoft still returns false.
+    Ok(matches!(refreshed, Ok(()) | Err(Rej::Offline)))
 }
 
 fn validate_selected(e: &Env) -> R {
@@ -220,5 +232,9 @@ pub fn call(e: &Env, op: &str, args: &[Value]) -> Result<Option<Value>, String> 
         Ok(v) => json!({ "ok": v }),
         Err(Rej::Display(d)) => json!({ "displayable": d }),
         Err(Rej::Error(m)) => json!({ "error": m }),
+        Err(Rej::Offline) => match displayable(e, "microsoft", "unknown") {
+            Rej::Display(d) => json!({ "displayable": d }),
+            _ => json!({ "error": "offline" }),
+        },
     }))
 }
