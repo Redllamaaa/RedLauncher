@@ -226,19 +226,18 @@
     getDefaultStatuses: () => rpc("mojang_rest", { op: "getDefaultStatuses", args: [] }),
     statusToHex: (s) => rpc("mojang_rest", { op: "statusToHex", args: [s] }),
   };
-  // dl (`dl/api.rs`). A call blocks in Rust until done; its progress messages are
-  // drained every 100 ms meanwhile (there is no child process to send them over).
+  // dl (`dl/api.rs`). A call blocks in Rust until done; its progress arrives as `dl-progress` events meanwhile.
   const dlCall = (op, ...args) => rpcAsync("dl_call", { op, args });
   async function withProgress(call, onMessage) {
-    const t = setInterval(async () => (await dlCall("drain")).forEach(onMessage), 100);
-    try { return await call; } finally { clearInterval(t); (await dlCall("drain")).forEach(onMessage); }
+    const unlisten = await window.__TAURI__.event.listen("dl-progress", (e) => onMessage(e.payload));
+    try { return await call(); } finally { unlisten(); }
   }
   const dlModule = {
-    downloadFile: (url, path, onProgress) => withProgress(dlCall("downloadFile", url, path), (m) => onProgress && onProgress({ transferred: m.transferred })),
+    downloadFile: (url, path, onProgress) => withProgress(() => dlCall("downloadFile", url, path), (m) => onProgress && onProgress({ transferred: m.transferred })),
   };
 
   // Launching (`processbuilder.rs`): Rust builds the arguments and
-  // spawns Java; the child below is fed by polling the output Rust queued.
+  // spawns Java; the child below is fed by draining the output Rust queued.
   const emitter = () => {
     const l = {};
     return {
@@ -248,18 +247,22 @@
     };
   };
   // The launch sequence runs in Rust (`launch.rs`); its progress arrives as `launch` events. `attach`
-  // turns the spawned game into a child with stdout/stderr/close, fed by polling the output Rust queued.
+  // turns the spawned game into a child with stdout/stderr/close, fed by draining the output Rust queued.
   const launch = {
     start: (serverId) => rpcAsync("launch", { args: [serverId] }),
     onEvent: (f) => window.__TAURI__.event.listen("launch", (e) => f(e.payload)),
     attach(spawned) {
       const child = Object.assign(emitter(), { stdout: emitter(), stderr: emitter() });
-      const timer = setInterval(async () => {
+      // Rust sends `game-output` when it has queued output; drains run one at a time so the order holds.
+      let chain = Promise.resolve();
+      const unlisten = window.__TAURI__.event.listen("game-output", (e) => { if (e.payload === spawned) chain = chain.then(drain); });
+      const drain = async () => {
         for (const ev of await rpcAsync("processbuilder", { op: "drain", args: [spawned] })) {
           if (ev.stream) child[ev.stream].emit("data", ev.data);
-          else { clearInterval(timer); child.emit("close", ev.close, null); }
+          else { unlisten.then((f) => f()); child.emit("close", ev.close, null); }
         }
-      }, 200);
+      };
+      unlisten.then(() => { chain = chain.then(drain); }); // output queued before the listener existed
       return child;
     },
   };

@@ -199,22 +199,23 @@ impl MojangProcessor {
 
     fn validate_assets(&self, ai: &Value) -> R<Vec<Asset>> {
         let dir = path_join_all(&[&self.asset_path(), "objects"]);
-        let mut bad = vec![];
-        for (id, entry) in ai["objects"].as_object().ok_or_else(|| DlError::other("TypeError"))? {
+        let objects: Vec<_> = ai["objects"].as_object().ok_or_else(|| DlError::other("TypeError"))?.iter().collect();
+        let checked = par_map(&objects, |(id, entry)| {
             let hash = js(&entry["hash"]);
             let pre: String = hash.chars().take(2).collect();
             let path = path_join_all(&[&dir, &pre, &hash]);
-            if !validate_local_file(&path, HashAlgo::Sha1, Some(&hash)) {
+            let size = size(&entry["size"]);
+            (!validate_asset_object(&path, &hash, size)).then(|| {
                 let url = format!("{}/{pre}/{hash}", self.endpoints.asset_resources);
-                bad.push(Asset { id: id.clone(), hash: Some(hash), algo: HashAlgo::Sha1, size: size(&entry["size"]), url, path });
-            }
-        }
-        Ok(bad)
+                Asset { id: (*id).clone(), hash: Some(hash), algo: HashAlgo::Sha1, size, url, path }
+            })
+        });
+        Ok(checked.into_iter().flatten().collect())
     }
 
     fn validate_libraries(&self, vj: &Value) -> R<Vec<Asset>> {
         let lib_dir = library_dir(&self.common_dir);
-        let mut bad = vec![];
+        let mut candidates = vec![];
         for lib in vj["libraries"].as_array().ok_or_else(|| DlError::other("TypeError"))? {
             if !is_library_compatible(&lib["rules"], &lib["natives"], &self.platform).map_err(DlError::other)? {
                 continue;
@@ -231,11 +232,10 @@ impl MojangProcessor {
             }
             let path = path_join_all(&[&lib_dir, &js(&artifact["path"])]);
             let hash = js(&artifact["sha1"]);
-            if !validate_local_file(&path, HashAlgo::Sha1, Some(&hash)) {
-                bad.push(Asset { id: js(&lib["name"]), hash: Some(hash), algo: HashAlgo::Sha1, size: size(&artifact["size"]), url: js(&artifact["url"]), path });
-            }
+            candidates.push(Asset { id: js(&lib["name"]), hash: Some(hash), algo: HashAlgo::Sha1, size: size(&artifact["size"]), url: js(&artifact["url"]), path });
         }
-        Ok(bad)
+        let ok = par_map(&candidates, |a| validate_local_file(&a.path, HashAlgo::Sha1, a.hash.as_deref()));
+        Ok(candidates.into_iter().zip(ok).filter(|(_, ok)| !ok).map(|(a, _)| a).collect())
     }
 
     fn validate_client(&self, vj: &Value) -> Vec<Asset> {

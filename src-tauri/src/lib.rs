@@ -24,7 +24,7 @@ pub mod statusping;
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::Mutex;
-use tauri::Manager;
+use tauri::{Emitter, Manager};
 
 struct AppState {
     config: Mutex<config::ConfigManager>,
@@ -211,7 +211,7 @@ fn rlsync(app: &tauri::AppHandle, path: &str, body: &[u8]) -> serde_json::Value 
             }
         }
         "/changelog" => changelog::fetch().map(|v| Some(Value::Array(v))),
-        // Network and disk, blocks until done: async `fetch` (progress is drained meanwhile).
+        // Network and disk, blocks until done: async `fetch` (progress goes out as `dl-progress` events meanwhile).
         "/dl_call" => {
             if op == "downloadFile" {
                 let url = args.first().and_then(Value::as_str).unwrap_or_default();
@@ -224,9 +224,11 @@ fn rlsync(app: &tauri::AppHandle, path: &str, body: &[u8]) -> serde_json::Value 
                     return Err("downloadFile: refused".into());
                 }
             }
-            dl::api::call(&app.state::<AppState>().dl, op, &args, node_platform(), node_arch())
+            dl::api::call_with(&app.state::<AppState>().dl, op, &args, node_platform(), node_arch(), &|m| {
+                let _ = app.emit("dl-progress", m);
+            })
         }
-        // Spawns the game (and extracts natives): blocks briefly, so a plain sync call. `drain` is polled by the renderer.
+        // Spawns the game (and extracts natives): blocks briefly, so a plain sync call. the renderer drains the output when it gets a `game-output` event.
         "/processbuilder" => {
             let js_dir = app.path().resource_dir().map(|d| d.join("app/assets/js")).unwrap_or_default();
             processbuilder::call(&app.state::<AppState>().pb, op, &args, node_platform(), node_arch(), &js_dir.to_string_lossy())
@@ -417,6 +419,7 @@ pub fn run() {
             // What preloader.js did: clear the natives folder in case a previous launch ended unexpectedly.
             let _ = std::fs::remove_dir_all(std::env::temp_dir().join(cm.get_temp_native_folder()));
             app.manage(AppState { config: Mutex::new(cm), distro: Mutex::new(distroapi::DistributionApi::default()), mojang: Mutex::new(mojangrest::MojangRest::default()), lang: lang::Lang::setup().map_err(|e| format!("{e:?}"))?, dl: Default::default(), pb: Default::default(), discord: Default::default(), updater: Default::default() });
+            let _ = app.state::<AppState>().pb.app.set(app.handle().clone());
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![config_call, config_save, config_snapshot, lang_query, get_server_status])

@@ -1,6 +1,6 @@
 //! `DistributionIndexProcessor`: lists the distribution modules that are missing or corrupt, and
 //! loads the mod loader's version json. Works on the built model of `distribution::build`.
-use super::fileutil::{validate_local_file, version_json_path};
+use super::fileutil::{par_map, validate_local_file, version_json_path};
 use super::{Asset, DlError, HashAlgo, R};
 use crate::mojangutils::mc_version_at_least;
 use serde_json::Value;
@@ -67,20 +67,33 @@ impl DistroProcessor {
 }
 
 fn validate_modules(modules: &Value, bad: &mut Vec<Asset>) {
+    let mut flat = vec![];
+    flatten_modules(modules, &mut flat);
+    let results = par_map(&flat, |m| check_module(m));
+    bad.extend(results.into_iter().flatten());
+}
+
+fn flatten_modules<'a>(modules: &'a Value, out: &mut Vec<&'a Value>) {
     for m in modules.as_array().into_iter().flatten() {
-        let (a, path) = (&m["rawModule"]["artifact"], text(&m["localPath"]));
-        // MD5 from the distribution, or SHA-1 / SHA-256 (what Modrinth / GitHub publish)
-        let (algo, hash) = match (a["sha1"].as_str(), a["sha256"].as_str()) {
-            (Some(h), _) => (HashAlgo::Sha1, Some(h)),
-            (_, Some(h)) => (HashAlgo::Sha256, Some(h)),
-            _ => (HashAlgo::Md5, a["MD5"].as_str()),
-        };
-        if !validate_local_file(&path, algo, hash) {
-            let size = a["size"].as_u64().or_else(|| a["size"].as_f64().map(|f| f as u64)).unwrap_or(0);
-            bad.push(Asset { id: text(&m["rawModule"]["id"]), hash: hash.map(String::from), algo, size, url: text(&a["url"]), path });
-        }
-        validate_modules(&m["subModules"], bad);
+        out.push(m);
+        flatten_modules(&m["subModules"], out);
     }
+}
+
+/// The asset to download for `m`, or `None` when its file is already good.
+fn check_module(m: &Value) -> Option<Asset> {
+    let (a, path) = (&m["rawModule"]["artifact"], text(&m["localPath"]));
+    // MD5 from the distribution, or SHA-1 / SHA-256 (what Modrinth / GitHub publish)
+    let (algo, hash) = match (a["sha1"].as_str(), a["sha256"].as_str()) {
+        (Some(h), _) => (HashAlgo::Sha1, Some(h)),
+        (_, Some(h)) => (HashAlgo::Sha256, Some(h)),
+        _ => (HashAlgo::Md5, a["MD5"].as_str()),
+    };
+    if validate_local_file(&path, algo, hash) {
+        return None;
+    }
+    let size = a["size"].as_u64().or_else(|| a["size"].as_f64().map(|f| f as u64)).unwrap_or(0);
+    Some(Asset { id: text(&m["rawModule"]["id"]), hash: hash.map(String::from), algo, size, url: text(&a["url"]), path })
 }
 
 fn load_version_manifest(module: &Value) -> R<Value> {

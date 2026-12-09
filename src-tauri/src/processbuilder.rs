@@ -588,6 +588,15 @@ fn module_libraries(mdl: &Module) -> R<Libs> {
 pub struct State {
     queue: std::sync::Arc<std::sync::Mutex<Vec<Value>>>,
     cur: std::sync::Arc<std::sync::atomic::AtomicU64>,
+    /// Set at startup; used to tell the renderer there is output to `drain` (no polling).
+    pub app: std::sync::Arc<std::sync::OnceLock<tauri::AppHandle>>,
+}
+
+fn ping(app: &std::sync::OnceLock<tauri::AppHandle>, id: u64) {
+    use tauri::Emitter;
+    if let Some(a) = app.get() {
+        let _ = a.emit("game-output", id);
+    }
 }
 
 fn temp_native_path(folder: &str) -> String {
@@ -605,7 +614,7 @@ fn os_release(platform: &str) -> String {
 
 /// `build` (the renderer's `new ProcessBuilder(...).build()`): the input is the one of [`build`]
 /// plus `cfg.{tempNativeFolder, javaExecutable, detached}`; `env` and `tempNativePath` are filled here.
-/// `drain` returns the queued `{stream, data}` and `{close: code}` events.
+/// `drain` returns the queued (the renderer calls it on each `game-output` event) `{stream, data}` and `{close: code}` events.
 pub fn call(st: &State, op: &str, a: &[Value], platform: &str, arch: &str, app_js_dir: &str) -> R<Option<Value>> {
     match op {
         "drain" if a.first().and_then(Value::as_u64) != Some(st.cur.load(Ordering::SeqCst)) => Ok(Some(json!([{ "close": null }]))),
@@ -640,8 +649,9 @@ fn spawn(st: &State, input: &Value, args: &Value) -> R<u64> {
     let mut child = cmd.spawn().map_err(|e| e.to_string())?;
     let id = st.cur.fetch_add(1, Ordering::SeqCst) + 1;
     st.queue.lock().map_err(|e| e.to_string())?.clear();
+    ping(&st.app, id - 1); // the superseded game's listener drains its close
     let pump = |mut r: Box<dyn Read + Send>, stream: &'static str| {
-        let (q, cur) = (st.queue.clone(), st.cur.clone());
+        let (q, cur, app) = (st.queue.clone(), st.cur.clone(), st.app.clone());
         std::thread::spawn(move || {
             let (mut buf, mut pending) = ([0u8; 8192], Vec::new());
             while let Ok(n @ 1..) = r.read(&mut buf) {
@@ -654,19 +664,23 @@ fn spawn(st: &State, input: &Value, args: &Value) -> R<u64> {
                 let tail = pending.split_off(pending.len() - keep);
                 if let Some(mut q) = q.lock().ok().filter(|_| cur.load(Ordering::SeqCst) == id) {
                     q.push(json!({ "stream": stream, "data": String::from_utf8_lossy(&pending) }));
+                    drop(q);
+                    ping(&app, id);
                 }
                 pending = tail;
             }
         })
     };
     let readers = [pump(Box::new(child.stdout.take().ok_or(TE)?), "stdout"), pump(Box::new(child.stderr.take().ok_or(TE)?), "stderr")];
-    let (q, cur, temp) = (st.queue.clone(), st.cur.clone(), input["tempNativePath"].as_str().unwrap_or_default().to_string());
+    let (q, cur, app, temp) = (st.queue.clone(), st.cur.clone(), st.app.clone(), input["tempNativePath"].as_str().unwrap_or_default().to_string());
     std::thread::spawn(move || {
         let code = child.wait().ok().and_then(|s| s.code());
         readers.into_iter().for_each(|r| drop(r.join()));
         let _ = fs::remove_dir_all(temp);
         if let Some(mut q) = q.lock().ok().filter(|_| cur.load(Ordering::SeqCst) == id) {
             q.push(json!({ "close": code }));
+            drop(q);
+            ping(&app, id);
         }
     });
     Ok(id)

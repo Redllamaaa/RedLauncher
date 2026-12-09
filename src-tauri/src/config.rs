@@ -361,7 +361,6 @@ impl ConfigManager {
         std::os::unix::fs::OpenOptionsExt::mode(&mut opts, 0o600);
         let mut f = opts.open(&tmp).map_err(|e| e.to_string())?;
         std::io::Write::write_all(&mut f, &buf).map_err(|e| e.to_string())?;
-        f.sync_all().map_err(|e| e.to_string())?;
         fs::rename(&tmp, &self.config_path).map_err(|e| e.to_string())
     }
 

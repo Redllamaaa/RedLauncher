@@ -235,43 +235,6 @@ button {
   position: relative;
 }
 
-/*
-.cloudDiv {
-    position: absolute;
-    height: 100%;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-}
-
-.cloudTop {
-    height: 50%;
-    width: 100%;
-    background-image: url('../images/cloudTrans.png');
-    animation: clouds1 80s linear infinite;
-    background-size: cover;
-}
-
-.cloudBottom {
-    height: 50%;
-    width: 100%;
-    background-image: url('../images/cloudTrans2.png');
-    animation: clouds2 70s linear infinite;
-    background-size: cover;
-}
-
-@keyframes clouds1 {
-    to {
-        background-position: 200%;
-    }
-}
-@keyframes clouds2 {
-    to {
-        background-position: 230%;
-    }
-}
-*/
-
 #welcomeImageSeal {
   border-radius: 50%;
   border: 2px solid #cad7e1;
@@ -1211,7 +1174,7 @@ input:checked + .toggleSwitchSlider:before {
 
 /* Mod sub-container header text. */
 .settingsModsHeader {
-  padding-bottom: 10px;
+  padding: 6px 10px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.5);
   margin-bottom: 10px;
 }
@@ -1219,6 +1182,7 @@ input:checked + .toggleSwitchSlider:before {
 /* Search box above the mod lists. */
 #settingsModsSearch {
   width: 75%;
+  height: 36px;
   box-sizing: border-box;
   margin-bottom: 15px;
   padding: 8px 12px;
@@ -1267,7 +1231,7 @@ input:checked + .toggleSwitchSlider:before {
 #settingsReqModsContainer,
 #settingsOptModsContainer,
 #settingsDropinModsContainer {
-  padding-bottom: 25px;
+  padding-bottom: 15px;
 }
 
 /* Main content containers for mod elements. */
@@ -1283,10 +1247,10 @@ input:checked + .toggleSwitchSlider:before {
 /* Mod elements. */
 .settingsMod,
 .settingsDropinMod {
-  padding: 10px;
+  padding: 6px 10px;
 }
 .settingsSubMod {
-  padding: 10px 0px 10px 15px;
+  padding: 6px 0px 6px 15px;
   margin-left: 20px;
   border-left: 1px solid rgba(255, 255, 255, 0.5);
 }

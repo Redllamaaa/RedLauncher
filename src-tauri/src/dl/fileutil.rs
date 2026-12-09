@@ -55,6 +55,25 @@ pub fn validate_local_file(path: &str, algo: HashAlgo, hash: Option<&str>) -> bo
     }
 }
 
+/// `f` over `items` on every core, results in input order.
+pub fn par_map<T: Sync, U: Send>(items: &[T], f: impl Fn(&T) -> U + Sync) -> Vec<U> {
+    let n = std::thread::available_parallelism().map_or(4, |n| n.get());
+    let chunk = items.len().div_ceil(n).max(1);
+    std::thread::scope(|s| {
+        let handles: Vec<_> = items.chunks(chunk).map(|c| s.spawn(|| c.iter().map(&f).collect::<Vec<_>>())).collect();
+        handles.into_iter().flat_map(|h| h.join().expect("validation thread panicked")).collect()
+    })
+}
+
+/// Asset objects are stored under their own hash, so a file of the right size is taken as good
+/// (hashing ~2800 of them on every launch is what this avoids). No known size: hash it.
+pub fn validate_asset_object(path: &str, hash: &str, size: u64) -> bool {
+    if size == 0 {
+        return validate_local_file(path, HashAlgo::Sha1, Some(hash));
+    }
+    std::fs::metadata(path).is_ok_and(|m| m.len() == size)
+}
+
 pub fn version_json_path(common_dir: &str, version: &str) -> String {
     path_join_all(&[common_dir, "versions", version, &format!("{version}.json")])
 }

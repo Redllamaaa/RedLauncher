@@ -7,6 +7,7 @@
 //! Deviations: no random jitter on the wait, `Retry-After` is ignored, and the whole request has a
 //! 8 s timeout (`got` had none, so a stalled server would hang the launcher forever).
 use crate::config::path_join_all;
+use crate::dl::fileutil::par_map;
 use crate::distribution;
 use serde_json::{json, Value};
 use std::fs;
@@ -215,37 +216,31 @@ fn expand_modrinth(raw: &mut Value, common_dir: &str) -> R<()> {
     let cache_path = path_join_all(&[common_dir, "modrinth-cache.json"]);
     let mut cache: Value = fs::read(&cache_path).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or(json!({}));
     let mut dirty = false;
+    let uncached = |cache: &Value, id: &str| cache[id]["sha1"].is_null() && cache[id]["sha256"].is_null();
+    let is_target = |m: &Value| m["type"] == "FabricMod" && m.get("artifact").is_none();
+    // Look every new mod up at once (one request each, in parallel); the first failure aborts the load as before.
+    let mut missing: Vec<(String, String)> = vec![];
+    for server in raw["servers"].as_array().into_iter().flatten() {
+        let mc = server["minecraftVersion"].as_str().unwrap_or("");
+        for m in server["modules"].as_array().into_iter().flatten().filter(|m| is_target(m)) {
+            let id = m["id"].as_str().unwrap_or("");
+            if uncached(&cache, id) && !missing.iter().any(|(i, _)| i == id) {
+                missing.push((id.to_string(), mc.to_string()));
+            }
+        }
+    }
+    for ((id, _), found) in missing.iter().zip(par_map(&missing, |(id, mc)| resolve_mod(id, mc))) {
+        if let Some(artifact) = found? {
+            cache[id] = artifact;
+            dirty = true;
+        }
+    }
     for server in raw["servers"].as_array_mut().into_iter().flatten() {
-        let mc = server["minecraftVersion"].as_str().unwrap_or("").to_string();
-        for m in server["modules"].as_array_mut().into_iter().flatten() {
+        for m in server["modules"].as_array_mut().into_iter().flatten().filter(|m| is_target(m)) {
             let id = m["id"].as_str().unwrap_or("").to_string();
-            if m["type"] != "FabricMod" || m.get("artifact").is_some() {
-                continue;
+            if !uncached(&cache, &id) {
+                m["artifact"] = cache[&id].clone();
             }
-            if cache[&id]["sha1"].is_null() && cache[&id]["sha256"].is_null() {
-                let parts: Vec<&str> = id.split(':').collect();
-                let ver = parts.last().unwrap_or(&"").trim_end_matches("@jar");
-                cache[&id] = if let Some(slug) = parts[0].strip_prefix("modrinth.") {
-                    let vs = fetch_json(&format!("https://api.modrinth.com/v2/project/{slug}/version?loaders=%5B%22fabric%22%5D")).map_err(|e| format!("Modrinth {slug}: {}", e.message))?;
-                    // the same version_number can exist for several MC versions: prefer the server's, else the newest
-                    let same: Vec<&Value> = vs.as_array().into_iter().flatten().filter(|v| v["version_number"] == ver).collect();
-                    let file = same.iter().find(|v| v["game_versions"].as_array().is_some_and(|g| g.iter().any(|x| *x == mc))).or(same.first())
-                        .and_then(|v| v["files"].as_array()?.iter().find(|f| f["primary"] == true).or(v["files"].get(0)))
-                        .ok_or(format!("Modrinth: no Fabric version {ver} of {slug}"))?;
-                    json!({"url": file["url"], "size": file["size"], "sha1": file["hashes"]["sha1"]})
-                } else if let Some(owner) = parts[0].strip_prefix("github.") {
-                    // github.<owner>:<repo>:<tag>@jar -> the first non-sources .jar asset of that release
-                    let repo = parts.get(1).unwrap_or(&"");
-                    let rel = fetch_json(&format!("https://api.github.com/repos/{owner}/{repo}/releases/tags/{ver}")).map_err(|e| format!("GitHub {owner}/{repo}: {}", e.message))?;
-                    let a = rel["assets"].as_array().into_iter().flatten().find(|a| a["name"].as_str().is_some_and(|n| n.ends_with(".jar") && !n.contains("-sources") && !n.contains("-dev")))
-                        .ok_or(format!("GitHub: no .jar asset on {owner}/{repo} {ver}"))?;
-                    json!({"url": a["browser_download_url"], "size": a["size"], "sha256": a["digest"].as_str().and_then(|d| d.strip_prefix("sha256:"))})
-                } else {
-                    continue;
-                };
-                dirty = true;
-            }
-            m["artifact"] = cache[&id].clone();
         }
     }
     dirty |= tag_modrinth_mods(raw, &mut cache, fetch_modrinth_categories);
@@ -253,6 +248,30 @@ fn expand_modrinth(raw: &mut Value, common_dir: &str) -> R<()> {
         write_json(&cache_path, &cache)?;
     }
     Ok(())
+}
+
+/// The artifact (url, size, hash) for a Modrinth or GitHub mod id; `None` for any other id.
+fn resolve_mod(id: &str, mc: &str) -> R<Option<Value>> {
+    let parts: Vec<&str> = id.split(':').collect();
+    let ver = parts.last().unwrap_or(&"").trim_end_matches("@jar");
+    if let Some(slug) = parts[0].strip_prefix("modrinth.") {
+        let vs = fetch_json(&format!("https://api.modrinth.com/v2/project/{slug}/version?loaders=%5B%22fabric%22%5D")).map_err(|e| format!("Modrinth {slug}: {}", e.message))?;
+        // the same version_number can exist for several MC versions: prefer the server's, else the newest
+        let same: Vec<&Value> = vs.as_array().into_iter().flatten().filter(|v| v["version_number"] == ver).collect();
+        let file = same.iter().find(|v| v["game_versions"].as_array().is_some_and(|g| g.iter().any(|x| *x == mc))).or(same.first())
+            .and_then(|v| v["files"].as_array()?.iter().find(|f| f["primary"] == true).or(v["files"].get(0)))
+            .ok_or(format!("Modrinth: no Fabric version {ver} of {slug}"))?;
+        Ok(Some(json!({"url": file["url"], "size": file["size"], "sha1": file["hashes"]["sha1"]})))
+    } else if let Some(owner) = parts[0].strip_prefix("github.") {
+        // github.<owner>:<repo>:<tag>@jar -> the first non-sources .jar asset of that release
+        let repo = parts.get(1).unwrap_or(&"");
+        let rel = fetch_json(&format!("https://api.github.com/repos/{owner}/{repo}/releases/tags/{ver}")).map_err(|e| format!("GitHub {owner}/{repo}: {}", e.message))?;
+        let a = rel["assets"].as_array().into_iter().flatten().find(|a| a["name"].as_str().is_some_and(|n| n.ends_with(".jar") && !n.contains("-sources") && !n.contains("-dev")))
+            .ok_or(format!("GitHub: no .jar asset on {owner}/{repo} {ver}"))?;
+        Ok(Some(json!({"url": a["browser_download_url"], "size": a["size"], "sha256": a["digest"].as_str().and_then(|d| d.strip_prefix("sha256:"))})))
+    } else {
+        Ok(None)
+    }
 }
 
 /// Modrinth `categories` per project slug, from one batched request. Short timeout: this is
