@@ -39,14 +39,13 @@ Add category lookup to `expand_modrinth` and put `categories` on the raw module.
 ### Checkpoint: Behaviour
 - [x] Lint and build clean; spec criteria 1-4 observed in the running app; commit
 
-## Task 4: Layout (full width, tighter rows, pinned controls)
+## Task 4: Layout (tighter rows, Optional/Required/Drop-ins switch)
 - Acceptance:
-  - [ ] `#settingsModsContainer` and `#settingsModsSearch` use full content width
-  - [ ] Row padding reduced; dot, name, version, badge, toggle on one line
-  - [ ] Search box and section headers (count + bulk buttons) stay visible while scrolling a 90-mod list; verified against the real scroll container
-- Verify: `npm run lint`; manual at default window size with the real distribution
-- Dependencies: Task 3 (badge affects row width)
-- Files: `app/assets/css/launcher.css`, possibly `app/settings.ejs`
+  - [x] Row padding reduced; dot, name, version, badge, toggle on one line
+  - [x] Switch shows Optional (default), Required, Drop-ins & Shaders one group at a time
+  - [x] Full-width and sticky tried and dropped (stretched, laggy); width stays 75%
+- Verify: `npm run lint`; manual in the running app (confirmed by user)
+- Files: `app/assets/css/launcher.css`, `app/settings.ejs`, `app/assets/js/scripts/settings.js`, `app/assets/lang/en_US.toml`
 - Scope: Small
 
 ## Task 5: Transitions and reduced motion

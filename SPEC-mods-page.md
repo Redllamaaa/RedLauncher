@@ -66,11 +66,12 @@ app/assets/lang/en_US.toml     [settings] and [js.settings.mods] strings
 - The confirm uses the existing overlay (`setOverlayContent` / `setOverlayHandler` / `toggleOverlay`), not `window.confirm`.
 
 ### R4. Layout and look
-- The mods content uses the full available width instead of 75%; `#settingsModsSearch` matches.
+- A three-button switch above the lists shows one group at a time: **Optional Mods** (default), **Required Mods**, **Drop-ins & Shaders**. Required mods are secondary to the optional ones.
 - Rows are tighter (reduced padding), keeping the status dot, name, version, badge and toggle on one line.
-- The search box and each section header (with its count and bulk buttons) stay pinned while the list scrolls.
+- Each enable/disable count and bulk-button pair stays in its section header.
 - Transitions: toggling a row changes status colour and badge state smoothly, and filter hide/show does not jump the list. All motion is disabled under `prefers-reduced-motion`.
-- Keyboard: toggles, bulk buttons and the confirm are reachable and operable by keyboard with visible focus.
+- Keyboard: the switch, toggles, bulk buttons and the confirm are operable by keyboard with visible focus.
+- Changed during build: full-width lists and pinned (sticky) search/headers were tried and dropped. They stretched too far and made scrolling laggy in the app. Width stays at the original 75%.
 
 ## Code Style
 
@@ -107,13 +108,14 @@ No renderer test suite exists, so the logic that matters lives in Rust where tes
 4. "Disable all" leaves every `fps` mod enabled and shows no prompt; the count reads correctly afterwards.
 5. First load after this change makes at most one extra Modrinth request; later loads make none (served from `modrinth-cache.json`).
 6. With no network and an old cache, the Mods tab loads, all mods are untagged, and nothing errors.
-7. At the launcher's default window width the list uses the full content width, and the search box and section headers stay visible while scrolling a 90-mod list.
+7. The Mods tab opens on Optional Mods, and the switch shows only the selected group's sections. Scrolling a 90-mod list is not laggy.
 8. Under `prefers-reduced-motion`, no transition animates.
 9. `npm run lint` and `cargo test --lib` pass.
 
 ## Out of Scope (Deferred)
 
 - Low-spec mode button (explicitly declined).
+- Full-width lists and pinned search/headers (tried in V1, dropped: stretched and laggy).
 - Icons and card grid (chose the compact list).
 - Per-mod FPS cost numbers or "heavy mod" marking (Modrinth has no such data).
 - Saved presets, drop-in mod tags, shaderpack changes.

@@ -38,7 +38,7 @@ make the page denser, full width, pinned and smoother. No new dependencies, no c
 - [x] `npm run lint`, `cargo build`; manual run shows badge/order/confirm/bulk
 
 ### Phase 3: Layout and look
-- [ ] Task 4: Full width, tighter rows, pinned search and headers
+- [x] Task 4: Tighter rows and Optional/Required/Drop-ins switch (full width and sticky dropped)
 - [ ] Task 5: Transitions and reduced-motion
 ### Checkpoint: Complete
 - [ ] All spec success criteria met; manual pass incl. offline launch with old cache
