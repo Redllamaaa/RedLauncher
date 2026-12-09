@@ -28,94 +28,12 @@
         {
           "id": "net.fabricmc:fabric-loader:0.20.1",
           "name": "Fabric (fabric-loader)",
-          "type": "Fabric",
-          "artifact": {
-            "size": 1988880,
-            "url": "https://maven.fabricmc.net/net/fabricmc/fabric-loader/0.20.1/fabric-loader-0.20.1.jar",
-            "MD5": "2e3dc8eebfde75fc8078c931090cd46f"
-          },
-          "subModules": [
-            {
-              "id": "fabric-loader-0.20.1-26.3",
-              "name": "Fabric (version.json)",
-              "type": "VersionManifest",
-              "artifact": {
-                "size": 2838,
-                "url": "https://meta.fabricmc.net/v2/versions/loader/26.3/0.20.1/profile/json",
-                "MD5": "a98ed4dc301ba4f86db8cb421c641315"
-              }
-            },
-            {
-              "id": "org.ow2.asm:asm:9.10.1",
-              "name": "Fabric (asm)",
-              "type": "Library",
-              "artifact": {
-                "size": 126151,
-                "url": "https://maven.fabricmc.net/org/ow2/asm/asm/9.10.1/asm-9.10.1.jar",
-                "MD5": "9cb72080438acf27f2607002e1444a7b"
-              }
-            },
-            {
-              "id": "org.ow2.asm:asm-analysis:9.10.1",
-              "name": "Fabric (asm-analysis)",
-              "type": "Library",
-              "artifact": {
-                "size": 35140,
-                "url": "https://maven.fabricmc.net/org/ow2/asm/asm-analysis/9.10.1/asm-analysis-9.10.1.jar",
-                "MD5": "6dd9011ec87f65e4b2e14e938c4118e4"
-              }
-            },
-            {
-              "id": "org.ow2.asm:asm-commons:9.10.1",
-              "name": "Fabric (asm-commons)",
-              "type": "Library",
-              "artifact": {
-                "size": 74840,
-                "url": "https://maven.fabricmc.net/org/ow2/asm/asm-commons/9.10.1/asm-commons-9.10.1.jar",
-                "MD5": "8eee0b1bdd046baf472eb83dd5e6bb44"
-              }
-            },
-            {
-              "id": "org.ow2.asm:asm-tree:9.10.1",
-              "name": "Fabric (asm-tree)",
-              "type": "Library",
-              "artifact": {
-                "size": 51958,
-                "url": "https://maven.fabricmc.net/org/ow2/asm/asm-tree/9.10.1/asm-tree-9.10.1.jar",
-                "MD5": "62541e1dc62331408ef31317555bf4fa"
-              }
-            },
-            {
-              "id": "org.ow2.asm:asm-util:9.10.1",
-              "name": "Fabric (asm-util)",
-              "type": "Library",
-              "artifact": {
-                "size": 95628,
-                "url": "https://maven.fabricmc.net/org/ow2/asm/asm-util/9.10.1/asm-util-9.10.1.jar",
-                "MD5": "d0892ecb209867805e7d2418e5dc6c42"
-              }
-            },
-            {
-              "id": "net.fabricmc:sponge-mixin:0.17.5+mixin.0.8.7",
-              "name": "Fabric (sponge-mixin)",
-              "type": "Library",
-              "artifact": {
-                "size": 1551593,
-                "url": "https://maven.fabricmc.net/net/fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/sponge-mixin-0.17.5+mixin.0.8.7.jar",
-                "MD5": "5fd69fb11801c52d88a854ffe05eb839"
-              }
-            }
-          ]
+          "type": "Fabric"
         },
         {
           "id": "modrinth.3dskinlayers:3dskinlayers:1.11.4@jar",
           "name": "3D Skin Layers",
           "type": "FabricMod",
-          "artifact": {
-            "size": 1892299,
-            "url": "https://cdn.modrinth.com/data/zV5r3pPn/versions/gjM2TO0L/skinlayers3d-fabric-1.11.4-mc26.3.jar",
-            "MD5": "5d945de18a641031110acf84c578a513"
-          },
           "required": {
             "value": false
           }
@@ -124,11 +42,6 @@
           "id": "modrinth.animaticarefabricated:animaticarefabricated:0.6.3+26.3@jar",
           "name": "Animatica Refabricated",
           "type": "FabricMod",
-          "artifact": {
-            "size": 117502,
-            "url": "https://cdn.modrinth.com/data/xEyZuswh/versions/doj27VCh/animatica-0.6.3%2B26.3.jar",
-            "MD5": "8e87a451f67039ee4396584828af1b6c"
-          },
           "required": {
             "value": false
           }
@@ -137,11 +50,6 @@
           "id": "modrinth.asynclogger:asynclogger:2.2.3+26.1.2-fabric@jar",
           "name": "Async Logger",
           "type": "FabricMod",
-          "artifact": {
-            "size": 584418,
-            "url": "https://cdn.modrinth.com/data/zvNzKfGF/versions/3Klv7aWV/asynclogger-2.2.3%2B26.1.2-fabric.jar",
-            "MD5": "1784fb86db4acfdea063d89c15f14745"
-          },
           "required": {
             "value": false
           }
@@ -150,11 +58,6 @@
           "id": "modrinth.better-block-entities:better-block-entities:1.4.0+mc26.3@jar",
           "name": "Better Block Entities",
           "type": "FabricMod",
-          "artifact": {
-            "size": 207605,
-            "url": "https://cdn.modrinth.com/data/ONZm0H7Y/versions/FU2tstk7/bbe-fabric-1.4.0%2Bmc26.3-mod.jar",
-            "MD5": "fe7694549a1a028ac5fe8b94dca91276"
-          },
           "required": {
             "value": false
           }
@@ -163,11 +66,6 @@
           "id": "modrinth.better-mount-hud:better-mount-hud:1.3.1@jar",
           "name": "Better Mount HUD",
           "type": "FabricMod",
-          "artifact": {
-            "size": 20780,
-            "url": "https://cdn.modrinth.com/data/kqJFAPU9/versions/M3Fe5t0L/bettermounthud-1.3.1.jar",
-            "MD5": "22c665b2e8ea22d26368cb20116ea8c1"
-          },
           "required": {
             "value": false
           }
@@ -176,11 +74,6 @@
           "id": "modrinth.betterf3:betterf3:20.0.0@jar",
           "name": "BetterF3",
           "type": "FabricMod",
-          "artifact": {
-            "size": 719577,
-            "url": "https://cdn.modrinth.com/data/8shC1gFX/versions/XB7u4eSf/BetterF3-20.0.0-Fabric-26.3.jar",
-            "MD5": "b9493bd2dc7ded53ed82aaa6f2e3190d"
-          },
           "required": {
             "value": false
           }
@@ -189,11 +82,6 @@
           "id": "modrinth.bettergrassify:bettergrassify:1.8.8+fabric.26.3@jar",
           "name": "BetterGrassify",
           "type": "FabricMod",
-          "artifact": {
-            "size": 89214,
-            "url": "https://cdn.modrinth.com/data/m5T5xmUy/versions/8qcmuwZa/BetterGrassify-1.8.8%2Bfabric.26.3.jar",
-            "MD5": "c1c160ed83955ab9f306b0535e29d4a5"
-          },
           "required": {
             "value": false
           }
@@ -202,11 +90,6 @@
           "id": "modrinth.camera-utils:camera-utils:fabric-1.1.2+26.3@jar",
           "name": "Camera Utils",
           "type": "FabricMod",
-          "artifact": {
-            "size": 358828,
-            "url": "https://cdn.modrinth.com/data/rrwQMaWQ/versions/5XAah6bJ/camerautils-fabric-1.1.2%2B26.3.jar",
-            "MD5": "97c79e033bf2332cda23a6bc850b6cf6"
-          },
           "required": {
             "value": false
           }
@@ -215,11 +98,6 @@
           "id": "modrinth.cape-provider:cape-provider:5.6.2@jar",
           "name": "Cape Provider",
           "type": "FabricMod",
-          "artifact": {
-            "size": 204816,
-            "url": "https://cdn.modrinth.com/data/orXAsira/versions/8uj3EpQc/cape-provider-5.6.2.jar",
-            "MD5": "ee190810010bd4cbb2a1c8d58f984751"
-          },
           "required": {
             "value": false
           }
@@ -228,11 +106,6 @@
           "id": "modrinth.continuity:continuity:3.0.1+26.3@jar",
           "name": "Continuity",
           "type": "FabricMod",
-          "artifact": {
-            "size": 1002033,
-            "url": "https://cdn.modrinth.com/data/1IjD5062/versions/Jt2sCWTQ/continuity-3.0.1%2B26.3.jar",
-            "MD5": "fc9ba23f0b9a2ff6ed2c8e906091a0ab"
-          },
           "required": {
             "value": false
           }
@@ -241,11 +114,6 @@
           "id": "modrinth.controlling:controlling:26.3.4@jar",
           "name": "Controlling",
           "type": "FabricMod",
-          "artifact": {
-            "size": 87230,
-            "url": "https://cdn.modrinth.com/data/xv94TkTM/versions/V6AbRm67/Controlling-fabric-26.3-26.3.4.jar",
-            "MD5": "8961827048311abb783d05261749ea4b"
-          },
           "required": {
             "value": false
           }
@@ -254,11 +122,6 @@
           "id": "modrinth.diorama-map:diorama-map:0.4.0+26.3@jar",
           "name": "Diorama",
           "type": "FabricMod",
-          "artifact": {
-            "size": 585667,
-            "url": "https://cdn.modrinth.com/data/kwpTgbCk/versions/3tTq15pR/diorama-0.4.0%2B26.3.jar",
-            "MD5": "6eb897c168045763721ed514fe224c0a"
-          },
           "required": {
             "value": false
           }
@@ -267,11 +130,6 @@
           "id": "modrinth.dynamic-fps:dynamic-fps:3.11.10@jar",
           "name": "Dynamic FPS",
           "type": "FabricMod",
-          "artifact": {
-            "size": 189474,
-            "url": "https://cdn.modrinth.com/data/LQ3K71Q1/versions/Jwq069rR/dynamic-fps-3.11.10%2Bminecraft-26.3.0-fabric.jar",
-            "MD5": "0b5600c4d6825890c9cc9a2b9727c5f9"
-          },
           "required": {
             "value": false
           }
@@ -280,11 +138,6 @@
           "id": "modrinth.easy-auto-cycler:easy-auto-cycler:3.1.2@jar",
           "name": "Easy Auto Cycler",
           "type": "FabricMod",
-          "artifact": {
-            "size": 61334,
-            "url": "https://cdn.modrinth.com/data/L1k78Y2G/versions/k608q0Po/easyautocycler-fabric-26.3-3.1.2.jar",
-            "MD5": "17c67668d78aa37516143966547c3843"
-          },
           "required": {
             "value": false
           }
@@ -293,11 +146,6 @@
           "id": "modrinth.entity-model-features:entity-model-features:3.3.12-fabric-26.3@jar",
           "name": "[EMF] Entity Model Features",
           "type": "FabricMod",
-          "artifact": {
-            "size": 665386,
-            "url": "https://cdn.modrinth.com/data/4I1XuqiY/versions/vF6qLXsA/entity_model_features-3.3.12-26.3-fabric.jar",
-            "MD5": "92e72c097bce4031b2ee69072ca3dddc"
-          },
           "required": {
             "value": false
           }
@@ -306,11 +154,6 @@
           "id": "modrinth.entityculling:entityculling:1.11.3@jar",
           "name": "Entity Culling",
           "type": "FabricMod",
-          "artifact": {
-            "size": 1508547,
-            "url": "https://cdn.modrinth.com/data/NNAgCjsB/versions/X1g3VhTx/entityculling-fabric-1.11.3-mc26.3.jar",
-            "MD5": "2215f5aec107034e3ed86690ebe2a645"
-          },
           "required": {
             "value": false
           }
@@ -319,11 +162,6 @@
           "id": "modrinth.entitytexturefeatures:entitytexturefeatures:7.2.6-fabric-26.3@jar",
           "name": "[ETF] Entity Texture Features",
           "type": "FabricMod",
-          "artifact": {
-            "size": 793054,
-            "url": "https://cdn.modrinth.com/data/BVzZfTc1/versions/OOEycXyN/entity_texture_features-7.2.6-26.3-fabric.jar",
-            "MD5": "93e8cb23ab1557b0f2aa020f8df3d0b6"
-          },
           "required": {
             "value": false
           }
@@ -332,11 +170,6 @@
           "id": "modrinth.essential:essential:1.5.1@jar",
           "name": "Essential Mod",
           "type": "FabricMod",
-          "artifact": {
-            "size": 51914796,
-            "url": "https://cdn.modrinth.com/data/k2ZPuTBm/versions/WO270Fne/Essential_1-5-1_fabric_26-3.jar",
-            "MD5": "fbb81dce49d90a2aa071ce837acb81d1"
-          },
           "required": {
             "value": false
           }
@@ -345,11 +178,6 @@
           "id": "modrinth.fastquit:fastquit:3.1.5+mc26.2@jar",
           "name": "FastQuit",
           "type": "FabricMod",
-          "artifact": {
-            "size": 63310,
-            "url": "https://cdn.modrinth.com/data/x1hIzbuY/versions/ZZ5dfboC/fastquit-3.1.5%2Bmc26.2.jar",
-            "MD5": "485f105d47952e6423ac472267d134f7"
-          },
           "required": {
             "value": false
           }
@@ -358,11 +186,6 @@
           "id": "modrinth.freecam:freecam:1.5.1@jar",
           "name": "Freecam",
           "type": "FabricMod",
-          "artifact": {
-            "size": 2010574,
-            "url": "https://cdn.modrinth.com/data/XeEZ3fK2/versions/lwrkvqym/freecam-fabric-1.5.1%2Bmc26.3.jar",
-            "MD5": "4a3ba3e2e551cad6605cf4de24cdeff2"
-          },
           "required": {
             "value": false
           }
@@ -371,11 +194,6 @@
           "id": "modrinth.immediatelyfast:immediatelyfast:1.17.1+26.3-fabric@jar",
           "name": "ImmediatelyFast",
           "type": "FabricMod",
-          "artifact": {
-            "size": 99586,
-            "url": "https://cdn.modrinth.com/data/5ZwdcRci/versions/3MP9UR23/ImmediatelyFast-Fabric-1.17.1%2B26.3.jar",
-            "MD5": "72773f07e9918a16f1f058c7e3aa8dea"
-          },
           "required": {
             "value": false
           }
@@ -384,11 +202,6 @@
           "id": "modrinth.iris:iris:1.11.7+26.3-fabric@jar",
           "name": "Iris Shaders",
           "type": "FabricMod",
-          "artifact": {
-            "size": 2850938,
-            "url": "https://cdn.modrinth.com/data/YL57xq9U/versions/vTN4NRGW/iris-fabric-1.11.7%2Bmc26.3.jar",
-            "MD5": "6e390346ffb4f04e670d7f0ffc04887f"
-          },
           "required": {
             "value": false
           }
@@ -397,11 +210,6 @@
           "id": "modrinth.item-highlighter:item-highlighter:1.2.3@jar",
           "name": "Item Highlighter",
           "type": "FabricMod",
-          "artifact": {
-            "size": 29418,
-            "url": "https://cdn.modrinth.com/data/cVNW5lr6/versions/aaau0F2w/Highlighter-26.3-fabric-1.2.3.jar",
-            "MD5": "4a86da0d8c5ddce0b2c1d569de984684"
-          },
           "required": {
             "value": false
           }
@@ -410,11 +218,6 @@
           "id": "modrinth.ixeris:ixeris:4.6.10+26.3-fabric@jar",
           "name": "Ixeris",
           "type": "FabricMod",
-          "artifact": {
-            "size": 768855,
-            "url": "https://cdn.modrinth.com/data/p8RJPJIC/versions/sjqczBmY/Ixeris-4.6.10%2B26.3-fabric.jar",
-            "MD5": "8f2021de16a09271043bdcbd180e905f"
-          },
           "required": {
             "value": false
           }
@@ -423,11 +226,6 @@
           "id": "modrinth.lambdynamiclights:lambdynamiclights:4.13.0+26.3@jar",
           "name": "LambDynamicLights - Dynamic Lights",
           "type": "FabricMod",
-          "artifact": {
-            "size": 1345715,
-            "url": "https://cdn.modrinth.com/data/yBW8D80W/versions/rylKnJ4M/lambdynamiclights-4.13.0%2B26.3.jar",
-            "MD5": "613e6680a71a0eae85446413367485c7"
-          },
           "required": {
             "value": false
           }
@@ -436,11 +234,6 @@
           "id": "modrinth.language-reload:language-reload:1.7.8+26.3@jar",
           "name": "Language Reload",
           "type": "FabricMod",
-          "artifact": {
-            "size": 79325,
-            "url": "https://cdn.modrinth.com/data/uLbm7CG6/versions/QVn4cccd/language-reload-1.7.8%2B26.3.jar",
-            "MD5": "dc6c71b2ba9e1000824c7b9c17e12922"
-          },
           "required": {
             "value": false
           }
@@ -449,11 +242,6 @@
           "id": "modrinth.lightoverlay:lightoverlay:2.13.0+26.3@jar",
           "name": "Light Overlay",
           "type": "FabricMod",
-          "artifact": {
-            "size": 71017,
-            "url": "https://cdn.modrinth.com/data/8qVa1XCN/versions/AmDFFQBg/light-overlay-2.13.0%2B26.3.jar",
-            "MD5": "5085edf234617e39ffe082fa8fd25fd9"
-          },
           "required": {
             "value": false
           }
@@ -462,11 +250,6 @@
           "id": "modrinth.litematica:litematica:0.29.1@jar",
           "name": "Litematica",
           "type": "FabricMod",
-          "artifact": {
-            "size": 1972556,
-            "url": "https://cdn.modrinth.com/data/bEpr0Arc/versions/ZqV316KY/litematica-fabric-26.3-0.29.1.jar",
-            "MD5": "8875f3627864a6e4e40dc06150f2b748"
-          },
           "required": {
             "value": false
           }
@@ -475,11 +258,6 @@
           "id": "modrinth.locator-heads:locator-heads:2.5.0@jar",
           "name": "Locator Heads",
           "type": "FabricMod",
-          "artifact": {
-            "size": 37388,
-            "url": "https://cdn.modrinth.com/data/L4pt5egz/versions/RetMeX2l/locator-heads-2.5.0.jar",
-            "MD5": "45985f00926e5f73d8de019a7365fb66"
-          },
           "required": {
             "value": false
           }
@@ -488,11 +266,6 @@
           "id": "modrinth.main-menu-credits:main-menu-credits:1.4.0+26.2@jar",
           "name": "Main Menu Credits",
           "type": "FabricMod",
-          "artifact": {
-            "size": 31011,
-            "url": "https://cdn.modrinth.com/data/qJDfP7WN/versions/swCvQBI6/main-menu-credits-1.4.0%2B26.2-universal.jar",
-            "MD5": "b0193613f9b437d91c0e3ec5e1b8a17d"
-          },
           "required": {
             "value": false
           }
@@ -501,11 +274,6 @@
           "id": "modrinth.malilib:malilib:0.30.2@jar",
           "name": "MaLiLib",
           "type": "FabricMod",
-          "artifact": {
-            "size": 2081094,
-            "url": "https://cdn.modrinth.com/data/GcWjdA9I/versions/JX9bESec/malilib-fabric-26.3-0.30.2.jar",
-            "MD5": "223cb5a504fa487cc153caa82787dfd3"
-          },
           "required": {
             "value": false
           }
@@ -514,11 +282,6 @@
           "id": "modrinth.minihud:minihud:0.41.2@jar",
           "name": "MiniHUD",
           "type": "FabricMod",
-          "artifact": {
-            "size": 943101,
-            "url": "https://cdn.modrinth.com/data/UMxybHE8/versions/WfIgkxnf/minihud-fabric-26.3-0.41.2.jar",
-            "MD5": "3ce3fa0818ae5a6519e75995bd46ceb8"
-          },
           "required": {
             "value": false
           }
@@ -527,11 +290,6 @@
           "id": "modrinth.modmenu:modmenu:21.0.0@jar",
           "name": "Mod Menu",
           "type": "FabricMod",
-          "artifact": {
-            "size": 856779,
-            "url": "https://cdn.modrinth.com/data/mOgUt4GM/versions/kyy7dbrZ/modmenu-21.0.0.jar",
-            "MD5": "d2b9c21cb592b8723d3d443589aabc8a"
-          },
           "required": {
             "value": false
           }
@@ -540,11 +298,6 @@
           "id": "modrinth.morechathistory:morechathistory:2.0.0@jar",
           "name": "More Chat History",
           "type": "FabricMod",
-          "artifact": {
-            "size": 3773,
-            "url": "https://cdn.modrinth.com/data/8qkXwOnk/versions/qpDhYv1Y/morechathistory-2.0.0.jar",
-            "MD5": "89baaf10d39c96e70460765738afb201"
-          },
           "required": {
             "value": false
           }
@@ -553,11 +306,6 @@
           "id": "modrinth.moreculling:moreculling:1.9.0@jar",
           "name": "More Culling",
           "type": "FabricMod",
-          "artifact": {
-            "size": 294320,
-            "url": "https://cdn.modrinth.com/data/51shyZVL/versions/t7vAlfgO/moreculling-fabric-26.3-1.9.0.jar",
-            "MD5": "44dd60956fe1f666b2c06f4c957f0b8e"
-          },
           "required": {
             "value": false
           }
@@ -566,11 +314,6 @@
           "id": "modrinth.mouse-tweaks:mouse-tweaks:26.3-2.31-fabric@jar",
           "name": "Mouse Tweaks",
           "type": "FabricMod",
-          "artifact": {
-            "size": 74569,
-            "url": "https://cdn.modrinth.com/data/aC3cM3Vq/versions/LeMuMhLv/MouseTweaks-fabric-mc26.3-2.31.jar",
-            "MD5": "1ca140350930efc65fa6e8bd8177a16f"
-          },
           "required": {
             "value": false
           }
@@ -579,11 +322,6 @@
           "id": "modrinth.not-enough-animations:not-enough-animations:1.12.6@jar",
           "name": "Not Enough Animations",
           "type": "FabricMod",
-          "artifact": {
-            "size": 1863579,
-            "url": "https://cdn.modrinth.com/data/MPCX6s5C/versions/EhSk2OTD/notenoughanimations-fabric-1.12.6-mc26.3.jar",
-            "MD5": "350a28345413e5c20ce611d0406b6436"
-          },
           "required": {
             "value": false
           }
@@ -592,11 +330,6 @@
           "id": "modrinth.nvidium:nvidium:0.4.4-beta8-26.3@jar",
           "name": "Nvidium",
           "type": "FabricMod",
-          "artifact": {
-            "size": 170755,
-            "url": "https://cdn.modrinth.com/data/SfMw2IZN/versions/acRsteF6/nvidium-0.4.4-beta8-26.3.jar",
-            "MD5": "ac681a81f757c530b7da6e1c844c337a"
-          },
           "required": {
             "value": false
           }
@@ -605,11 +338,6 @@
           "id": "modrinth.optigui:optigui:2.3.0-beta.10+26.3@jar",
           "name": "OptiGUI",
           "type": "FabricMod",
-          "artifact": {
-            "size": 610432,
-            "url": "https://cdn.modrinth.com/data/JuksLGBQ/versions/wcSV1VD1/optigui-2.3.0-beta.10%2B26.3.jar",
-            "MD5": "8032449d88f49af18c460e55df19ebcd"
-          },
           "required": {
             "value": false
           }
@@ -618,11 +346,6 @@
           "id": "modrinth.overlaylib:overlaylib:0.12.1+26.3@jar",
           "name": "OverlayLib",
           "type": "FabricMod",
-          "artifact": {
-            "size": 152032,
-            "url": "https://cdn.modrinth.com/data/M1B8mLoH/versions/iSTcauwL/overlaylib-0.12.1%2B26.3.jar",
-            "MD5": "5ad610014c4b16666773ac1f7c82cbe1"
-          },
           "required": {
             "value": false
           }
@@ -631,11 +354,6 @@
           "id": "modrinth.ping-view:ping-view:1.7@jar",
           "name": "Ping View",
           "type": "FabricMod",
-          "artifact": {
-            "size": 16889,
-            "url": "https://cdn.modrinth.com/data/gvl7lVcV/versions/EQmOBAxV/pingview-fabric-1.7.jar",
-            "MD5": "045ba72aa97ca98af446677c9a117668"
-          },
           "required": {
             "value": false
           }
@@ -644,11 +362,6 @@
           "id": "modrinth.polytone:polytone:26.3-6.8.6-alpha@jar",
           "name": "Polytone",
           "type": "FabricMod",
-          "artifact": {
-            "size": 1681327,
-            "url": "https://cdn.modrinth.com/data/3qAYkBMB/versions/qM0zPlR5/polytone-26.3-6.8.6-fabric.jar",
-            "MD5": "cb5445cba075b1344d3503baef31e21a"
-          },
           "required": {
             "value": false
           }
@@ -657,11 +370,6 @@
           "id": "modrinth.puzzle:puzzle:2.3.1+26.3-fabric@jar",
           "name": "Puzzle",
           "type": "FabricMod",
-          "artifact": {
-            "size": 97291,
-            "url": "https://cdn.modrinth.com/data/3IuO68q1/versions/zLgrUpvu/puzzle-fabric-2.3.1%2B26.3.jar",
-            "MD5": "2b860d1b0f82027301ed08d878d00a97"
-          },
           "required": {
             "value": false
           }
@@ -670,11 +378,6 @@
           "id": "modrinth.reeses-sodium-options:reeses-sodium-options:mc26.3-2.2.5+fabric@jar",
           "name": "Reese's Sodium Options",
           "type": "FabricMod",
-          "artifact": {
-            "size": 258082,
-            "url": "https://cdn.modrinth.com/data/Bh37bMuy/versions/EfchygKx/reeses-sodium-options-fabric-2.2.5%2Bmc26.3.jar",
-            "MD5": "0cff517075a0499c6b9780d7eafd28a5"
-          },
           "required": {
             "value": false
           }
@@ -683,11 +386,6 @@
           "id": "modrinth.renice-shot:renice-shot:1.2.1+mc26.3@jar",
           "name": "Renice Shot",
           "type": "FabricMod",
-          "artifact": {
-            "size": 51804,
-            "url": "https://cdn.modrinth.com/data/ZDCwiIc3/versions/cqRSJ7PC/renice-shot-1.2.1%2Bmc26.3.jar",
-            "MD5": "d4f200902b71a17f954743ceaffd5f7a"
-          },
           "required": {
             "value": false
           }
@@ -696,11 +394,6 @@
           "id": "modrinth.rrls:rrls:5.2.8+mc26.3@jar",
           "name": "Remove Reloading Screen",
           "type": "FabricMod",
-          "artifact": {
-            "size": 117764,
-            "url": "https://cdn.modrinth.com/data/ZP7xHXtw/versions/CAVJGGfj/rrls-5.2.8%2Bmc.26.3.jar",
-            "MD5": "713978b6026c2e31772ba862eb3447c1"
-          },
           "required": {
             "value": false
           }
@@ -709,11 +402,6 @@
           "id": "modrinth.scribble:scribble:2.1.0+mc26.3@jar",
           "name": "Scribble",
           "type": "FabricMod",
-          "artifact": {
-            "size": 318486,
-            "url": "https://cdn.modrinth.com/data/yXAvIk0x/versions/aXAUZoEb/scribble-2.1.0%2Bmc26.3.jar",
-            "MD5": "2c2982ca0b14fc63b230b399b4e20a6f"
-          },
           "required": {
             "value": false
           }
@@ -722,11 +410,6 @@
           "id": "modrinth.searchables:searchables:1.0.3@jar",
           "name": "Searchables",
           "type": "FabricMod",
-          "artifact": {
-            "size": 79857,
-            "url": "https://cdn.modrinth.com/data/fuuu3xnx/versions/wV79bLRS/Searchables-fabric-26.3-1.0.3.jar",
-            "MD5": "1b2165b0c68536e226ffeffff1f5e930"
-          },
           "required": {
             "value": false
           }
@@ -735,11 +418,6 @@
           "id": "modrinth.skyboxify:skyboxify:3.4@jar",
           "name": "Skyboxify",
           "type": "FabricMod",
-          "artifact": {
-            "size": 306236,
-            "url": "https://cdn.modrinth.com/data/DWuwk8aA/versions/LSewIGOo/skyboxify-3.4%2B26.3-fabric.jar",
-            "MD5": "ed82dc780441b011be675b0659494d75"
-          },
           "required": {
             "value": false
           }
@@ -748,11 +426,6 @@
           "id": "modrinth.sodium-extra:sodium-extra:mc26.3-0.9.5+fabric@jar",
           "name": "Sodium Extra",
           "type": "FabricMod",
-          "artifact": {
-            "size": 481973,
-            "url": "https://cdn.modrinth.com/data/PtjYWJkn/versions/fs5l9Q1U/sodium-extra-fabric-0.9.5%2Bmc26.3.jar",
-            "MD5": "9f78ce0d3d203c5504854df62ed4da15"
-          },
           "required": {
             "value": false
           }
@@ -761,11 +434,6 @@
           "id": "modrinth.sodium-shadowy-path-blocks:sodium-shadowy-path-blocks:8.0.0-fabric@jar",
           "name": "Sodium Shadowy Path Blocks (SSPB)",
           "type": "FabricMod",
-          "artifact": {
-            "size": 70232,
-            "url": "https://cdn.modrinth.com/data/EIa1eiMm/versions/gobiZrtK/sodium-shadowy-path-blocks-fabric-8.0.0.jar",
-            "MD5": "1493d6a2d91803363820ac16758c64cb"
-          },
           "required": {
             "value": false
           }
@@ -774,11 +442,6 @@
           "id": "modrinth.sodium:sodium:mc26.3-0.9.2-fabric@jar",
           "name": "Sodium",
           "type": "FabricMod",
-          "artifact": {
-            "size": 1908068,
-            "url": "https://cdn.modrinth.com/data/AANobbMI/versions/bAZQdGpg/sodium-fabric-0.9.2%2Bmc26.3.jar",
-            "MD5": "cdb88a33f405f700021f24274e2ab852"
-          },
           "required": {
             "value": false
           }
@@ -787,11 +450,6 @@
           "id": "modrinth.status-effect-bars:status-effect-bars:1.0.12@jar",
           "name": "Status Effect Bars",
           "type": "FabricMod",
-          "artifact": {
-            "size": 44942,
-            "url": "https://cdn.modrinth.com/data/x02cBj9Y/versions/aAXJqboy/status-effect-bars-1.0.12.jar",
-            "MD5": "2704d24a6d9d3bd38c4fe77d5fe88126"
-          },
           "required": {
             "value": false
           }
@@ -800,11 +458,6 @@
           "id": "modrinth.voxy:voxy:0.2.20-beta@jar",
           "name": "voxy",
           "type": "FabricMod",
-          "artifact": {
-            "size": 12668812,
-            "url": "https://cdn.modrinth.com/data/fxxUqruK/versions/iIrM8ZKQ/voxy-0.2.20-beta.jar",
-            "MD5": "67fb62bcf3ef1bc717e911d638ade1f7"
-          },
           "required": {
             "value": false
           }
@@ -813,11 +466,6 @@
           "id": "modrinth.zoomify:zoomify:2.17.0+mc26.3@jar",
           "name": "Zoomify (Zoom)",
           "type": "FabricMod",
-          "artifact": {
-            "size": 579146,
-            "url": "https://cdn.modrinth.com/data/w7ThoJFB/versions/RUBpNu00/zoomify-2.17.0%2Bmc26.3-universal.jar",
-            "MD5": "9c8d58390c4534599e94bf755f5866fd"
-          },
           "required": {
             "value": false
           }
@@ -825,382 +473,197 @@
         {
           "id": "modrinth.appleskin:appleskin:3.0.10+mc26.3@jar",
           "name": "AppleSkin",
-          "type": "FabricMod",
-          "artifact": {
-            "size": 180194,
-            "url": "https://cdn.modrinth.com/data/EsAfCjCV/versions/PHjDtQay/appleskin-fabric-mc26.3-3.0.10.jar",
-            "MD5": "8e1c81bffa2830438600f52d15e251ed"
-          }
+          "type": "FabricMod"
         },
         {
           "id": "modrinth.armor-poser:armor-poser:16.0.2@jar",
           "name": "Armor Poser",
-          "type": "FabricMod",
-          "artifact": {
-            "size": 185175,
-            "url": "https://cdn.modrinth.com/data/PFwYNrHb/versions/FEbXiDhg/ArmorPoser-fabric-26.3-16.0.2.jar",
-            "MD5": "f54a9c6de22b79c1d5ff298228304eeb"
-          }
+          "type": "FabricMod"
         },
         {
           "id": "modrinth.axiom:axiom:6.1.3@jar",
           "name": "Axiom",
-          "type": "FabricMod",
-          "artifact": {
-            "size": 46790230,
-            "url": "https://cdn.modrinth.com/data/N6n5dqoA/versions/CrfjL7cY/Axiom-6.1.3-for-MC26.3.jar",
-            "MD5": "9d11cda27322b091f2956f83894ff19d"
-          }
+          "type": "FabricMod"
         },
         {
           "id": "modrinth.cloth-config:cloth-config:26.3.159+fabric@jar",
           "name": "Cloth Config API",
-          "type": "FabricMod",
-          "artifact": {
-            "size": 1135009,
-            "url": "https://cdn.modrinth.com/data/9s6osm5g/versions/fg2uyxOW/cloth-config-fabric-26.3.159.jar",
-            "MD5": "ad876761ca3b7ace3b026bc901dd493e"
-          }
+          "type": "FabricMod"
         },
         {
           "id": "modrinth.collective:collective:26.3.0-8.67-fabric+forge+neo@jar",
           "name": "Collective",
-          "type": "FabricMod",
-          "artifact": {
-            "size": 1336097,
-            "url": "https://cdn.modrinth.com/data/e0M1UDsY/versions/VtGXRWjj/collective-26.3.0-8.67.jar",
-            "MD5": "d32c346bf67a2027c0b6c4baa734d1bf"
-          }
+          "type": "FabricMod"
         },
         {
           "id": "modrinth.configmanager:configmanager:1.1.3@jar",
           "name": "Config Manager",
-          "type": "FabricMod",
-          "artifact": {
-            "size": 88871,
-            "url": "https://cdn.modrinth.com/data/jlNms3Jp/versions/W4C08wBC/ConfigManager-fabric-26.1_26.2-1.1.3.jar",
-            "MD5": "5862ad81db0908b8fb10d1d6b430648a"
-          }
+          "type": "FabricMod"
         },
         {
           "id": "modrinth.controlify:controlify:3.5.3+mc26.3@jar",
           "name": "Controlify (Controller support)",
-          "type": "FabricMod",
-          "artifact": {
-            "size": 6410187,
-            "url": "https://cdn.modrinth.com/data/DOUdJVEm/versions/fo76vL20/controlify-3.5.3%2Bmc26.3-universal.jar",
-            "MD5": "d154a0a385a5c2468881cd2e3b3862f2"
-          }
+          "type": "FabricMod"
         },
         {
           "id": "modrinth.debugify:debugify:26.3.0.0@jar",
           "name": "Debugify",
-          "type": "FabricMod",
-          "artifact": {
-            "size": 355344,
-            "url": "https://cdn.modrinth.com/data/QwxR6Gcd/versions/FMaS2nZn/debugify-26.3.0.0.jar",
-            "MD5": "9d98eb24230affde9e4a82f030519681"
-          }
+          "type": "FabricMod"
         },
         {
           "id": "modrinth.e4mc:e4mc:6.2.3-fabric-modern@jar",
           "name": "e4mc",
-          "type": "FabricMod",
-          "artifact": {
-            "size": 663905,
-            "url": "https://cdn.modrinth.com/data/qANg5Jrr/versions/RNDvrMAd/e4mc-fabric-6.2.3-modern.jar",
-            "MD5": "fb0196432e5924f0474b43f6f0bcf79e"
-          }
+          "type": "FabricMod"
         },
         {
           "id": "modrinth.fabric-api:fabric-api:0.167.0+26.3@jar",
           "name": "Fabric API",
-          "type": "FabricMod",
-          "artifact": {
-            "size": 1849354,
-            "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/lPHkrIVF/fabric-api-0.167.0%2B26.3.jar",
-            "MD5": "5e73c7869ab43b0b96ec055f0702972e"
-          }
+          "type": "FabricMod"
         },
         {
           "id": "modrinth.fabric-language-kotlin:fabric-language-kotlin:1.14.2+kotlin.2.4.21@jar",
           "name": "Fabric Language Kotlin",
-          "type": "FabricMod",
-          "artifact": {
-            "size": 8142878,
-            "url": "https://cdn.modrinth.com/data/Ha28R6CL/versions/SKW1BTL3/fabric-language-kotlin-1.14.2%2Bkotlin.2.4.21.jar",
-            "MD5": "08b201c7d0e80ba7a3d77cca0b2d3d3f"
-          }
+          "type": "FabricMod"
         },
         {
           "id": "modrinth.ferrite-core:ferrite-core:9.0.0-fabric@jar",
           "name": "FerriteCore",
-          "type": "FabricMod",
-          "artifact": {
-            "size": 72677,
-            "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/d5ddUdiB/ferritecore-9.0.0-fabric.jar",
-            "MD5": "9d96f643cfd220b75f47c94ea56ebc2a"
-          }
+          "type": "FabricMod"
         },
         {
           "id": "modrinth.forge-config-api-port:forge-config-api-port:26.3.1@jar",
           "name": "Forge Config API Port",
-          "type": "FabricMod",
-          "artifact": {
-            "size": 609574,
-            "url": "https://cdn.modrinth.com/data/ohNO6lps/versions/JpKvrr9J/ForgeConfigAPIPort-v26.3.1-mc26.3.x-Fabric.jar",
-            "MD5": "a16f7b8b0f57d3f2fb2fb9d4adab070c"
-          }
+          "type": "FabricMod"
         },
         {
           "id": "modrinth.iceberg:iceberg:1.4.3.1@jar",
           "name": "Iceberg",
-          "type": "FabricMod",
-          "artifact": {
-            "size": 361211,
-            "url": "https://cdn.modrinth.com/data/5faXoLqX/versions/zhVGUJyW/Iceberg-26.3-fabric-1.4.3.1.jar",
-            "MD5": "0ff275882306542064c7010b2984912e"
-          }
+          "type": "FabricMod"
         },
         {
           "id": "modrinth.itemswapper:itemswapper:1.0.0-beta.3-26.3@jar",
           "name": "ItemSwapper",
-          "type": "FabricMod",
-          "artifact": {
-            "size": 2225541,
-            "url": "https://cdn.modrinth.com/data/RPOSBQgq/versions/xuDEChlT/itemswapper-fabric-1.0.0-beta.3-mc26.3.jar",
-            "MD5": "fe603f8a4c956d4948996dbce196ab7c"
-          }
+          "type": "FabricMod"
         },
         {
           "id": "modrinth.jade:jade:26.3.5+fabric@jar",
           "name": "Jade 🔍",
-          "type": "FabricMod",
-          "artifact": {
-            "size": 1092685,
-            "url": "https://cdn.modrinth.com/data/nvQzSEkH/versions/71CTWqdE/Jade-mc26.3-Fabric-26.3.5.jar",
-            "MD5": "e446d8a9e2fd40d3bd0b88c1a9c7dc05"
-          }
+          "type": "FabricMod"
         },
         {
           "id": "modrinth.jamlib:jamlib:2.3.1+26.3.x@jar",
           "name": "JamLib",
-          "type": "FabricMod",
-          "artifact": {
-            "size": 265050,
-            "url": "https://cdn.modrinth.com/data/IYY9Siz8/versions/EbhilCj8/jamlib-fabric-2.3.1%2B26.3.x.jar",
-            "MD5": "667132e937fb3d1a989a2f0f884039c0"
-          }
+          "type": "FabricMod"
         },
         {
           "id": "modrinth.jei:jei:31.17.0.94@jar",
           "name": "Just Enough Items (JEI)",
-          "type": "FabricMod",
-          "artifact": {
-            "size": 4773710,
-            "url": "https://cdn.modrinth.com/data/u6dRKJwZ/versions/BHDdN3A7/jei-26.3-fabric-31.17.0.94.jar",
-            "MD5": "05f4c4788c8d1b78be24db2499680fcc"
-          }
+          "type": "FabricMod"
         },
         {
           "id": "modrinth.lithium:lithium:mc26.3-0.26.2-fabric@jar",
           "name": "Lithium",
-          "type": "FabricMod",
-          "artifact": {
-            "size": 914543,
-            "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/xS0Q8LSi/lithium-fabric-0.26.2%2Bmc26.3.jar",
-            "MD5": "4bb4ada83b50bb026550b20aabcad32c"
-          }
+          "type": "FabricMod"
         },
         {
           "id": "modrinth.mezzconfig:mezzconfig:0.6.9@jar",
           "name": "MezzConfig",
-          "type": "FabricMod",
-          "artifact": {
-            "size": 388658,
-            "url": "https://cdn.modrinth.com/data/7tEfOcA7/versions/7KlSXRjC/mezz_config-26.3-fabric-0.6.9.jar",
-            "MD5": "b6be4865210982411fb77b79a30e32dd"
-          }
+          "type": "FabricMod"
         },
         {
           "id": "modrinth.mixintrace-reborn:mixintrace-reborn:1.0-26.1@jar",
           "name": "MixinTrace Reborn",
-          "type": "FabricMod",
-          "artifact": {
-            "size": 7167,
-            "url": "https://cdn.modrinth.com/data/Ok6FyXJ9/versions/j3SeQVjR/mixintrace-1.0-26.1-universal.jar",
-            "MD5": "de87dd33ae556863cce8c6f815133bf9"
-          }
+          "type": "FabricMod"
         },
         {
           "id": "modrinth.modernfix-mvus:modernfix-mvus:5.27.20-build.2@jar",
           "name": "ModernFix-mVUS",
-          "type": "FabricMod",
-          "artifact": {
-            "size": 1168784,
-            "url": "https://cdn.modrinth.com/data/TjSm1wrD/versions/pa9cAfYg/modernfix-5.27.20-build.2.jar",
-            "MD5": "be050737ccdbee7e458bb02b46b7940b"
-          }
+          "type": "FabricMod"
         },
         {
           "id": "modrinth.packet-fixer:packet-fixer:3.3.6@jar",
           "name": "Packet Fixer",
-          "type": "FabricMod",
-          "artifact": {
-            "size": 32477,
-            "url": "https://cdn.modrinth.com/data/c7m1mi73/versions/dTKbGYbb/PacketFixer-fabric-3.3.6.jar",
-            "MD5": "b15fd6703384c58c19d30624923460a5"
-          }
+          "type": "FabricMod"
         },
         {
           "id": "modrinth.placeholder-api:placeholder-api:3.2.0+26.3@jar",
           "name": "Text Placeholder API",
-          "type": "FabricMod",
-          "artifact": {
-            "size": 254959,
-            "url": "https://cdn.modrinth.com/data/eXts2L7r/versions/lXytLqWj/placeholder-api-3.2.0%2B26.3.jar",
-            "MD5": "ca2d9a353e202ce5c11177fb4a7668b1"
-          }
+          "type": "FabricMod"
         },
         {
           "id": "modrinth.polymorph_plus:polymorph_plus:1.4.2+26.3.0-fabric@jar",
           "name": "Polymorph+",
-          "type": "FabricMod",
-          "artifact": {
-            "size": 365221,
-            "url": "https://cdn.modrinth.com/data/3uT4J18I/versions/XfTi6eDO/polymorph_plus-fabric-1.4.2%2B26.3.0.jar",
-            "MD5": "14705d6b7e4027c92f9b056b27e89b75"
-          }
+          "type": "FabricMod"
         },
         {
           "id": "modrinth.puzzles-lib:puzzles-lib:26.3.19@jar",
           "name": "Puzzles Lib",
-          "type": "FabricMod",
-          "artifact": {
-            "size": 1097860,
-            "url": "https://cdn.modrinth.com/data/QAGBst4M/versions/DD11hxwX/puzzleslib-v26.3.19-mc26.3.x%2Bfabric.jar",
-            "MD5": "e6954614f9cb29982c961368f44f572d"
-          }
+          "type": "FabricMod"
         },
         {
           "id": "modrinth.quick-pack:quick-pack:fabric-1.5.1+26.3@jar",
           "name": "quick pack",
-          "type": "FabricMod",
-          "artifact": {
-            "size": 22375,
-            "url": "https://cdn.modrinth.com/data/pSISfJ4O/versions/6LPWDWD1/quick-pack-fabric-1.5.1%2B26.3.jar",
-            "MD5": "79410d1d1d6a58b8c527ff19e7ba45fc"
-          }
+          "type": "FabricMod"
         },
         {
           "id": "modrinth.rightclickharvest:rightclickharvest:4.6.2+26.3.x@jar",
           "name": "RightClickHarvest",
-          "type": "FabricMod",
-          "artifact": {
-            "size": 280022,
-            "url": "https://cdn.modrinth.com/data/Cnejf5xM/versions/MTui9kST/rightclickharvest-fabric-4.6.2%2B26.3.x.jar",
-            "MD5": "ba7ea405919ba74117f291e4a5661e62"
-          }
+          "type": "FabricMod"
         },
         {
           "id": "modrinth.room-for-two:room-for-two:0.3.1@jar",
           "name": "Room For Two",
-          "type": "FabricMod",
-          "artifact": {
-            "size": 63992,
-            "url": "https://cdn.modrinth.com/data/YZlvzIFq/versions/YWsnsbTY/roomfortwo-fabric-26.3-0.3.1.jar",
-            "MD5": "daa84a34a82da17d9a2d536a6f390107"
-          }
+          "type": "FabricMod"
         },
         {
           "id": "modrinth.shulker-box-labels:shulker-box-labels:3.5.0+26.3-fabric@jar",
           "name": "Shulker Box Labels",
-          "type": "FabricMod",
-          "artifact": {
-            "size": 180905,
-            "url": "https://cdn.modrinth.com/data/a4byiEVJ/versions/c7Kdq3k9/shulker-box-labels-3.5.0%2B26.3-fabric.jar",
-            "MD5": "8cb9576fc026adc4d699adc31c4a9a9e"
-          }
+          "type": "FabricMod"
         },
         {
           "id": "modrinth.shulkerboxtooltip:shulkerboxtooltip:5.4.3+26.3-fabric@jar",
           "name": "Shulker Box Tooltip",
-          "type": "FabricMod",
-          "artifact": {
-            "size": 424841,
-            "url": "https://cdn.modrinth.com/data/2M01OLQq/versions/60krd8u8/shulkerboxtooltip-fabric-5.4.3%2B26.3.jar",
-            "MD5": "4297059dbad31a4af12a0cec15e8012e"
-          }
+          "type": "FabricMod"
         },
         {
           "id": "modrinth.simple-voice-chat:simple-voice-chat:fabric-2.6.26+26.3@jar",
           "name": "Simple Voice Chat",
-          "type": "FabricMod",
-          "artifact": {
-            "size": 5611062,
-            "url": "https://cdn.modrinth.com/data/9eGKb6K1/versions/cZm965sW/voicechat-fabric-2.6.26%2B26.3.jar",
-            "MD5": "5f56f1d120ce85baba515ef334942ccc"
-          }
+          "type": "FabricMod"
         },
         {
           "id": "modrinth.syncmatica:syncmatica:0.3.20@jar",
           "name": "Syncmatica",
-          "type": "FabricMod",
-          "artifact": {
-            "size": 633198,
-            "url": "https://cdn.modrinth.com/data/bfneejKo/versions/uT7TJ2Wp/syncmatica-fabric-26.3-0.3.20.jar",
-            "MD5": "91b86f5208da31cea9ae088bf27b51f7"
-          }
+          "type": "FabricMod"
         },
         {
           "id": "modrinth.trade-cycling:trade-cycling:fabric-1.0.23+26.3@jar",
           "name": "Trade Cycling",
-          "type": "FabricMod",
-          "artifact": {
-            "size": 554933,
-            "url": "https://cdn.modrinth.com/data/qpPoAL6m/versions/FKbMeHEw/trade-cycling-fabric-1.0.23%2B26.3.jar",
-            "MD5": "65d6dba0f2dee182bcdc82423f63dc0c"
-          }
+          "type": "FabricMod"
         },
         {
           "id": "modrinth.visual-workbench:visual-workbench:26.3.0@jar",
           "name": "Visual Workbench",
-          "type": "FabricMod",
-          "artifact": {
-            "size": 64535,
-            "url": "https://cdn.modrinth.com/data/kfqD1JRw/versions/rcsB2H1O/visualworkbench-v26.3.0-mc26.3.x%2Bfabric.jar",
-            "MD5": "39e9873941b0d51d01080484c42d6581"
-          }
+          "type": "FabricMod"
         },
         {
           "id": "modrinth.worldedit:worldedit:7.4.6@jar",
           "name": "WorldEdit",
-          "type": "FabricMod",
-          "artifact": {
-            "size": 5166790,
-            "url": "https://cdn.modrinth.com/data/1u6JkXh5/versions/ByRNkO83/worldedit-mod-7.4.6.jar",
-            "MD5": "921a0707dec76d416fdd94a8410966d8"
-          }
+          "type": "FabricMod"
         },
         {
           "id": "modrinth.xaeros-world-map:xaeros-world-map:fabric-26.3-1.47.2@jar",
           "name": "Xaero's World Map",
-          "type": "FabricMod",
-          "artifact": {
-            "size": 1488669,
-            "url": "https://cdn.modrinth.com/data/NcUtCpym/versions/VM8lNSSM/xaeroworldmap-fabric-26.3-1.47.2.jar",
-            "MD5": "120b8b838218b23c31e468cf16b3ea88"
-          }
+          "type": "FabricMod"
         },
         {
           "id": "modrinth.yacl:yacl:3.9.7+26.3-fabric@jar",
           "name": "YetAnotherConfigLib (YACL)",
-          "type": "FabricMod",
-          "artifact": {
-            "size": 1125377,
-            "url": "https://cdn.modrinth.com/data/1eAoo2KR/versions/s9SjoFu1/yet_another_config_lib_v3-3.9.7%2B26.3-fabric.jar",
-            "MD5": "967207b5cf360d9481fb318abacfe8eb"
-          }
+          "type": "FabricMod"
+        },
+        {
+          "id": "github.Redllamaaa:reds_woods:v1.6.78-3019fe9@jar",
+          "name": "Red's Woods",
+          "type": "FabricMod"
         }
       ]
     }
