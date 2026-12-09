@@ -777,7 +777,7 @@ function modsToHtml(nodes, submodules) {
                             </div>
                         </div>
                         <label class="toggleSwitch" ${m.required ? "reqmod" : ""}>
-                            <input type="checkbox" ${m.required ? "" : `formod="${esc(m.id)}"`} ${m.fps ? "data-fps" : ""} ${m.enabled ? "checked" : ""}>
+                            <input type="checkbox" ${m.required ? "disabled" : `formod="${esc(m.id)}"`} ${m.fps ? "data-fps" : ""} ${m.enabled ? "checked" : ""}>
                             <span class="toggleSwitchSlider"></span>
                         </label>
                     </div>
@@ -857,8 +857,9 @@ function updateModCounts() {
     const boxes = document.querySelectorAll(`#${id} [formod]`);
     document.querySelector(`#${id} .settingsModsCount`).textContent =
       Lang.queryJS("settings.mods.count", {
-        enabled: Array.from(boxes).filter((b) => b.checked).length,
-        total: boxes.length,
+        // placeholders must be strings: the Rust side rejects numbers
+        enabled: String(Array.from(boxes).filter((b) => b.checked).length),
+        total: String(boxes.length),
       });
   }
 }
@@ -880,6 +881,16 @@ function filterMods() {
 }
 
 document.getElementById("settingsModsSearch").oninput = filterMods;
+
+// Optional / Required / Drop-ins & Shaders switch; CSS shows the matching sections.
+for (const tab of document.querySelectorAll("#settingsModsSwitch [data-pane]")) {
+  tab.onclick = () => {
+    settingsModsContainer.setAttribute("pane", tab.dataset.pane);
+    for (const t of document.querySelectorAll("#settingsModsSwitch [data-pane]")) {
+      t.setAttribute("aria-selected", t === tab);
+    }
+  };
+}
 
 // Enable all / Disable all: applies to the visible mods in that section.
 settingsModsContainer.addEventListener("click", (e) => {

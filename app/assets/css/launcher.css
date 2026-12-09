@@ -1179,6 +1179,83 @@ input:checked + .toggleSwitchSlider:before {
   margin-bottom: 10px;
 }
 
+/* Switch between the Optional, Required and Drop-ins & Shaders sections. */
+#settingsModsSwitch {
+  display: flex;
+  width: 75%;
+  gap: 4px;
+  margin-bottom: 15px;
+}
+#settingsModsSwitch button {
+  flex: 1;
+  padding: 8px 0px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(126, 126, 126, 0.57);
+  border-radius: 3px;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  outline: none;
+  transition: 0.25s ease;
+}
+#settingsModsSwitch button:hover,
+#settingsModsSwitch button:focus-visible {
+  color: white;
+}
+#settingsModsSwitch button[aria-selected="true"] {
+  color: white;
+  background: rgba(54, 54, 54, 0.5);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+/* Only the sections of the selected switch tab are shown. */
+#settingsModsContainer[pane="opt"] > :not([data-pane="opt"]),
+#settingsModsContainer[pane="req"] > :not([data-pane="req"]),
+#settingsModsContainer[pane="other"] > :not([data-pane="other"]) {
+  display: none;
+}
+
+/* Keyboard: the toggles are visually hidden but stay focusable (display: none would skip them). */
+#settingsTabMods .toggleSwitch input {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+#settingsTabMods .toggleSwitch input:disabled {
+  cursor: default;
+}
+#settingsTabMods .toggleSwitch input:focus-visible + .toggleSwitchSlider,
+#settingsModsSwitch button:focus-visible,
+#settingsTabMods .settingsModsBulk:focus-visible,
+#settingsTabMods .settingsDropinRemoveButton:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.8);
+  outline-offset: 2px;
+}
+
+/* Fade a section in when the switch brings it into view. */
+@keyframes modsPaneIn {
+  from {
+    opacity: 0;
+  }
+}
+#settingsModsContainer > [data-pane] {
+  animation: modsPaneIn 0.2s ease;
+}
+
+/* No motion for people who ask for less of it. */
+@media (prefers-reduced-motion: reduce) {
+  #settingsTabMods,
+  #settingsTabMods *,
+  #settingsTabMods *::before,
+  #settingsTabMods *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
 /* Search box above the mod lists. */
 #settingsModsSearch {
   width: 75%;

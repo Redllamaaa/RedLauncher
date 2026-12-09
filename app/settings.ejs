@@ -125,27 +125,32 @@
                 </div>
             </div>
             <input id="settingsModsSearch" type="search" placeholder="<%- lang('settings.searchMods') %>" autocomplete="off">
-            <div id="settingsModsContainer">
-                <div id="settingsReqModsContainer">
+            <div id="settingsModsSwitch" role="tablist">
+                <button role="tab" data-pane="opt" aria-selected="true"><%- lang('settings.optionalMods') %></button>
+                <button role="tab" data-pane="req" aria-selected="false"><%- lang('settings.requiredMods') %></button>
+                <button role="tab" data-pane="other" aria-selected="false"><%- lang('settings.modsPaneOther') %></button>
+            </div>
+            <div id="settingsModsContainer" pane="opt">
+                <div id="settingsReqModsContainer" data-pane="req">
                     <div class="settingsModsHeader"><%- lang('settings.requiredMods') %></div>
                     <div id="settingsReqModsContent">
 
                     </div>
                 </div>
-                <div id="settingsOptModsContainer">
+                <div id="settingsOptModsContainer" data-pane="opt">
                     <div class="settingsModsHeader"><span><%- lang('settings.optionalMods') %></span><span class="settingsModsActions"><span class="settingsModsCount"></span><button class="settingsModsBulk" data-bulk="on"><%- lang('settings.enableAll') %></button><button class="settingsModsBulk" data-bulk="off"><%- lang('settings.disableAll') %></button></span></div>
                     <div id="settingsOptModsContent">
                         
                     </div>
                 </div>
-                <div id="settingsDropinModsContainer">
+                <div id="settingsDropinModsContainer" data-pane="other">
                     <div class="settingsModsHeader"><span><%- lang('settings.dropinMods') %></span><span class="settingsModsActions"><span class="settingsModsCount"></span><button class="settingsModsBulk" data-bulk="on"><%- lang('settings.enableAll') %></button><button class="settingsModsBulk" data-bulk="off"><%- lang('settings.disableAll') %></button></span></div>
                     <button id="settingsDropinFileSystemButton"><%- lang('settings.addMods') %> <span id="settingsDropinRefreshNote"><%- lang('settings.dropinRefreshNote') %></span></button>
                     <div id="settingsDropinModsContent">
                         
                     </div>
                 </div>
-                <div id="settingsShadersContainer">
+                <div id="settingsShadersContainer" data-pane="other">
                     <div class="settingsModsHeader"><%- lang('settings.shaderpacks') %></div>
                     <div id="settingsShaderpackDesc"><%- lang('settings.shaderpackDesc') %></div>
                     <div id="settingsShaderpackWrapper">
