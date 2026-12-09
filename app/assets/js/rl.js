@@ -87,6 +87,8 @@
     scanForShaderpacks: (...a) => dropin.scanForShaderpacks(...a),
     getEnabledShaderpack: (...a) => dropin.getEnabledShaderpack(...a),
     setEnabledShaderpack: (...a) => dropin.setEnabledShaderpack(...a),
+    scanForResourcepacks: (...a) => dropin.scanForResourcepacks(...a),
+    importFrom: (...a) => dropin.importFrom(...a),
     addShaderpacks: (files, dir) => dropin.addShaderpacks(Array.from(files, (f) => ({ name: f.name, path: f.path })), dir),
   };
 

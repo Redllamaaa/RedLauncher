@@ -9,6 +9,7 @@
                     <button class="settingsNavItem" rSc="settingsTabAccount" id="settingsNavAccount" selected><%- lang('settings.navAccount') %></button>
                     <button class="settingsNavItem" rSc="settingsTabMinecraft"><%- lang('settings.navMinecraft') %></button>
                     <button class="settingsNavItem" rSc="settingsTabMods"><%- lang('settings.navMods') %></button>
+                    <button class="settingsNavItem" rSc="settingsTabPacks"><%- lang('settings.navPacks') %></button>
                     <button class="settingsNavItem" rSc="settingsTabJava"><%- lang('settings.navJava') %></button>
                     <button class="settingsNavItem" rSc="settingsTabLauncher"><%- lang('settings.navLauncher') %></button>
                     <div class="settingsNavSpacer"></div>
@@ -150,7 +151,34 @@
                         
                     </div>
                 </div>
-                <div id="settingsShadersContainer" data-pane="other">
+            </div>
+        </div>
+        <div id="settingsTabPacks" class="settingsTab" style="display: none;">
+            <div class="settingsTabHeader">
+                <span class="settingsTabHeaderText"><%- lang('settings.tabPacksHeaderText') %></span>
+                <span class="settingsTabHeaderDesc"><%- lang('settings.tabPacksHeaderDesc') %></span>
+            </div>
+            <div class="settingsSelServContainer">
+                <div class="settingsSelServContent">
+
+                </div>
+                <div class="settingsSwitchServerContainer">
+                    <div class="settingsSwitchServerContent">
+                        <button class="settingsSwitchServerButton"><%- lang('settings.switchServerButton') %></button>
+                    </div>
+                </div>
+            </div>
+            <div id="settingsPacksContainer">
+                <div id="settingsImportContainer">
+                    <div class="settingsModsHeader"><%- lang('settings.importHeader') %></div>
+                    <button id="settingsImportButton"><%- lang('settings.importButton') %></button>
+                </div>
+                <div id="settingsResourcepacksContainer">
+                    <div class="settingsModsHeader"><%- lang('settings.resourcepacks') %></div>
+                    <button id="settingsResourcepackButton"><%- lang('settings.openResourcepacks') %></button>
+                    <div id="settingsResourcepackList"></div>
+                </div>
+                <div id="settingsShadersContainer">
                     <div class="settingsModsHeader"><%- lang('settings.shaderpacks') %></div>
                     <div id="settingsShaderpackDesc"><%- lang('settings.shaderpackDesc') %></div>
                     <div id="settingsShaderpackWrapper">

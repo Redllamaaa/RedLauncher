@@ -136,6 +136,19 @@ pub fn scan_for_shaderpacks(instance_dir: &str) -> R<Vec<Value>> {
     Ok(packs)
 }
 
+/// Resource packs are `.zip` files or unpacked folders in `resourcepacks/`.
+pub fn scan_for_resourcepacks(instance_dir: &str) -> R<Vec<Value>> {
+    let dir = path_join(instance_dir, "resourcepacks");
+    if !Path::new(&dir).exists() {
+        return Ok(Vec::new());
+    }
+    Ok(read_dir_sorted(&dir)?
+        .into_iter()
+        .filter(|n| n.ends_with(".zip") || Path::new(&path_join(&dir, n)).is_dir())
+        .map(|n| json!({ "name": n.strip_suffix(".zip").unwrap_or(&n) }))
+        .collect())
+}
+
 pub fn get_enabled_shaderpack(instance_dir: &str) -> R<String> {
     validate_dir(instance_dir)?;
     let options = path_join(instance_dir, SHADER_CONFIG);
@@ -218,6 +231,50 @@ pub fn add_shaderpacks(files: &[Value], instance_dir: &str) -> R<()> {
     Ok(())
 }
 
+/// Recursive copy that never overwrites and skips symlinks. Returns false if `dest` already existed.
+fn copy_tree(src: &Path, dest: &Path) -> R<bool> {
+    if dest.exists() {
+        return Ok(false);
+    }
+    if src.is_dir() {
+        fs::create_dir_all(dest).map_err(io)?;
+        for e in fs::read_dir(src).map_err(io)? {
+            let e = e.map_err(io)?;
+            if !e.file_type().map_err(io)?.is_symlink() {
+                copy_tree(&e.path(), &dest.join(e.file_name()))?;
+            }
+        }
+    } else {
+        fs::copy(src, dest).map_err(io)?;
+    }
+    Ok(true)
+}
+
+/// One-off import of resourcepacks / shaderpacks / saves from a `.minecraft` or Modrinth instance folder.
+pub fn import_from(src_dir: &str, instance_dir: &str, kinds: &[Value]) -> R<Value> {
+    let (mut copied, mut skipped) = (0, 0);
+    for k in kinds {
+        let k = k.as_str().ok_or("TypeError")?;
+        if !["resourcepacks", "shaderpacks", "saves"].contains(&k) {
+            return Err(format!("unknown import kind {k}"));
+        }
+        let from = Path::new(src_dir).join(k);
+        if !from.is_dir() {
+            continue;
+        }
+        let to = Path::new(instance_dir).join(k);
+        fs::create_dir_all(&to).map_err(io)?;
+        for e in fs::read_dir(&from).map_err(io)? {
+            let e = e.map_err(io)?;
+            if e.file_type().map_err(io)?.is_symlink() {
+                continue;
+            }
+            if copy_tree(&e.path(), &to.join(e.file_name()))? { copied += 1 } else { skipped += 1 }
+        }
+    }
+    Ok(json!({ "copied": copied, "skipped": skipped }))
+}
+
 /// Dispatch by the JS method name. `Ok(None)` is JS `undefined`.
 pub fn call(op: &str, a: &[Value]) -> R<Option<Value>> {
     let s = |i: usize| a.get(i).and_then(Value::as_str).ok_or_else(|| "TypeError".to_string());
@@ -230,9 +287,11 @@ pub fn call(op: &str, a: &[Value]) -> R<Option<Value>> {
         "toggleDropinMod" => toggle_dropin_mod(s(0)?, s(1)?, a.get(2).and_then(Value::as_bool).unwrap_or(false)).map(|_| None),
         "isDropinModEnabled" => Ok(Some(json!(is_dropin_mod_enabled(s(0)?)))),
         "scanForShaderpacks" => scan_for_shaderpacks(s(0)?).map(|v| Some(Value::Array(v))),
+        "scanForResourcepacks" => scan_for_resourcepacks(s(0)?).map(|v| Some(Value::Array(v))),
         "getEnabledShaderpack" => get_enabled_shaderpack(s(0)?).map(|v| Some(json!(v))),
         "setEnabledShaderpack" => set_enabled_shaderpack(s(0)?, s(1)?).map(|_| None),
         "addShaderpacks" => add_shaderpacks(&files(0)?, s(1)?).map(|_| None),
+        "importFrom" => import_from(s(0)?, s(1)?, &files(2)?).map(Some),
         other => Err(format!("unknown dropin op {other}")),
     }
 }

@@ -1064,18 +1064,14 @@ function saveDropinModConfiguration() {
   }
 }
 
-// Refresh the drop-in mods when F5 is pressed.
-// Only active on the mods tab.
+// Refresh the drop-in mods / shaderpacks when F5 is pressed on their tab.
 document.addEventListener("keydown", async (e) => {
-  if (
-    getCurrentView() === VIEWS.settings &&
-    selectedSettingsTab === "settingsTabMods"
-  ) {
-    if (e.key === "F5") {
-      await reloadDropinMods();
-      saveShaderpackSettings();
-      await resolveShaderpacksForUI();
-    }
+  if (getCurrentView() !== VIEWS.settings || e.key !== "F5") return;
+  if (selectedSettingsTab === "settingsTabMods") {
+    await reloadDropinMods();
+  } else if (selectedSettingsTab === "settingsTabPacks") {
+    saveShaderpackSettings();
+    await resolveShaderpacksForUI();
   }
 });
 
@@ -1111,6 +1107,19 @@ async function resolveShaderpacksForUI() {
   );
 
   setShadersOptions(CACHE_SHADERPACKS, CACHE_SELECTED_SHADERPACK);
+  resolveResourcepacksForUI();
+}
+
+function resolveResourcepacksForUI() {
+  const packs = DropinModUtil.scanForResourcepacks(CACHE_SETTINGS_INSTANCE_DIR);
+  document.getElementById("settingsResourcepackList").innerHTML = packs.length
+    ? packs.map((p) => `<div class="settingsResourcepack">${esc(p.name)}</div>`).join("")
+    : Lang.queryJS("settings.import.noResourcepacks");
+  document.getElementById("settingsResourcepackButton").onclick = () => {
+    const dir = path.join(CACHE_SETTINGS_INSTANCE_DIR, "resourcepacks");
+    DropinModUtil.validateDir(dir);
+    shell.openPath(dir);
+  };
 }
 
 function setShadersOptions(arr, selected) {
@@ -1178,6 +1187,31 @@ function bindShaderpackButton() {
     await resolveShaderpacksForUI();
   };
 }
+
+// One-off copy of resourcepacks / shaderpacks / saves from another instance folder.
+document.getElementById("settingsImportButton").onclick = async () => {
+  const res = await rl.dialog.showOpenDialog(rl.window, {
+    properties: ["openDirectory"],
+  });
+  if (res.canceled) return;
+  let title, msg;
+  try {
+    const r = DropinModUtil.importFrom(res.filePaths[0], CACHE_SETTINGS_INSTANCE_DIR, [
+      "resourcepacks",
+      "shaderpacks",
+      "saves",
+    ]);
+    title = Lang.queryJS("settings.import.title");
+    msg = Lang.queryJS("settings.import.message", r);
+    await resolveShaderpacksForUI();
+  } catch (err) {
+    title = Lang.queryJS("settings.import.failed");
+    msg = esc(String(err));
+  }
+  setOverlayContent(title, msg, Lang.queryJS("settings.dropinMods.okButton"));
+  setOverlayHandler(null);
+  toggleOverlay(true);
+};
 
 // Server status bar functions.
 

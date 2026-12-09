@@ -1168,7 +1168,8 @@ input:checked + .toggleSwitchSlider:before {
 * * */
 
 /* Main content container for the mod elements. */
-#settingsModsContainer {
+#settingsModsContainer,
+#settingsPacksContainer {
   width: 75%;
 }
 
@@ -1409,7 +1410,9 @@ input:checked + .toggleSwitchSlider:before {
 }
 
 /* Button to open the mods folder for drop-in mods. */
-#settingsDropinFileSystemButton {
+#settingsDropinFileSystemButton,
+#settingsImportButton,
+#settingsResourcepackButton {
   background: rgba(0, 0, 0, 0.25);
   border: 1px solid rgba(126, 126, 126, 0.57);
   border-radius: 3px;
@@ -1422,7 +1425,11 @@ input:checked + .toggleSwitchSlider:before {
   transition: 0.25s ease;
   margin-bottom: 10px;
 }
+#settingsImportButton:hover,
+#settingsResourcepackButton:hover,
+#settingsResourcepackButton:focus,
 #settingsDropinFileSystemButton:hover,
+#settingsImportButton:focus,
 #settingsDropinFileSystemButton:focus,
 #settingsDropinFileSystemButton[drag] {
   background: rgba(54, 54, 54, 0.25);
@@ -3634,4 +3641,12 @@ input:checked + .toggleSwitchSlider:before {
 /* Class which is applied when the spinner image is spinning. */
 .rotating {
   animation: rotating 10s linear infinite;
+}
+
+#settingsResourcepackList {
+  padding: 0 10px 10px;
+  font-size: 14px;
+}
+.settingsResourcepack {
+  padding: 3px 0;
 }
