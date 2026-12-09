@@ -1,6 +1,5 @@
 //! Port of helios-core's `MojangUtils` (`common/util/MojangUtils.js`). The JS reads
 //! `process.platform`; here the platform (Node naming: darwin, win32, linux) is a parameter.
-//! Checked against the Node original in `tests/distro_golden.rs`.
 use crate::config::js_parse_int;
 use serde_json::Value;
 

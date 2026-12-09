@@ -1,6 +1,5 @@
 //! `MojangRestAPI.status`, `getDefaultStatuses` and `statusToHex` from helios-core
-//! (`mojang/rest/MojangRestAPI.js`), checked against the Node original in
-//! `tests/mojangrest_golden.rs`. The Mojang (Yggdrasil) login is gone: accounts are Microsoft only.
+//! (`mojang/rest/MojangRestAPI.js`). The Mojang (Yggdrasil) login is gone: accounts are Microsoft only.
 use serde_json::{json, Value};
 use std::time::Duration;
 

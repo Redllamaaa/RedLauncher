@@ -1,5 +1,5 @@
-//! helios-core `microsoft/rest/MicrosoftAuth.js` and `MicrosoftResponse.js`, checked against the Node
-//! original in `tests/msauth_golden.rs`. Every call returns `{ data, responseStatus, error?,
+//! helios-core `microsoft/rest/MicrosoftAuth.js` and `MicrosoftResponse.js`.
+//! Every call returns `{ data, responseStatus, error?,
 //! microsoftErrorCode? }` (0 = success, 1 = error); `error` is a message string, not a got error.
 use crate::authhttp::{js_str, send, Body, Failure};
 use serde_json::{json, Value};

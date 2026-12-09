@@ -1,5 +1,4 @@
-//! Port of the former `configmanager.js`. Checked against Node-recorded scenarios in
-//! `tests/config_golden.rs` (return values and the saved `config.json` text, byte for byte).
+//! Port of the former `configmanager.js`.
 //!
 //! The config is a `serde_json::Value` tree (`preserve_order`), like the JS object, so unknown
 //! keys survive and key order is stable. Errors are JS `TypeError`s: reading through a missing

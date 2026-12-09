@@ -1,5 +1,5 @@
 //! helios-core `getServerStatus` (`mojang/net/ServerStatusAPI.js` + `Protocol.js`): the Minecraft
-//! server list ping, checked against the Node original in `tests/statusping_golden.rs`.
+//! server list ping.
 //! Not ported: the `_minecraft._tcp` SRV lookup (hostnames with an SRV record connect to the plain
 //! host:port here; the distribution uses an IP literal), and the original never settles when the
 //! server closes the connection without answering (this returns an error instead).

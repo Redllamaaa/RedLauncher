@@ -1,5 +1,4 @@
 //! Port of the former `serverstatus.js` (legacy 0xFE 0x01 server-list ping).
-//! Checked against the Node original in `tests/serverstatus_golden.rs`.
 //!
 //! Known, kept quirk: the reply is UTF-16BE but the original decodes it as UTF-8, so non-ASCII
 //! text comes back garbled. The port reproduces that byte for byte; it is not "fixed" here.

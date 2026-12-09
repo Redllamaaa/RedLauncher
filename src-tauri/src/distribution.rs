@@ -1,6 +1,5 @@
 //! Port of helios-core's `HeliosDistribution` / `HeliosServer` / `HeliosModule`
-//! (`common/distribution/DistributionFactory.js`). Checked against the Node original in
-//! `tests/distro_golden.rs` (the real `distribution.json` on four platforms plus 70 edge cases).
+//! (`common/distribution/DistributionFactory.js`).
 //!
 //! The result is the JSON a `JSON.stringify` of the JS object would give: the (possibly mutated)
 //! raw distribution, the main server index, and per server / module the derived fields. The

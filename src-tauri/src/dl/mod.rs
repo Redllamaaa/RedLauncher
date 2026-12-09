@@ -1,6 +1,5 @@
 //! Port of helios-core's `dl` (`dist/dl/`): hash validation, the download engine, the Mojang and
-//! distribution index processors and the full-repair flow. Checked against the Node original in
-//! `tests/dl_golden.rs`.
+//! distribution index processors and the full-repair flow.
 pub mod api;
 pub mod distro;
 pub mod engine;

@@ -1,5 +1,4 @@
 //! The Electron main-process shell: trash, update check, Discord rich presence.
-//! Golden-tested against Node: version ordering (`semver.gt`, `tests/shell_golden.rs`).
 //! Not testable without a live Discord / GitHub release: the sockets and the HTTP call.
 use serde_json::{json, Value};
 use std::io::{Read, Write};

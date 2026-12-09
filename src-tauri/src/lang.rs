@@ -1,5 +1,4 @@
-//! Port of `app/assets/js/langloader.js`. Checked against Node-recorded cases in
-//! `tests/fixtures/lang_golden.json` (see `tests/lang_golden.rs`).
+//! Port of `app/assets/js/langloader.js`.
 use serde_json::Value;
 use std::collections::HashMap;
 

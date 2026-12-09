@@ -1,5 +1,4 @@
-//! `helios-core/java` (JavaGuard.js): finding and validating Java installs. Checked against the
-//! Node original in `tests/java_golden.rs`, which runs fake `java` scripts through both.
+//! `helios-core/java` (JavaGuard.js): finding and validating Java installs.
 //! Not ported yet: the Windows registry discoverer.
 use crate::config::{is_js_space, js_parse_int, js_to_string, num, path_join, path_join_all};
 use crate::semverutil::satisfies;

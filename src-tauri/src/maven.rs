@@ -1,5 +1,5 @@
-//! Port of helios-core's `MavenUtil` (`common/util/MavenUtil.js`). Checked against the Node
-//! original in `tests/distro_golden.rs`. A JSON `null` argument stands for JS `undefined`.
+//! Port of helios-core's `MavenUtil` (`common/util/MavenUtil.js`).
+//! A JSON `null` argument stands for JS `undefined`.
 //! `mavenIdentifierToUrl` / `mavenComponentsToUrl` are not ported: they build `new URL()` from a
 //! relative path, which always throws, and nothing in the launcher calls them.
 use crate::config::path_join;

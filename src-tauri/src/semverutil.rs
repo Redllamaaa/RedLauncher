@@ -1,5 +1,4 @@
-//! `semver.prerelease` from node-semver (the only semver function the renderer scripts call),
-//! checked against the Node original in `tests/semver_golden.rs`.
+//! `semver.prerelease` from node-semver (the only semver function the renderer scripts call).
 use crate::config::js_trim;
 use regex::Regex;
 use serde_json::{json, Value};

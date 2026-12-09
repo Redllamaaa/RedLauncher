@@ -1,6 +1,4 @@
 //! Port of the former `dropinmodutil.js` (drop-in mods and shaderpacks).
-//! Checked against Node-recorded results in `tests/dropin_golden.rs`: results of ~48 calls on a real
-//! directory tree, and the tree they leave behind.
 //!
 //! Notes: `readdirSync` is sorted bytewise (libuv uses `alphasort` in the C locale), so listings
 //! are sorted the same way. `deleteDropinMod` used Electron's `shell.trashItem`; here it is the
