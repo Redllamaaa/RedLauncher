@@ -41,7 +41,7 @@ pub fn parse(releases: &Value) -> Vec<Value> {
         .collect()
 }
 
-const PACK_URL: &str = "https://raw.githubusercontent.com/Redllamaaa/RedLauncherOLD/master/app/assets/changelog.md";
+const PACK_URL: &str = "https://cdn.redllamaaa.uk/launcher/changelog.md";
 
 /// The modpack's `changelog.md`: every `## <version> [anything]` heading starts an entry (newest first),
 /// the markdown under it is the notes. Text before the first heading is ignored.

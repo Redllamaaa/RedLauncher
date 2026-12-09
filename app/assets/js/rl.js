@@ -115,7 +115,7 @@
 
   // Azure app registration: https://github.com/dscalzi/HeliosLauncher/blob/master/docs/MicrosoftAuth.md
   const AZURE_CLIENT_ID = "193694a2-cacf-4a80-a008-6a8b8a358919";
-  const REMOTE_DISTRO_URL = "https://raw.githubusercontent.com/Redllamaaa/RedLauncherOLD/master/app/assets/distribution.json";
+  const REMOTE_DISTRO_URL = "https://cdn.redllamaaa.uk/launcher/distribution.json";
   const MSFT_REPLY_TYPE = { SUCCESS: "MSFT_AUTH_REPLY_SUCCESS", ERROR: "MSFT_AUTH_REPLY_ERROR" };
   const MSFT_ERROR = { ALREADY_OPEN: "MSFT_AUTH_ERR_ALREADY_OPEN", NOT_FINISHED: "MSFT_AUTH_ERR_NOT_FINISHED" };
 
