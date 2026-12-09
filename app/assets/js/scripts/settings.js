@@ -1596,6 +1596,27 @@ const settingsAboutChangelogButton = settingsTabAbout.getElementsByClassName(
   "settingsChangelogButton",
 )[0];
 
+// Repair game files: the same validate + download a launch does, without launching.
+const settingsRepairButton = document.getElementById("settingsRepairButton");
+settingsRepairButton.onclick = async () => {
+  const idle = settingsRepairButton.innerHTML;
+  const say = (id, ph) => Lang.queryJS(`settings.repair.${id}`, ph);
+  settingsRepairButton.disabled = true;
+  try {
+    const n = await rl.dl.repair(ConfigManager.getSelectedServer(), (p) => {
+      settingsRepairButton.innerHTML = say("working", { percent: String(Math.round(p)) });
+    });
+    settingsRepairButton.innerHTML = n > 0 ? say("done", { count: String(n) }) : say("clean");
+  } catch (err) {
+    console.error("Repair failed", err);
+    settingsRepairButton.innerHTML = say("failed");
+  }
+  setTimeout(() => {
+    settingsRepairButton.innerHTML = idle;
+    settingsRepairButton.disabled = false;
+  }, 4000);
+};
+
 // Bind the devtools toggle button.
 document.getElementById("settingsAboutDevToolsButton").onclick = (e) => {
   let window = rl.window;

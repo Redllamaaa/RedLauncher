@@ -96,6 +96,9 @@ allowPrereleaseDesc = "Pre-Releases include new features which may have not been
 dataDirectoryTitle = "Data Directory"
 selectDataDirectory = "Select Data Directory"
 chooseFolder = "Choose Folder"
+repairTitle = "Repair Game Files"
+repairDesc = "Checks every game, library and mod file against the server's list and re-downloads anything missing or corrupted. Your worlds and settings are not touched."
+repairButton = "Repair Files"
 dataDirectoryDesc = "All game files and local Java installations will be stored in the data directory.<br>Screenshots and world saves are stored in the instance folder for the corresponding server configuration."
 aboutTabHeaderText = "About"
 aboutTabHeaderDesc = "View information and release notes for the current version."
@@ -199,6 +202,18 @@ launchingGame = "Launching game.."
 launchWrapperNotDownloaded = "The main file, LaunchWrapper, failed to download properly. As a result, the game cannot launch.<br><br>To fix this issue, temporarily turn off your antivirus software and launch the game again.<br><br>If you have time, please <a href=\"https://github.com/Redllamaaa/RedLauncher/issues\">submit an issue</a> and let us know what antivirus software you use. We'll contact them and try to straighten things out."
 doneEnjoyServer = "Done. Enjoy the server!"
 checkConsoleForDetails = "Please check the console (CTRL + Shift + i) for more details."
+
+[js.settings.repair]
+working = "Repairing.. {percent}%"
+done = "Repaired {count} file(s)"
+clean = "All files are fine"
+failed = "Repair failed"
+
+[js.landing.crash]
+title = "Minecraft Crashed"
+desc = "The game exited unexpectedly (code {code}).<br><br>Open the logs folder to see what happened, or copy the crash report to send to us."
+openLogs = "Open Logs Folder"
+copyReport = "Copy Crash Report"
 
 [js.landing.news]
 checking = "Checking for Change Logs"
