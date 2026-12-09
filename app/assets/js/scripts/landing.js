@@ -295,6 +295,29 @@ function showLaunchFailure(title, desc) {
   toggleLaunchArea(false);
 }
 
+/**
+ * The game exited with an error: offer the logs folder and a copyable report.
+ */
+async function showCrashDialog(code, serverId, output) {
+  const logsDir = await rl.path.join(ConfigManager.getInstanceDirectory(), serverId, "logs");
+  const report = `RedLauncher crash report\nExit code: ${code}\nServer: ${serverId}\nOS: ${navigator.userAgent}\n\n${output}`;
+  setOverlayContent(
+    Lang.queryJS("landing.crash.title"),
+    Lang.queryJS("landing.crash.desc", { code: String(code) }),
+    Lang.queryJS("landing.crash.openLogs"),
+    Lang.queryJS("landing.crash.copyReport"),
+  );
+  setOverlayHandler(() => {
+    shell.openPath(logsDir);
+    toggleOverlay(false);
+  });
+  setDismissHandler(() => {
+    copy(report);
+    toggleOverlay(false);
+  });
+  toggleOverlay(true, true);
+}
+
 /* System (Java) Scan */
 
 /**
@@ -577,6 +600,20 @@ async function dlAsync() {
       // Bind listeners to stdout.
       proc.stdout.on("data", tempListener);
       proc.stderr.on("data", gameErrorListener);
+
+      // Keep the tail of the game's output for the crash report.
+      const outputTail = [];
+      const keepTail = (data) => {
+        outputTail.push(...String(data).split("\n"));
+        if (outputTail.length > 200) outputTail.splice(0, outputTail.length - 200);
+      };
+      proc.stdout.on("data", keepTail);
+      proc.stderr.on("data", keepTail);
+      proc.on("close", (code) => {
+        if (typeof code === "number" && code !== 0) {
+          showCrashDialog(code, serv.rawServer.id, outputTail.join("\n"));
+        }
+      });
 
       // Init Discord Hook
       if (
