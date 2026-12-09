@@ -235,12 +235,10 @@ fn expand_modrinth(raw: &mut Value, common_dir: &str) -> R<()> {
             dirty = true;
         }
     }
-    for server in raw["servers"].as_array_mut().into_iter().flatten() {
-        for m in server["modules"].as_array_mut().into_iter().flatten().filter(|m| is_target(m)) {
-            let id = m["id"].as_str().unwrap_or("").to_string();
-            if !uncached(&cache, &id) {
-                m["artifact"] = cache[&id].clone();
-            }
+    for m in modules_mut(raw).filter(|m| is_target(m)) {
+        let id = m["id"].as_str().unwrap_or("").to_string();
+        if !uncached(&cache, &id) {
+            m["artifact"] = cache[&id].clone();
         }
     }
     dirty |= tag_modrinth_mods(raw, &mut cache, fetch_modrinth_categories);
@@ -293,13 +291,9 @@ fn tag_modrinth_mods(raw: &mut Value, cache: &mut Value, fetch: impl Fn(&[String
         m["id"].as_str()?.split(':').next()?.strip_prefix("modrinth.").map(str::to_lowercase)
     };
     let mut missing: Vec<String> = vec![];
-    for server in raw["servers"].as_array().into_iter().flatten() {
-        for m in server["modules"].as_array().into_iter().flatten() {
-            if let Some(s) = slug_of(m) {
-                if cache[format!("project:{s}")]["categories"].is_null() && !missing.contains(&s) {
-                    missing.push(s);
-                }
-            }
+    for s in modules_mut(raw).filter_map(|m| slug_of(m)) {
+        if cache[format!("project:{s}")]["categories"].is_null() && !missing.contains(&s) {
+            missing.push(s);
         }
     }
     let mut dirty = false;
@@ -313,17 +307,19 @@ fn tag_modrinth_mods(raw: &mut Value, cache: &mut Value, fetch: impl Fn(&[String
             }
         }
     }
-    for server in raw["servers"].as_array_mut().into_iter().flatten() {
-        for m in server["modules"].as_array_mut().into_iter().flatten() {
-            if let Some(s) = slug_of(m) {
-                let cats = cache[format!("project:{s}")]["categories"].clone();
-                if cats.is_array() {
-                    m["categories"] = cats;
-                }
+    for m in modules_mut(raw) {
+        if let Some(s) = slug_of(m) {
+            let cats = cache[format!("project:{s}")]["categories"].clone();
+            if cats.is_array() {
+                m["categories"] = cats;
             }
         }
     }
     dirty
+}
+
+fn modules_mut(raw: &mut Value) -> impl Iterator<Item = &mut Value> {
+    raw["servers"].as_array_mut().into_iter().flatten().flat_map(|s| s["modules"].as_array_mut().into_iter().flatten())
 }
 
 fn fetch_json(url: &str) -> Result<Value, FetchError> {

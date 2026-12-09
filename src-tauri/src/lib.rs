@@ -107,7 +107,7 @@ fn rlsync(app: &tauri::AppHandle, path: &str, body: &[u8]) -> serde_json::Value 
         }
         "/lang_query" => {
             let ph: Option<HashMap<String, String>> = req["ph"].as_object().map(|m| {
-                m.iter().map(|(k, v)| (k.clone(), v.as_str().unwrap_or_default().to_string())).collect()
+                m.iter().map(|(k, v)| (k.clone(), v.as_str().map_or_else(|| v.to_string(), String::from))).collect()
             });
             let state = app.state::<AppState>();
             let r = state.lang.query(req["id"].as_str().unwrap_or(""), ph.as_ref()).map_err(|e| format!("{e:?}"))?;

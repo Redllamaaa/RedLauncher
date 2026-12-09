@@ -857,9 +857,8 @@ function updateModCounts() {
     const boxes = document.querySelectorAll(`#${id} [formod]`);
     document.querySelector(`#${id} .settingsModsCount`).textContent =
       Lang.queryJS("settings.mods.count", {
-        // placeholders must be strings: the Rust side rejects numbers
-        enabled: String(Array.from(boxes).filter((b) => b.checked).length),
-        total: String(boxes.length),
+        enabled: Array.from(boxes).filter((b) => b.checked).length,
+        total: boxes.length,
       });
   }
 }
@@ -883,14 +882,14 @@ function filterMods() {
 document.getElementById("settingsModsSearch").oninput = filterMods;
 
 // Optional / Required / Drop-ins & Shaders switch; CSS shows the matching sections.
-for (const tab of document.querySelectorAll("#settingsModsSwitch [data-pane]")) {
-  tab.onclick = () => {
-    settingsModsContainer.setAttribute("pane", tab.dataset.pane);
-    for (const t of document.querySelectorAll("#settingsModsSwitch [data-pane]")) {
-      t.setAttribute("aria-selected", t === tab);
-    }
-  };
-}
+settingsModsSwitch.onclick = (e) => {
+  const tab = e.target.closest("[data-pane]");
+  if (!tab) return;
+  settingsModsContainer.setAttribute("pane", tab.dataset.pane);
+  for (const t of settingsModsSwitch.children) {
+    t.setAttribute("aria-selected", t === tab);
+  }
+};
 
 // Enable all / Disable all: applies to the visible mods in that section.
 settingsModsContainer.addEventListener("click", (e) => {

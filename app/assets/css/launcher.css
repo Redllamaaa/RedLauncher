@@ -1235,24 +1235,11 @@ input:checked + .toggleSwitchSlider:before {
   outline-offset: 2px;
 }
 
-/* Fade a section in when the switch brings it into view. */
-@keyframes modsPaneIn {
-  from {
-    opacity: 0;
-  }
-}
-#settingsModsContainer > [data-pane] {
-  animation: modsPaneIn 0.2s ease;
-}
-
 /* No motion for people who ask for less of it. */
 @media (prefers-reduced-motion: reduce) {
-  #settingsTabMods,
   #settingsTabMods *,
-  #settingsTabMods *::before,
-  #settingsTabMods *::after {
+  #settingsTabMods *::before {
     transition: none !important;
-    animation: none !important;
   }
 }
 
