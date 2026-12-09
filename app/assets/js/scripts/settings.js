@@ -735,6 +735,12 @@ document
 const settingsModsContainer = document.getElementById("settingsModsContainer");
 
 /**
+ * Escape a string for use in HTML text and attribute values.
+ */
+const esc = (s) =>
+  String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+/**
  * Resolve and update the mods on the UI.
  */
 async function resolveModsForUI() {
@@ -758,17 +764,17 @@ async function resolveModsForUI() {
 function modsToHtml(nodes, submodules) {
   return nodes
     .map(
-      (m) => `<div id="${m.id}" class="settingsBaseMod settings${submodules ? "Sub" : ""}Mod" ${m.enabled ? "enabled" : ""}>
+      (m) => `<div id="${esc(m.id)}" class="settingsBaseMod settings${submodules ? "Sub" : ""}Mod" ${m.enabled ? "enabled" : ""}>
                     <div class="settingsModContent">
                         <div class="settingsModMainWrapper">
                             <div class="settingsModStatus"></div>
                             <div class="settingsModDetails">
-                                <span class="settingsModName">${m.name}</span>
-                                <span class="settingsModVersion">v${m.version}</span>
+                                <span class="settingsModName">${esc(m.name)}</span>
+                                <span class="settingsModVersion">v${esc(m.version)}</span>
                             </div>
                         </div>
                         <label class="toggleSwitch" ${m.required ? "reqmod" : ""}>
-                            <input type="checkbox" ${m.required ? "" : `formod="${m.id}"`} ${m.enabled ? "checked" : ""}>
+                            <input type="checkbox" ${m.required ? "" : `formod="${esc(m.id)}"`} ${m.enabled ? "checked" : ""}>
                             <span class="toggleSwitchSlider"></span>
                         </label>
                     </div>
@@ -801,9 +807,60 @@ function bindModsToggleSwitch() {
           .getElementById(v.getAttribute("formod"))
           .removeAttribute("enabled");
       }
+      updateModCounts();
     };
   });
+  updateModCounts();
+  filterMods();
 }
+
+/**
+ * Show "enabled / total" in the optional and drop-in section headers.
+ */
+function updateModCounts() {
+  for (const id of ["settingsOptModsContainer", "settingsDropinModsContainer"]) {
+    const boxes = document.querySelectorAll(`#${id} [formod]`);
+    document.querySelector(`#${id} .settingsModsCount`).textContent =
+      Lang.queryJS("settings.mods.count", {
+        enabled: Array.from(boxes).filter((b) => b.checked).length,
+        total: boxes.length,
+      });
+  }
+}
+
+/**
+ * Hide mods whose name does not match the search box. A mod stays visible
+ * if one of its sub-mods matches. Sub-mods follow their parent in the DOM,
+ * so walking in reverse settles children before parents.
+ */
+function filterMods() {
+  const q = document.getElementById("settingsModsSearch").value.trim().toLowerCase();
+  const mods = settingsModsContainer.querySelectorAll(".settingsBaseMod");
+  for (const el of Array.from(mods).reverse()) {
+    el.hidden =
+      q !== "" &&
+      !el.querySelector(".settingsModName").textContent.toLowerCase().includes(q) &&
+      !el.querySelector(".settingsBaseMod:not([hidden])");
+  }
+}
+
+document.getElementById("settingsModsSearch").oninput = filterMods;
+
+// Enable all / Disable all: applies to the visible mods in that section.
+settingsModsContainer.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-bulk]");
+  if (btn == null) {
+    return;
+  }
+  const on = btn.dataset.bulk === "on";
+  const section = btn.closest("#settingsOptModsContainer, #settingsDropinModsContainer");
+  for (const box of section.querySelectorAll("[formod]")) {
+    if (box.checked !== on && !box.closest(".settingsBaseMod").hidden) {
+      box.checked = on;
+      box.onchange();
+    }
+  }
+});
 
 /**
  * Save the mod configuration based on the UI values.
@@ -844,19 +901,19 @@ async function resolveDropinModsForUI() {
   let dropinMods = "";
 
   for (dropin of CACHE_DROPIN_MODS) {
-    dropinMods += `<div id="${dropin.fullName}" class="settingsBaseMod settingsDropinMod" ${!dropin.disabled ? "enabled" : ""}>
+    dropinMods += `<div id="${esc(dropin.fullName)}" class="settingsBaseMod settingsDropinMod" ${!dropin.disabled ? "enabled" : ""}>
                     <div class="settingsModContent">
                         <div class="settingsModMainWrapper">
                             <div class="settingsModStatus"></div>
                             <div class="settingsModDetails">
-                                <span class="settingsModName">${dropin.name}</span>
+                                <span class="settingsModName">${esc(dropin.name)}</span>
                                 <div class="settingsDropinRemoveWrapper">
-                                    <button class="settingsDropinRemoveButton" remmod="${dropin.fullName}">${Lang.queryJS("settings.dropinMods.removeButton")}</button>
+                                    <button class="settingsDropinRemoveButton" remmod="${esc(dropin.fullName)}">${Lang.queryJS("settings.dropinMods.removeButton")}</button>
                                 </div>
                             </div>
                         </div>
                         <label class="toggleSwitch">
-                            <input type="checkbox" formod="${dropin.fullName}" dropin ${!dropin.disabled ? "checked" : ""}>
+                            <input type="checkbox" formod="${esc(dropin.fullName)}" dropin ${!dropin.disabled ? "checked" : ""}>
                             <span class="toggleSwitchSlider"></span>
                         </label>
                     </div>
@@ -882,7 +939,9 @@ function bindDropinModsRemoveButton() {
         document.getElementById(fullName).remove();
       } else {
         setOverlayContent(
-          Lang.queryJS("settings.dropinMods.deleteFailedTitle", { fullName }),
+          Lang.queryJS("settings.dropinMods.deleteFailedTitle", {
+            fullName: esc(fullName),
+          }),
           Lang.queryJS("settings.dropinMods.deleteFailedMessage"),
           Lang.queryJS("settings.dropinMods.okButton"),
         );
@@ -1083,13 +1142,13 @@ async function loadSelectedServerOnModsTab() {
 
   for (const el of document.getElementsByClassName("settingsSelServContent")) {
     el.innerHTML = `
-            <img class="serverListingImg" src="${serv.rawServer.icon}"/>
+            <img class="serverListingImg" src="${esc(serv.rawServer.icon)}"/>
             <div class="serverListingDetails">
-                <span class="serverListingName">${serv.rawServer.name}</span>
-                <span class="serverListingDescription">${serv.rawServer.description}</span>
+                <span class="serverListingName">${esc(serv.rawServer.name)}</span>
+                <span class="serverListingDescription">${esc(serv.rawServer.description)}</span>
                 <div class="serverListingInfo">
-                    <div class="serverListingVersion">${serv.rawServer.minecraftVersion}</div>
-                    <div class="serverListingRevision">${serv.rawServer.version}</div>
+                    <div class="serverListingVersion">${esc(serv.rawServer.minecraftVersion)}</div>
+                    <div class="serverListingRevision">${esc(serv.rawServer.version)}</div>
                     ${
                       serv.rawServer.mainServer
                         ? `<div class="serverListingStarWrapper">

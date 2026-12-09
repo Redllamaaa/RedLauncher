@@ -124,6 +124,7 @@
                     </div>
                 </div>
             </div>
+            <input id="settingsModsSearch" type="search" placeholder="<%- lang('settings.searchMods') %>" autocomplete="off">
             <div id="settingsModsContainer">
                 <div id="settingsReqModsContainer">
                     <div class="settingsModsHeader"><%- lang('settings.requiredMods') %></div>
@@ -132,13 +133,13 @@
                     </div>
                 </div>
                 <div id="settingsOptModsContainer">
-                    <div class="settingsModsHeader"><%- lang('settings.optionalMods') %></div>
+                    <div class="settingsModsHeader"><span><%- lang('settings.optionalMods') %></span><span class="settingsModsActions"><span class="settingsModsCount"></span><button class="settingsModsBulk" data-bulk="on"><%- lang('settings.enableAll') %></button><button class="settingsModsBulk" data-bulk="off"><%- lang('settings.disableAll') %></button></span></div>
                     <div id="settingsOptModsContent">
                         
                     </div>
                 </div>
                 <div id="settingsDropinModsContainer">
-                    <div class="settingsModsHeader"><%- lang('settings.dropinMods') %></div>
+                    <div class="settingsModsHeader"><span><%- lang('settings.dropinMods') %></span><span class="settingsModsActions"><span class="settingsModsCount"></span><button class="settingsModsBulk" data-bulk="on"><%- lang('settings.enableAll') %></button><button class="settingsModsBulk" data-bulk="off"><%- lang('settings.disableAll') %></button></span></div>
                     <button id="settingsDropinFileSystemButton"><%- lang('settings.addMods') %> <span id="settingsDropinRefreshNote"><%- lang('settings.dropinRefreshNote') %></span></button>
                     <div id="settingsDropinModsContent">
                         

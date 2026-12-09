@@ -1219,6 +1219,53 @@ input:checked + .toggleSwitchSlider:before {
   margin-bottom: 10px;
 }
 
+/* Search box above the mod lists. */
+#settingsModsSearch {
+  width: 75%;
+  box-sizing: border-box;
+  margin-bottom: 15px;
+  padding: 8px 12px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(126, 126, 126, 0.57);
+  border-radius: 3px;
+  color: white;
+  outline: none;
+}
+#settingsModsSearch:focus {
+  background: rgba(54, 54, 54, 0.25);
+}
+
+/* Enabled count and bulk toggle buttons in a mods section header. */
+.settingsModsHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.settingsModsActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 10px;
+}
+.settingsModsCount {
+  color: grey;
+}
+.settingsModsBulk {
+  background: none;
+  border: none;
+  padding: 0px;
+  font-size: 10px;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+  outline: none;
+  transition: 0.25s ease;
+}
+.settingsModsBulk:hover,
+.settingsModsBulk:focus {
+  text-shadow: 0px 0px 20px white;
+}
+
 /* Mod elements sub-containers. */
 #settingsReqModsContainer,
 #settingsOptModsContainer,

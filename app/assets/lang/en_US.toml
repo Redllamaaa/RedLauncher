@@ -59,6 +59,9 @@ requiredMods = "Required Mods"
 optionalMods = "Optional Mods"
 dropinMods = "Drop-in Mods"
 addMods = "Add Mods"
+searchMods = "Search mods"
+enableAll = "Enable all"
+disableAll = "Disable all"
 dropinRefreshNote = "(F5 to Refresh)"
 shaderpacks = "Shaderpacks"
 shaderpackDesc = "Enable or disable shaders. Please note, shaders will only run smoothly on powerful setups. You may add custom packs here."
@@ -237,6 +240,9 @@ uuid = "UUID"
 selectAccount = "Select Account"
 selectedAccount = "Selected Account ✓"
 logout = "Log Out"
+
+[js.settings.mods]
+count = "{enabled} / {total} enabled"
 
 [js.settings.dropinMods]
 removeButton = "Remove"
