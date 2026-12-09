@@ -13,6 +13,7 @@ fn s(v: &Value) -> &str {
 
 #[test]
 fn matches_node_configmanager() {
+    std::env::set_var("RL_NO_KEYCHAIN", "1");
     let scenarios: Vec<Value> = serde_json::from_str(include_str!("fixtures/config_golden.json")).unwrap();
     let (home, launcher) = (format!("{ROOT}/home"), format!("{ROOT}/launcher"));
     let cfg_path = format!("{launcher}/config.json");

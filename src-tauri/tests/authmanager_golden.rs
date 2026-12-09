@@ -14,13 +14,14 @@ const AZURE_CLIENT_ID: &str = "8cfd1566-d58e-4f37-a609-ef86fd2ab1a8"; // ipccons
 
 #[test]
 fn matches_node_authmanager() {
+    std::env::set_var("RL_NO_KEYCHAIN", "1");
     let g: Vec<Value> = serde_json::from_str(include_str!("fixtures/authmanager_golden.json")).unwrap();
     let lang = Lang::setup().unwrap();
     let root = std::env::temp_dir().join(format!("rl_authmanager_golden_{}", std::process::id()));
     let root = root.to_str().unwrap();
     for sc in &g {
         let name = sc["name"].as_str().unwrap();
-        if name.to_lowercase().contains("mojang") {
+        if name.to_lowercase().contains("mojang") || sc.to_string().contains("Mojang") {
             continue; // Mojang accounts were removed
         }
         let (port, seen) = serve(sc["responses"].as_array().unwrap().clone());

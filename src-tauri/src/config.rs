@@ -283,8 +283,73 @@ impl ConfigManager {
 
     // ---------- persistence ----------
 
+    // ---------- token storage ----------
+    // Account tokens go to the OS keychain; the file keeps `"keychain": true` in their place.
+    // With no keychain (headless Linux, say) they stay in the file, as before.
+
+    fn secret_entry(uuid: &str) -> Option<keyring::Entry> {
+        if cfg!(test) || std::env::var_os("RL_NO_KEYCHAIN").is_some() {
+            return None; // tests must not touch the real keychain
+        }
+        keyring::Entry::new("RedLauncher", uuid).ok()
+    }
+
+    /// The config with every account's tokens moved to the keychain (where that worked).
+    fn without_tokens(&self, cfg: &Value) -> Value {
+        let mut out = cfg.clone();
+        if let Some(Value::Object(db)) = out.get_mut("authenticationDatabase") {
+            for (uuid, acc) in db.iter_mut() {
+                let Some(a) = acc.as_object_mut() else { continue };
+                if a.get("keychain") == Some(&json!(true)) && a.get("accessToken") == Some(&json!("")) {
+                    continue;
+                }
+                let blob = json!({ "accessToken": a.get("accessToken"), "microsoft": a.get("microsoft") }).to_string();
+                if Self::secret_entry(uuid).is_some_and(|e| e.set_password(&blob).is_ok()) {
+                    a.insert("accessToken".into(), json!(""));
+                    if let Some(Value::Object(ms)) = a.get_mut("microsoft") {
+                        ms.insert("access_token".into(), json!(""));
+                        ms.insert("refresh_token".into(), json!(""));
+                    }
+                    a.insert("keychain".into(), json!(true));
+                }
+            }
+        }
+        out
+    }
+
+    /// Puts tokens back from the keychain; an account whose entry is gone is dropped (it must sign in again).
+    fn restore_tokens(&mut self) -> R<()> {
+        let lost: Vec<String> = {
+            let db = self.db_mut()?;
+            let mut lost = Vec::new();
+            for (uuid, acc) in db.iter_mut() {
+                let Some(a) = acc.as_object_mut() else { continue };
+                if a.remove("keychain") != Some(json!(true)) {
+                    continue;
+                }
+                let blob = Self::secret_entry(uuid).and_then(|e| e.get_password().ok()).and_then(|b| serde_json::from_str::<Value>(&b).ok());
+                match blob {
+                    Some(b) => {
+                        a.insert("accessToken".into(), b["accessToken"].clone());
+                        if let (Some(Value::Object(ms)), Some(Value::Object(src))) = (a.get_mut("microsoft"), b.get("microsoft")) {
+                            for k in ["access_token", "refresh_token"] {
+                                ms.insert(k.into(), src.get(k).cloned().unwrap_or(Value::Null));
+                            }
+                        }
+                    }
+                    None => lost.push(uuid.clone()),
+                }
+            }
+            lost
+        };
+        for uuid in lost {
+            self.remove_auth_account(&uuid)?;
+        }
+        Ok(())
+    }
+
     pub fn save(&self) -> R<()> {
-        let cfg = self.cfg()?;
+        let cfg = &self.without_tokens(self.cfg()?);
         let mut buf = Vec::new();
         let fmt = serde_json::ser::PrettyFormatter::with_indent(b"    ");
         let mut ser = serde_json::Serializer::with_formatter(&mut buf, fmt);
@@ -328,6 +393,7 @@ impl ConfigManager {
                     self.aliased = false;
                     self.shared = shared;
                     self.drop_non_microsoft_accounts()?;
+                    self.restore_tokens()?;
                     self.save()?;
                 }
                 None => {
@@ -505,6 +571,9 @@ impl ConfigManager {
             return Ok(false);
         }
         self.db_mut()?.shift_remove(uuid);
+        if let Some(e) = Self::secret_entry(uuid) {
+            let _ = e.delete_credential();
+        }
         if get_path(self.cfg()?, &["selectedAccount"])? == Some(&json!(uuid)) {
             let first = self.db_mut()?.keys().next().cloned();
             match first {
