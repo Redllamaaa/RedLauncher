@@ -1307,11 +1307,41 @@ const settingsMaxRAMLabel = document.getElementById("settingsMaxRAMLabel");
 const settingsMinRAMLabel = document.getElementById("settingsMinRAMLabel");
 const settingsMemoryTotal = document.getElementById("settingsMemoryTotal");
 const settingsMemoryAvail = document.getElementById("settingsMemoryAvail");
+const settingsMemoryHint = document.getElementById("settingsMemoryHint");
 const settingsJavaExecDetails = document.getElementById(
   "settingsJavaExecDetails",
 );
 const settingsJavaReqDesc = document.getElementById("settingsJavaReqDesc");
 const settingsJvmOptsLink = document.getElementById("settingsJvmOptsLink");
+
+const GIB = 1073741824;
+const RAM_BAR_COLORS = { ok: null, warn: "#e8e18b", bad: "#e86060" };
+
+/**
+ * How risky an allocation is for this machine: "bad" when it takes half or more of the
+ * installed RAM, "warn" when it is more than what is free right now, otherwise "ok".
+ *
+ * @param {number} gb The allocation in gigabytes.
+ */
+function ramStatus(gb) {
+  if (gb >= os.totalmem() / GIB / 2) return "bad";
+  if (gb > os.freemem() / GIB) return "warn";
+  return "ok";
+}
+
+/**
+ * Say in words what the slider colors mean for the current maximum.
+ *
+ * @param {number} maxGb The selected maximum in gigabytes.
+ */
+function updateMemoryHint(maxGb) {
+  const status = ramStatus(maxGb);
+  settingsMemoryHint.dataset.status = status;
+  settingsMemoryHint.textContent = Lang.queryJS(`settings.ram.${status}`, {
+    total: (os.totalmem() / GIB).toFixed(0),
+    free: (os.freemem() / GIB).toFixed(1),
+  });
+}
 
 // Bind on change event for min memory container.
 settingsMinRAMRange.onchange = (e) => {
@@ -1321,17 +1351,7 @@ settingsMinRAMRange.onchange = (e) => {
 
   // Get reference to range bar.
   const bar = e.target.getElementsByClassName("rangeSliderBar")[0];
-  // Calculate effective total memory.
-  const max = os.totalmem() / 1073741824;
-
-  // Change range bar color based on the selected value.
-  if (sMinV >= max / 2) {
-    bar.style.background = "#e86060";
-  } else if (sMinV >= max / 4) {
-    bar.style.background = "#e8e18b";
-  } else {
-    bar.style.background = null;
-  }
+  bar.style.background = RAM_BAR_COLORS[ramStatus(sMinV)];
 
   // Increase maximum memory if the minimum exceeds its value.
   if (sMaxV < sMinV) {
@@ -1346,6 +1366,7 @@ settingsMinRAMRange.onchange = (e) => {
 
   // Update label
   settingsMinRAMLabel.innerHTML = sMinV.toFixed(1) + "G";
+  updateMemoryHint(Math.max(sMaxV, sMinV));
 };
 
 // Bind on change event for max memory container.
@@ -1356,17 +1377,7 @@ settingsMaxRAMRange.onchange = (e) => {
 
   // Get reference to range bar.
   const bar = e.target.getElementsByClassName("rangeSliderBar")[0];
-  // Calculate effective total memory.
-  const max = os.totalmem() / 1073741824;
-
-  // Change range bar color based on the selected value.
-  if (sMaxV >= max / 2) {
-    bar.style.background = "#e86060";
-  } else if (sMaxV >= max / 4) {
-    bar.style.background = "#e8e18b";
-  } else {
-    bar.style.background = null;
-  }
+  bar.style.background = RAM_BAR_COLORS[ramStatus(sMaxV)];
 
   // Decrease the minimum memory if the maximum value is less.
   if (sMaxV < sMinV) {
@@ -1379,6 +1390,7 @@ settingsMaxRAMRange.onchange = (e) => {
     settingsMinRAMLabel.innerHTML = sMaxV.toFixed(1) + "G";
   }
   settingsMaxRAMLabel.innerHTML = sMaxV.toFixed(1) + "G";
+  updateMemoryHint(sMaxV);
 };
 
 /**

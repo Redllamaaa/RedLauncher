@@ -1697,6 +1697,19 @@ input:checked + .toggleSwitchSlider:before {
   font-weight: bold;
 }
 
+#settingsMemoryHint {
+  font-size: 11px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: lightgrey;
+}
+#settingsMemoryHint[data-status="warn"] {
+  color: #e8e18b;
+}
+#settingsMemoryHint[data-status="bad"] {
+  color: #e86060;
+}
+
 /* Status text which displays details on the selected executable. */
 #settingsJavaExecDetails {
   font-weight: bold;

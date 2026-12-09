@@ -203,6 +203,11 @@ launchWrapperNotDownloaded = "The main file, LaunchWrapper, failed to download p
 doneEnjoyServer = "Done. Enjoy the server!"
 checkConsoleForDetails = "Please check the console (CTRL + Shift + i) for more details."
 
+[js.settings.ram]
+ok = "Fits comfortably in your {total}G of RAM."
+warn = "That is more than the {free}G free right now. Close other apps before playing, or lower it."
+bad = "That is half or more of your {total}G of RAM. Windows and other apps will starve and the game may stutter or fail to start."
+
 [js.settings.repair]
 working = "Repairing.. {percent}%"
 done = "Repaired {count} file(s)"
