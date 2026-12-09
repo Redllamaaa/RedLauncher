@@ -1321,6 +1321,23 @@ input:checked + .toggleSwitchSlider:before {
   flex-direction: column;
 }
 
+/* Version and FPS badge on one line. */
+.settingsModMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Badge on mods that improve FPS. */
+.settingsModBoost {
+  font-size: 9px;
+  font-weight: bold;
+  color: rgb(165, 195, 37);
+  border: 1px solid rgba(165, 195, 37, 0.6);
+  border-radius: 3px;
+  padding: 0px 5px;
+}
+
 /* The version of the mod. */
 .settingsModVersion {
   color: grey;

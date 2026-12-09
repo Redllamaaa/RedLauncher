@@ -243,6 +243,11 @@ logout = "Log Out"
 
 [js.settings.mods]
 count = "{enabled} / {total} enabled"
+boost = "Boosts FPS"
+keepTitle = "Turn off an FPS booster?"
+keepMessage = "{name} improves FPS. Turning it off may lower your FPS."
+turnOff = "Turn off"
+keepOn = "Keep on"
 
 [js.settings.dropinMods]
 removeButton = "Remove"

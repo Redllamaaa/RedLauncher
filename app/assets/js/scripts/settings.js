@@ -770,11 +770,14 @@ function modsToHtml(nodes, submodules) {
                             <div class="settingsModStatus"></div>
                             <div class="settingsModDetails">
                                 <span class="settingsModName">${esc(m.name)}</span>
-                                <span class="settingsModVersion">v${esc(m.version)}</span>
+                                <span class="settingsModMeta">
+                                    <span class="settingsModVersion">v${esc(m.version)}</span>
+                                    ${m.fps ? `<span class="settingsModBoost">${Lang.queryJS("settings.mods.boost")}</span>` : ""}
+                                </span>
                             </div>
                         </div>
                         <label class="toggleSwitch" ${m.required ? "reqmod" : ""}>
-                            <input type="checkbox" ${m.required ? "" : `formod="${esc(m.id)}"`} ${m.enabled ? "checked" : ""}>
+                            <input type="checkbox" ${m.required ? "" : `formod="${esc(m.id)}"`} ${m.fps ? "data-fps" : ""} ${m.enabled ? "checked" : ""}>
                             <span class="toggleSwitchSlider"></span>
                         </label>
                     </div>
@@ -798,20 +801,52 @@ function bindModsToggleSwitch() {
   const sEls = settingsModsContainer.querySelectorAll("[formod]");
   Array.from(sEls).map((v, index, arr) => {
     v.onchange = () => {
-      if (v.checked) {
-        document
-          .getElementById(v.getAttribute("formod"))
-          .setAttribute("enabled", "");
+      if (!v.checked && v.hasAttribute("data-fps")) {
+        // Optimization mods raise FPS: undo the click and ask first.
+        v.checked = true;
+        confirmDisableFpsMod(v);
       } else {
-        document
-          .getElementById(v.getAttribute("formod"))
-          .removeAttribute("enabled");
+        applyModToggle(v);
       }
-      updateModCounts();
     };
   });
   updateModCounts();
   filterMods();
+}
+
+/**
+ * Mirror a toggle's state onto its row (status colour) and the section count.
+ */
+function applyModToggle(v) {
+  const row = document.getElementById(v.getAttribute("formod"));
+  if (v.checked) {
+    row.setAttribute("enabled", "");
+  } else {
+    row.removeAttribute("enabled");
+  }
+  updateModCounts();
+}
+
+/**
+ * Ask before turning off a mod that improves FPS. Dismissing keeps it on.
+ */
+function confirmDisableFpsMod(v) {
+  const name = document
+    .getElementById(v.getAttribute("formod"))
+    .querySelector(".settingsModName").textContent;
+  setOverlayContent(
+    Lang.queryJS("settings.mods.keepTitle"),
+    Lang.queryJS("settings.mods.keepMessage", { name: esc(name) }),
+    Lang.queryJS("settings.mods.turnOff"),
+    Lang.queryJS("settings.mods.keepOn"),
+  );
+  setOverlayHandler(() => {
+    v.checked = false;
+    applyModToggle(v);
+    toggleOverlay(false);
+  });
+  setDismissHandler(null);
+  toggleOverlay(true, true);
 }
 
 /**
@@ -855,6 +890,10 @@ settingsModsContainer.addEventListener("click", (e) => {
   const on = btn.dataset.bulk === "on";
   const section = btn.closest("#settingsOptModsContainer, #settingsDropinModsContainer");
   for (const box of section.querySelectorAll("[formod]")) {
+    // "Disable all" leaves optimization mods on.
+    if (!on && box.hasAttribute("data-fps")) {
+      continue;
+    }
     if (box.checked !== on && !box.closest(".settingsBaseMod").hidden) {
       box.checked = on;
       box.onchange();

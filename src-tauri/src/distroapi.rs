@@ -1,8 +1,6 @@
 //! Port of helios-core's `DistributionAPI` (`common/distribution/DistributionAPI.js`):
 //! fetch `distribution.json` from the remote URL, cache it next to the launcher config, fall back
 //! to the cache (or the dev file in dev mode), and build the distribution model.
-//! Checked against the Node original (with its `got` HTTP client) in `tests/distroapi_golden.rs`
-//! using a local HTTP server: requests made, results, and the files left on disk.
 //!
 //! HTTP behavior follows `got` 11's defaults where it is observable: GET with up to 2 retries on
 //! 408/413/429/500/502/503/504/521/522/524 and on connection errors, waiting 1 s then 2 s.
@@ -250,14 +248,71 @@ fn expand_modrinth(raw: &mut Value, common_dir: &str) -> R<()> {
             m["artifact"] = cache[&id].clone();
         }
     }
+    dirty |= tag_modrinth_mods(raw, &mut cache, fetch_modrinth_categories);
     if dirty {
         write_json(&cache_path, &cache)?;
     }
     Ok(())
 }
 
+/// Modrinth `categories` per project slug, from one batched request. Short timeout: this is
+/// optional decoration and must not hold up an offline launch.
+fn fetch_modrinth_categories(slugs: &[String]) -> R<Vec<(String, Value)>> {
+    let ids = slugs.iter().map(|s| format!("%22{s}%22")).collect::<Vec<_>>().join(",");
+    let ps = fetch_json_within(&format!("https://api.modrinth.com/v2/projects?ids=%5B{ids}%5D"), 5).map_err(|e| e.message)?;
+    Ok(ps.as_array().into_iter().flatten().filter_map(|p| Some((p["slug"].as_str()?.to_lowercase(), p["categories"].clone()))).collect())
+}
+
+/// Puts `categories` on every Modrinth `FabricMod`, from `project:<slug>` cache entries. Slugs with
+/// no entry are looked up with `fetch` in one call; if that fails the mods stay untagged and nothing
+/// is cached, so the next load tries again. Returns whether the cache changed.
+fn tag_modrinth_mods(raw: &mut Value, cache: &mut Value, fetch: impl Fn(&[String]) -> R<Vec<(String, Value)>>) -> bool {
+    let slug_of = |m: &Value| -> Option<String> {
+        if m["type"] != "FabricMod" {
+            return None;
+        }
+        m["id"].as_str()?.split(':').next()?.strip_prefix("modrinth.").map(str::to_lowercase)
+    };
+    let mut missing: Vec<String> = vec![];
+    for server in raw["servers"].as_array().into_iter().flatten() {
+        for m in server["modules"].as_array().into_iter().flatten() {
+            if let Some(s) = slug_of(m) {
+                if cache[format!("project:{s}")]["categories"].is_null() && !missing.contains(&s) {
+                    missing.push(s);
+                }
+            }
+        }
+    }
+    let mut dirty = false;
+    if !missing.is_empty() {
+        if let Ok(found) = fetch(&missing) {
+            for (slug, cats) in found {
+                if cats.is_array() {
+                    cache[format!("project:{slug}")] = json!({ "categories": cats });
+                    dirty = true;
+                }
+            }
+        }
+    }
+    for server in raw["servers"].as_array_mut().into_iter().flatten() {
+        for m in server["modules"].as_array_mut().into_iter().flatten() {
+            if let Some(s) = slug_of(m) {
+                let cats = cache[format!("project:{s}")]["categories"].clone();
+                if cats.is_array() {
+                    m["categories"] = cats;
+                }
+            }
+        }
+    }
+    dirty
+}
+
 fn fetch_json(url: &str) -> Result<Value, FetchError> {
-    let agent: ureq::Agent = ureq::Agent::config_builder().timeout_global(Some(Duration::from_secs(8))).build().into();
+    fetch_json_within(url, 8)
+}
+
+fn fetch_json_within(url: &str, secs: u64) -> Result<Value, FetchError> {
+    let agent: ureq::Agent = ureq::Agent::config_builder().timeout_global(Some(Duration::from_secs(secs))).build().into();
     let mut resp = agent.get(url).call().map_err(|e| FetchError {
         retryable: match &e {
             ureq::Error::StatusCode(code) => RETRY_STATUS.contains(code),
@@ -299,9 +354,43 @@ mod expand_tests {
     fn modrinth_mod_uses_cache_without_network() {
         let dir = std::env::temp_dir().join("rl_expand_modrinth");
         fs::create_dir_all(&dir).unwrap();
-        fs::write(dir.join("modrinth-cache.json"), r#"{"modrinth.x:x:1@jar":{"url":"https://cdn/x.jar","size":5,"sha1":"ab"}}"#).unwrap();
+        fs::write(dir.join("modrinth-cache.json"), r#"{"modrinth.x:x:1@jar":{"url":"https://cdn/x.jar","size":5,"sha1":"ab"},"project:x":{"categories":["utility"]}}"#).unwrap();
         let mut raw = json!({"servers":[{"minecraftVersion":"1.0","modules":[{"id":"modrinth.x:x:1@jar","type":"FabricMod"}]}]});
         expand_modrinth(&mut raw, dir.to_str().unwrap()).unwrap();
         assert_eq!(raw["servers"][0]["modules"][0]["artifact"]["size"], 5);
+        assert_eq!(raw["servers"][0]["modules"][0]["categories"][0], "utility");
+    }
+
+    fn mods() -> Value {
+        json!({"servers":[{"modules":[
+            {"id":"modrinth.a:a:1@jar","type":"FabricMod"},
+            {"id":"modrinth.b:b:1@jar","type":"FabricMod"},
+            {"id":"github.o:r:v1@jar","type":"FabricMod"}]}]})
+    }
+
+    #[test]
+    fn missing_tags_are_fetched_once_and_cached() {
+        let (mut raw, mut cache) = (mods(), json!({"project:a":{"categories":["optimization"]}}));
+        let calls = std::cell::Cell::new(0);
+        let dirty = tag_modrinth_mods(&mut raw, &mut cache, |slugs| {
+            calls.set(calls.get() + 1);
+            assert_eq!(slugs, ["b"]); // `a` is cached, github is not Modrinth
+            Ok(vec![("b".into(), json!(["decoration"]))])
+        });
+        assert!(dirty && calls.get() == 1);
+        let m = &raw["servers"][0]["modules"];
+        assert_eq!(m[0]["categories"][0], "optimization");
+        assert_eq!(m[1]["categories"][0], "decoration");
+        assert!(m[2].get("categories").is_none());
+        assert_eq!(cache["project:b"]["categories"][0], "decoration");
+    }
+
+    #[test]
+    fn failed_tag_fetch_leaves_mods_untagged_and_uncached() {
+        let (mut raw, mut cache) = (mods(), json!({}));
+        let dirty = tag_modrinth_mods(&mut raw, &mut cache, |_| Err("offline".into()));
+        assert!(!dirty);
+        assert!(raw["servers"][0]["modules"][0].get("categories").is_none());
+        assert_eq!(cache, json!({}));
     }
 }
