@@ -312,7 +312,8 @@ function markPackSeen(serv) {
  */
 async function showPackChangelog(serv) {
   const version = serv?.rawServer.version;
-  if (!version || localStorage.getItem(packSeenKey(serv)) === version) return;
+  const seen = localStorage.getItem(packSeenKey(serv));
+  if (!version || seen === version) return;
   let entries;
   try {
     entries = await rl.packChangelog();
@@ -321,7 +322,7 @@ async function showPackChangelog(serv) {
     return;
   }
   if (entries[0]?.version !== version) return;
-  const at = entries.findIndex((e) => e.version === localStorage.getItem(packSeenKey(serv)));
+  const at = entries.findIndex((e) => e.version === seen);
   const news = entries.slice(0, at === -1 ? 1 : at);
   markPackSeen(serv);
   const html = news.map((e) => `<strong>${e.version}</strong>${e.content}`).join("");
@@ -333,8 +334,8 @@ async function showPackChangelog(serv) {
 /**
  * The game exited with an error: offer the logs folder and a copyable report.
  */
-async function showCrashDialog(code, serverId, output) {
-  const logsDir = await rl.path.join(ConfigManager.getInstanceDirectory(), serverId, "logs");
+function showCrashDialog(code, serverId, output) {
+  const logsDir = rl.path.join(ConfigManager.getInstanceDirectory(), serverId, "logs");
   const report = `RedLauncher crash report\nExit code: ${code}\nServer: ${serverId}\nOS: ${navigator.userAgent}\n\n${output}`;
   setOverlayContent(
     Lang.queryJS("landing.crash.title"),
@@ -637,16 +638,15 @@ async function dlAsync() {
       proc.stderr.on("data", gameErrorListener);
 
       // Keep the tail of the game's output for the crash report.
-      const outputTail = [];
+      let tail = "";
       const keepTail = (data) => {
-        outputTail.push(...String(data).split("\n"));
-        if (outputTail.length > 200) outputTail.splice(0, outputTail.length - 200);
+        tail = (tail + data).slice(-16384);
       };
       proc.stdout.on("data", keepTail);
       proc.stderr.on("data", keepTail);
       proc.on("close", (code) => {
         if (typeof code === "number" && code !== 0) {
-          showCrashDialog(code, serv.rawServer.id, outputTail.join("\n"));
+          showCrashDialog(code, serv.rawServer.id, tail);
         }
       });
 

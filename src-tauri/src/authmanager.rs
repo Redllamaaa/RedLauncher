@@ -27,8 +27,8 @@ pub struct Env<'a> {
 enum Rej {
     Display(Value),
     Error(String),
-    /// The request never got an answer (offline).
-    Offline,
+    /// The request never got an answer (offline); carries the text to show if this was an interactive login.
+    Offline(Value),
 }
 impl From<String> for Rej {
     fn from(s: String) -> Self {
@@ -111,7 +111,10 @@ fn flow(e: &Env, entry: Option<&Value>, mode: Mode) -> R<Flow> {
         if is_ok(&r) {
             Ok(r["data"].clone())
         } else if r["microsoftErrorCode"] == microsoft::NETWORK {
-            Err(Rej::Offline)
+            match ms_err(e, &json!(0)) {
+                Rej::Display(d) => Err(Rej::Offline(d)),
+                other => Err(other),
+            }
         } else {
             Err(ms_err(e, &r["microsoftErrorCode"]))
         }
@@ -205,7 +208,7 @@ fn validate_microsoft(e: &Env, cur: &Value) -> R<bool> {
     })();
     // ponytail: offline keeps the saved login (the game starts; online servers need the network anyway).
     // A real "log in again" answer from Microsoft still returns false.
-    Ok(matches!(refreshed, Ok(()) | Err(Rej::Offline)))
+    Ok(matches!(refreshed, Ok(()) | Err(Rej::Offline(_))))
 }
 
 fn validate_selected(e: &Env) -> R {
@@ -230,11 +233,7 @@ pub fn call(e: &Env, op: &str, args: &[Value]) -> Result<Option<Value>, String> 
     };
     Ok(Some(match r {
         Ok(v) => json!({ "ok": v }),
-        Err(Rej::Display(d)) => json!({ "displayable": d }),
+        Err(Rej::Display(d) | Rej::Offline(d)) => json!({ "displayable": d }),
         Err(Rej::Error(m)) => json!({ "error": m }),
-        Err(Rej::Offline) => match displayable(e, "microsoft", "unknown") {
-            Rej::Display(d) => json!({ "displayable": d }),
-            _ => json!({ "error": "offline" }),
-        },
     }))
 }

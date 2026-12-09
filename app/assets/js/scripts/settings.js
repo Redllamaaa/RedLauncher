@@ -1507,9 +1507,8 @@ function updateRangedSlider(element, value, notch) {
  */
 function populateMemoryStatus() {
   settingsMemoryTotal.innerHTML =
-    Number((os.totalmem() - 1073741824) / 1073741824).toFixed(1) + "G";
-  settingsMemoryAvail.innerHTML =
-    Number(os.freemem() / 1073741824).toFixed(1) + "G";
+    Number((os.totalmem() - GIB) / GIB).toFixed(1) + "G";
+  settingsMemoryAvail.innerHTML = Number(os.freemem() / GIB).toFixed(1) + "G";
 }
 
 /**

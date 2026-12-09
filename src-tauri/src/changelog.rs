@@ -62,15 +62,17 @@ pub fn parse_pack(md: &str) -> Vec<Value> {
 
 /// Blocks on the network: call from an async endpoint.
 pub fn fetch_pack() -> Result<Vec<Value>, String> {
-    let agent: ureq::Agent = ureq::Agent::config_builder().timeout_global(Some(Duration::from_secs(10))).build().into();
-    let md = agent.get(PACK_URL).header("User-Agent", "RedLauncher").call().map_err(|e| e.to_string())?.body_mut().read_to_string().map_err(|e| e.to_string())?;
+    let md = agent().get(PACK_URL).header("User-Agent", "RedLauncher").call().map_err(|e| e.to_string())?.body_mut().read_to_string().map_err(|e| e.to_string())?;
     Ok(parse_pack(&md))
+}
+
+fn agent() -> ureq::Agent {
+    ureq::Agent::config_builder().timeout_global(Some(Duration::from_secs(10))).build().into()
 }
 
 /// Blocks on the network: call from an async endpoint.
 pub fn fetch() -> Result<Vec<Value>, String> {
-    let agent: ureq::Agent = ureq::Agent::config_builder().timeout_global(Some(Duration::from_secs(10))).build().into();
-    let mut res = agent
+    let mut res = agent()
         .get(RELEASES_URL)
         .header("User-Agent", "RedLauncher")
         .header("Accept", "application/vnd.github+json")

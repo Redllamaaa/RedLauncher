@@ -244,10 +244,10 @@
       try {
         fail(await withProgress(
           () => dlCall("validate", ConfigManager.getCommonDirectory(), ConfigManager.getInstanceDirectory(), ConfigManager.getLauncherDirectory(), serverId, false),
-          (m) => { if (m.response === "validateComplete") invalid = m.invalidCount; else if (m.response === "validateProgress" && onPercent) onPercent(m.percent / 2); },
+          (m) => { if (m.response === "validateComplete") invalid = m.invalidCount; else if (m.response === "validateProgress") onPercent(m.percent / 2); },
         ));
         if (invalid > 0) {
-          fail(await withProgress(() => dlCall("download"), (m) => { if (m.response === "downloadProgress" && onPercent) onPercent(50 + m.percent / 2); }));
+          fail(await withProgress(() => dlCall("download"), (m) => { if (m.response === "downloadProgress") onPercent(50 + m.percent / 2); }));
         }
       } finally {
         await dlCall("destroy");
