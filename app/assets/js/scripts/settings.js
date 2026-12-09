@@ -1080,6 +1080,7 @@ async function reloadDropinMods() {
   bindDropinModsRemoveButton();
   bindDropinModFileSystemButton();
   bindModsToggleSwitch();
+  filterMods(); // the list was rebuilt: keep the active search
 }
 
 // Shaderpack
