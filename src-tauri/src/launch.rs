@@ -84,7 +84,7 @@ pub fn run(app: &tauri::AppHandle, server_id: &str, platform: &str, arch: &str, 
             Ok(json!({ "spawned": spawned }))
         }
         Err(e) => {
-            eprintln!("Error during launch: {e}");
+            crate::log(&format!("Error during launch: {e}"));
             failure("errorDuringLaunchTitle", t("checkConsoleForDetails"))
         }
     }

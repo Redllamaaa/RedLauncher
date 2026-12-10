@@ -303,7 +303,19 @@ pub fn validatable_java_paths(env: &Env, data_dir: &str) -> R<Vec<String>> {
         }
     };
     match env.platform.as_str() {
-        "win32" => return Err("Windows Java discovery is not ported".into()),
+        // ponytail: no registry lookup; covers common vendor dirs under Program Files, add reg scan if a JDK elsewhere is missed
+        "win32" => {
+            let vendors = ["Java", "Eclipse Adoptium", "Eclipse Foundation", "AdoptOpenJDK", "Amazon Corretto", "Microsoft", "Zulu", "BellSoft", "Semeru", "Temurin"];
+            let mut dirs = vec![runtime];
+            for pf in ["ProgramFiles", "ProgramFiles(x86)", "ProgramW6432"] {
+                if let Ok(base) = std::env::var(pf) {
+                    dirs.extend(vendors.iter().map(|v| path_join(&base, v)));
+                }
+            }
+            let mut seen = std::collections::HashSet::new();
+            dirs.retain(|d| seen.insert(d.to_lowercase()));
+            add(dir_discover(env, &dirs));
+        }
         "darwin" => {
             add(dir_discover(env, &["/Library/Java/JavaVirtualMachines".into(), runtime]));
             let plug = "/Library/Internet Plug-Ins/JavaAppletPlugin.plugin".to_string();
@@ -311,7 +323,16 @@ pub fn validatable_java_paths(env: &Env, data_dir: &str) -> R<Vec<String>> {
                 add(vec![plug]);
             }
         }
-        "linux" => add(dir_discover(env, &["/usr/lib/jvm".into(), runtime])),
+        // ponytail: fixed distro/SDKMAN dirs only; no PATH/`update-alternatives` scan
+        "linux" => {
+            let mut dirs: Vec<String> = ["/usr/lib/jvm", "/usr/lib64/jvm", "/usr/java", "/opt/java", "/opt/jdk"].map(Into::into).into();
+            if let Ok(h) = std::env::var("HOME") {
+                dirs.push(path_join(&h, ".sdkman/candidates/java"));
+                dirs.push(path_join(&h, ".jdks"));
+            }
+            dirs.push(runtime);
+            add(dir_discover(env, &dirs));
+        }
         _ => {}
     }
     Ok(paths)

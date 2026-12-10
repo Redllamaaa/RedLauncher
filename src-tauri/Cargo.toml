@@ -1,6 +1,6 @@
 [package]
 name = "redlauncher"
-version = "1.0.11"
+version = "1.0.12"
 edition = "2021"
 
 [lib]
@@ -14,7 +14,7 @@ toml = "0.8"
 serde = { version = "1", features = ["derive"] }
 
 [dependencies]
-tauri = { version = "2", features = [] }
+tauri = { version = "2", features = ["devtools"] }
 serde_json = { version = "1", features = ["preserve_order"] }
 toml = "0.8"
 serde = { version = "1", features = ["derive"] }
