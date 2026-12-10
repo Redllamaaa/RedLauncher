@@ -56,7 +56,10 @@ jobs:
         env:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
-        run: npx --yes @tauri-apps/cli@2 build ${{ matrix.args }}
+        # The CLI checks frontendDist exists before cargo runs; build.rs then fills web/.
+        run: |
+          mkdir -p ../web
+          npx --yes @tauri-apps/cli@2 build ${{ matrix.args }}
         working-directory: src-tauri
         shell: bash
 
