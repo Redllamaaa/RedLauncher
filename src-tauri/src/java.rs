@@ -424,7 +424,7 @@ pub fn extract_jdk(env: &Env, archive: &str) -> R<Option<String>> {
     let io = |e: &dyn std::fmt::Display| format!("Error: {e}");
     if archive.ends_with("zip") {
         let mut z = zip::ZipArchive::new(std::fs::File::open(archive).map_err(|e| io(&e))?).map_err(|e| io(&e))?;
-        let first = z.file_names().next().map(root_of);
+        let first = z.file_names().next().and_then(|n| n.ok()).map(|n| root_of(&n));
         z.extract(dir).map_err(|e| io(&e))?;
         let _ = std::fs::remove_file(archive);
         Ok(first)

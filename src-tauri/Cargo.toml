@@ -28,7 +28,7 @@ open = "5"
 rfd = "0.15"
 pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
 ureq = { version = "3", features = ["json", "gzip"] }
-zip = { version = "2", default-features = false, features = ["deflate"] }
+zip = { version = "9", default-features = false, features = ["deflate"] }
 tar = "0.4"
 flate2 = "1"
 sha1 = "0.10"
