@@ -114,25 +114,15 @@ fn build_web(root: &Path) -> R<()> {
     fs::write(out.join("index.html"), page).map_err(|e| e.to_string())?;
 
     let io = |e: std::io::Error| e.to_string();
-    let nm = root.join("node_modules");
-    fs::create_dir_all(out.join("vendor/helios-distribution-types")).map_err(io)?;
-    fs::copy(nm.join("jquery/dist/jquery.min.js"), out.join("vendor/jquery.js")).map_err(|e| format!("jquery (run npm ci): {e}"))?;
+    copy_dir(&app.join("vendor"), &out.join("vendor")).map_err(io)?;
     copy_dir(&app.join("assets"), &out.join("assets")).map_err(io)?;
-
-    // helios-distribution-types' spec files are plain CommonJS with no requires: served as scripts, wrapped
-    // in a function scope that fills `window.rlTypes` (a bare `var Type` would become a global and clash
-    // with `const { Type } = require(...)` in the renderer scripts).
-    for f in ["type", "java", "system"] {
-        let src = fs::read_to_string(nm.join(format!("helios-distribution-types/build/spec/{f}.js"))).map_err(|e| format!("{f}.js (run npm ci): {e}"))?;
-        fs::write(out.join(format!("vendor/helios-distribution-types/{f}.js")), format!("window.rlTypes = window.rlTypes || {{}};\n(function (exports) {{\n{src}\n}})(window.rlTypes);\n")).map_err(io)?;
-    }
 
     Ok(())
 }
 
 fn main() {
     let root: PathBuf = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
-    for p in ["../app", "../node_modules/jquery/dist/jquery.min.js", "../node_modules/helios-distribution-types/build/spec", "build.rs", "src/lang.rs"] {
+    for p in ["../app", "build.rs", "src/lang.rs"] {
         println!("cargo:rerun-if-changed={p}");
     }
     if let Err(e) = build_web(&root) {
