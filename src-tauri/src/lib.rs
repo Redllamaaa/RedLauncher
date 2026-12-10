@@ -18,7 +18,6 @@ pub mod msftwindow;
 pub mod mojangutils;
 pub mod semverutil;
 pub mod shell;
-pub mod serverstatus;
 pub mod statusping;
 
 use std::collections::HashMap;
@@ -29,45 +28,11 @@ use tauri::{Emitter, Manager};
 struct AppState {
     config: Mutex<config::ConfigManager>,
     distro: Mutex<distroapi::DistributionApi>,
-    mojang: Mutex<mojangrest::MojangRest>,
     lang: lang::Lang,
     dl: dl::api::State,
     pb: processbuilder::State,
     discord: shell::Discord,
     updater: shell::Updater,
-}
-
-/// The renderer's `ConfigManager.<op>(...args)`. JS `undefined` comes back as `null`.
-#[tauri::command]
-fn config_call(state: tauri::State<AppState>, op: String, args: Vec<serde_json::Value>) -> Result<serde_json::Value, String> {
-    let mut cm = state.config.lock().map_err(|e| e.to_string())?;
-    let r = config::call(&mut cm, &op, &args)?;
-    // Same as the JS renderer: every mutation is persisted by an explicit `save`.
-    Ok(r.unwrap_or(serde_json::Value::Null))
-}
-
-#[tauri::command]
-fn config_save(state: tauri::State<AppState>) -> Result<(), String> {
-    state.config.lock().map_err(|e| e.to_string())?.save()
-}
-
-/// The whole config, so the renderer can answer its synchronous getters from memory.
-#[tauri::command]
-fn config_snapshot(state: tauri::State<AppState>) -> Result<serde_json::Value, String> {
-    state.config.lock().map_err(|e| e.to_string())?.snapshot()
-}
-
-/// `LangLoader.query(id, placeholders)`; `undefined` comes back as `null`.
-#[tauri::command]
-fn lang_query(state: tauri::State<AppState>, id: String, placeholders: Option<HashMap<String, String>>) -> Result<Option<String>, String> {
-    state.lang.query(&id, placeholders.as_ref()).map_err(|e| format!("{e:?}"))
-}
-
-#[tauri::command]
-async fn get_server_status(address: String, port: Option<u16>) -> Result<serverstatus::Status, String> {
-    tauri::async_runtime::spawn_blocking(move || serverstatus::get_status(&address, port))
-        .await
-        .map_err(|e| e.to_string())?
 }
 
 /// Electron's `userData` for this app was `<config dir>/RedLauncher`: keep it so existing
@@ -135,14 +100,6 @@ fn rlsync(app: &tauri::AppHandle, path: &str, body: &[u8]) -> serde_json::Value 
                 other => Err(format!("unknown distro_api op {other}")),
             }
         }
-        "/semver" => match op {
-            "prerelease" => Ok(Some(semverutil::prerelease(args.first().and_then(Value::as_str).unwrap_or_default()))),
-            "satisfies" => {
-                let a = |i: usize| args.get(i).and_then(Value::as_str).unwrap_or_default();
-                Ok(Some(json!(semverutil::satisfies(a(0), a(1)))))
-            }
-            other => Err(format!("unknown semver op {other}")),
-        },
         "/os" => {
             let mut sys = sysinfo::System::new();
             sys.refresh_memory();
@@ -158,15 +115,7 @@ fn rlsync(app: &tauri::AppHandle, path: &str, body: &[u8]) -> serde_json::Value 
         }
         // Runs `java` and does network and disk work: the renderer calls this with an async `fetch`.
         "/java_call" => java::call(&java::Env { platform: node_platform().into(), arch: node_arch().into() }, op, &args),
-        // `status` hits the network, so the renderer calls it with an async `fetch`; the rest are pure.
-        "/mojang_rest" => match op {
-            "status" => {
-                let state = app.state::<AppState>();
-                let mut api = state.mojang.lock().map_err(|e| e.to_string())?;
-                mojangrest::call(&mut api, op, &args)
-            }
-            _ => mojangrest::call(&mut mojangrest::MojangRest::default(), op, &args),
-        },
+        "/mojang_rest" => mojangrest::call(op, &args),
         // Network (never holds the config lock across a request): async `fetch`.
         "/authmanager" => {
             let state = app.state::<AppState>();
@@ -418,11 +367,10 @@ pub fn run() {
             cm.load()?;
             // What preloader.js did: clear the natives folder in case a previous launch ended unexpectedly.
             let _ = std::fs::remove_dir_all(std::env::temp_dir().join(cm.get_temp_native_folder()));
-            app.manage(AppState { config: Mutex::new(cm), distro: Mutex::new(distroapi::DistributionApi::default()), mojang: Mutex::new(mojangrest::MojangRest::default()), lang: lang::Lang::setup().map_err(|e| format!("{e:?}"))?, dl: Default::default(), pb: Default::default(), discord: Default::default(), updater: Default::default() });
+            app.manage(AppState { config: Mutex::new(cm), distro: Mutex::new(distroapi::DistributionApi::default()), lang: lang::Lang::setup().map_err(|e| format!("{e:?}"))?, dl: Default::default(), pb: Default::default(), discord: Default::default(), updater: Default::default() });
             let _ = app.state::<AppState>().pb.app.set(app.handle().clone());
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![config_call, config_save, config_snapshot, lang_query, get_server_status])
         .run(tauri::generate_context!())
         .expect("error while running RedLauncher");
 }

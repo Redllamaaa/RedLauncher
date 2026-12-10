@@ -1,5 +1,5 @@
 /**
- * Script for landing.ejs
+ * Script for landing.html
  */
 // Requirements
 const { MojangRestAPI, getServerStatus } = rl.mojang;
@@ -683,11 +683,6 @@ async function dlAsync() {
 
 // DOM Cache
 const newsContent = document.getElementById("newsContent");
-const newsArticleTitle = document.getElementById("newsArticleTitle");
-const newsArticleDate = document.getElementById("newsArticleDate");
-const newsArticleAuthor = document.getElementById("newsArticleAuthor");
-const newsArticleComments = document.getElementById("newsArticleComments");
-const newsNavigationStatus = document.getElementById("newsNavigationStatus");
 const newsArticleContentScrollable = document.getElementById(
   "newsArticleContentScrollable",
 );
@@ -817,10 +812,7 @@ newsErrorRetry.onclick = () => {
 };
 
 newsArticleContentScrollable.onscroll = (e) => {
-  if (
-    e.target.scrollTop >
-    Number.parseFloat($(".newsArticleSpacerTop").css("height"))
-  ) {
+  if (e.target.scrollTop > 15) {
     newsContent.setAttribute("scrolled", "");
   } else {
     newsContent.removeAttribute("scrolled");
@@ -888,6 +880,7 @@ async function initNews() {
     const cached = ConfigManager.getNewsCache();
     let newHash = await digestMessage(lN.content);
     let newDate = new Date(lN.date);
+    if (Number.isNaN(+newDate)) newDate = new Date(0); // the heading date is free text
     let isNew = false;
 
     if (cached.date != null && cached.content != null) {
@@ -920,27 +913,8 @@ async function initNews() {
       ConfigManager.save();
     }
 
-    const switchHandler = (forward) => {
-      let cArt = parseInt(newsContent.getAttribute("article"));
-      let nxtArt = forward
-        ? cArt >= newsArr.length - 1
-          ? 0
-          : cArt + 1
-        : cArt <= 0
-          ? newsArr.length - 1
-          : cArt - 1;
-
-      displayArticle(newsArr[nxtArt], nxtArt + 1);
-    };
-
-    document.getElementById("newsNavigateRight").onclick = () => {
-      switchHandler(true);
-    };
-    document.getElementById("newsNavigateLeft").onclick = () => {
-      switchHandler(false);
-    };
     await $("#newsErrorContainer").fadeOut(250).promise();
-    displayArticle(newsArr[0], 1);
+    renderTimeline(newsArr);
     await $("#newsContent").fadeIn(250).promise();
   }
 }
@@ -951,20 +925,7 @@ async function initNews() {
  * open the news UI.
  */
 document.addEventListener("keydown", (e) => {
-  if (newsActive) {
-    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-      document
-        .getElementById(
-          e.key === "ArrowRight" ? "newsNavigateRight" : "newsNavigateLeft",
-        )
-        .click();
-    }
-    // Interferes with scrolling an article using the down arrow.
-    // Not sure of a straight forward solution at this point.
-    // if(e.key === 'ArrowDown'){
-    //     document.getElementById('newsButton').click()
-    // }
-  } else {
+  if (!newsActive) {
     if (getCurrentView() === VIEWS.landing) {
       if (e.key === "ArrowUp") {
         document.getElementById("newsButton").click();
@@ -974,49 +935,30 @@ document.addEventListener("keydown", (e) => {
 });
 
 /**
- * Display a news article on the UI.
+ * Render every entry as a vertical timeline (newest first).
  *
- * @param {Object} articleObject The article meta object.
- * @param {number} index The article index.
+ * @param {Object[]} articles The change log entries (`title`, `date`, `content` as HTML).
  */
-function displayArticle(articleObject, index) {
-  newsArticleTitle.innerHTML = articleObject.title;
-  newsArticleTitle.href = articleObject.link;
-  newsArticleAuthor.innerHTML = articleObject.author
-    ? "by " + articleObject.author
-    : "";
-  newsArticleDate.innerHTML = articleObject.date;
-  newsArticleComments.innerHTML = articleObject.comments;
-  newsArticleComments.href = articleObject.commentsLink;
+function renderTimeline(articles) {
+  const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" })[c]);
   newsArticleContentScrollable.innerHTML =
-    "<div id=\"newsArticleContentWrapper\"><div class=\"newsArticleSpacerTop\"></div>" +
-    articleObject.content +
-    "<div class=\"newsArticleSpacerBot\"></div></div>";
-  newsNavigationStatus.innerHTML = Lang.query(
-    "ejs.landing.newsNavigationStatus",
-    { currentPage: index, totalPages: newsArr.length },
-  );
-  newsContent.setAttribute("article", index - 1);
+    "<ol class=\"newsTimeline\">" +
+    articles
+      .map((a) => `<li class="newsTimelineItem"><div class="newsTimelineHead"><span class="newsTimelineTitle">${esc(a.title)}</span>${a.date ? `<span class="newsTimelineDate">${esc(a.date)}</span>` : ""}</div><div class="newsTimelineBody">${a.content}</div></li>`)
+      .join("") +
+    "</ol>";
 }
 
 /**
- * Load the change logs (the launcher's GitHub release notes).
+ * Load the change logs (the CDN changelog.md, see `showPackChangelog`).
  */
 async function loadNews() {
   try {
-    const releases = await rl.changelog();
-    const articles = releases.map((r) => ({
-      link: r.link,
-      title: r.title,
-      date: new Date(r.date).toLocaleDateString("en-US", {
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-      }),
-      author: r.author,
-      content: r.content,
-      comments: Lang.queryJS("landing.news.viewOnGithub"),
-      commentsLink: r.link,
+    const articles = (await rl.packChangelog()).map((e) => ({
+      title: `v${e.version}`,
+      date: e.date,
+      content: e.content,
+      comments: "",
     }));
     return { articles };
   } catch (err) {

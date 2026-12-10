@@ -45,19 +45,20 @@ const PACK_URL: &str = "https://cdn.redllamaaa.uk/launcher/changelog.md";
 
 /// The modpack's `changelog.md`: every `## <version> [anything]` heading starts an entry (newest first),
 /// the markdown under it is the notes. Text before the first heading is ignored.
-/// `[{ version, content (HTML) }]`
+/// `[{ version, date (the rest of the heading, may be empty), content (HTML) }]`
 pub fn parse_pack(md: &str) -> Vec<Value> {
-    let mut entries: Vec<(String, String)> = vec![];
+    let mut entries: Vec<(String, String, String)> = vec![];
     for line in md.lines() {
         if let Some(h) = line.strip_prefix("## ") {
             let v = h.split_whitespace().next().unwrap_or_default();
-            entries.push((v.strip_prefix('v').unwrap_or(v).to_string(), String::new()));
-        } else if let Some((_, body)) = entries.last_mut() {
+            let date = h.trim_start()[v.len()..].trim_start_matches(|c: char| c == '-' || c.is_whitespace());
+            entries.push((v.strip_prefix('v').unwrap_or(v).to_string(), date.trim_end().to_string(), String::new()));
+        } else if let Some((_, _, body)) = entries.last_mut() {
             body.push_str(line);
             body.push('\n');
         }
     }
-    entries.into_iter().map(|(version, body)| json!({ "version": version, "content": render(&body) })).collect()
+    entries.into_iter().map(|(version, date, body)| json!({ "version": version, "date": date, "content": render(&body) })).collect()
 }
 
 /// Blocks on the network: call from an async endpoint.
@@ -91,6 +92,7 @@ mod tests {
         let out = parse_pack("# Pack\nignored\n\n## v1.0.1 - 2026-12-09\n- <b>x</b>\n- y\n\n## 1.0.0\n- first\n");
         assert_eq!(out.len(), 2);
         assert_eq!(out[0]["version"], "1.0.1");
+        assert_eq!(out[0]["date"], "2026-12-09");
         let c = out[0]["content"].as_str().unwrap();
         assert!(c.contains("<li>y</li>") && c.contains("&lt;b&gt;") && !c.contains("ignored"));
         assert_eq!(out[1]["version"], "1.0.0");

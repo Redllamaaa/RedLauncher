@@ -88,7 +88,7 @@
     getEnabledShaderpack: (...a) => dropin.getEnabledShaderpack(...a),
     setEnabledShaderpack: (...a) => dropin.setEnabledShaderpack(...a),
     scanForResourcepacks: (...a) => dropin.scanForResourcepacks(...a),
-    importFrom: (...a) => dropin.importFrom(...a),
+    importFrom: (...a) => rpcAsync("dropin_call", { op: "importFrom", args: a }), // async: copying saves can take a while
     addShaderpacks: (files, dir) => dropin.addShaderpacks(Array.from(files, (f) => ({ name: f.name, path: f.path })), dir),
   };
 
@@ -182,9 +182,7 @@
   // classes only add the lookup methods of the originals.
   class DistroModule {
     constructor(m) { Object.assign(this, m); this.subModules = m.subModules.map((x) => new DistroModule(x)); }
-    getRequired() { return this.required; }
     getVersionlessMavenIdentifier() { const c = this.mavenComponents; return MavenUtil.mavenComponentsToVersionlessIdentifier(c.group, c.artifact, c.classifier); }
-    hasSubModules() { return this.subModules.length > 0; }
   }
   class DistroServer {
     constructor(s) { Object.assign(this, s); this.modules = s.modules.map((x) => new DistroModule(x)); }
@@ -313,15 +311,8 @@
     mojang: { MojangRestAPI, getServerStatus: (protocol, hostname, port) => rpcAsync("server_status", { op: "getServerStatus", args: [protocol, hostname, port] }) },
     window: win, app, platform: app.platform, arch: app.arch, isDev: app.isDev,
     path: { join: (...parts) => rpc("path", { args: parts }) },
-    os: proxy("os"), semver: proxy("semver"),
+    os: proxy("os"),
   };
-
-  // Self-check in debug builds: prints to the app's stderr.
-  try {
-    rpc("log", { msg: `rl ready: resWidth=${ConfigManager.getGameWidth()} title=${LangLoader.queryEJS("app.title")} v${app.getVersion()} ${app.platform} events=${typeof window.__TAURI__?.event?.listen}` });
-  } catch (e) {
-    log(`rl self-check FAILED: ${e}`);
-  }
 
   // What preloader.js did under Electron before the page ran: load (and cache) the distribution index and
   // pick a default server. `distributionReady` resolves with whether it loaded.
@@ -336,14 +327,6 @@
     };
     DistroAPI.getDistribution().then((d) => { log(`preload: distribution loaded: ${d ? d.servers.length + " servers" : d}`); onDistroLoad(d); }).catch((err) => { log(`Failed to load the distribution index: ${err}`); onDistroLoad(null); });
   });
-
-  // Debug builds only (the log endpoint is a no-op in release): what the page looks like a moment
-  // after startup, since there is no devtools-free way to see it from the terminal.
-  setTimeout(() => {
-    const visible = [...document.querySelectorAll("#main > div, #main > *")].filter((e) => getComputedStyle(e).display !== "none").map((e) => e.id || e.tagName);
-    const view = (() => { try { return currentView; } catch (_) { return "(unset)"; } })();
-    log(`page state: currentView=${view} visible=[${visible}] bg=${document.body.style.backgroundImage || "-"} overlay=${getComputedStyle(document.getElementById("overlayContainer") || document.body).display}`);
-  }, 4000);
 
   // Random background per launch, as the Electron main process picked it. The shim runs from
   // <head>, so wait for <body> to exist (before uibinder reads it).

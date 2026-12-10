@@ -2,22 +2,22 @@
     <div id="settingsContainerLeft">
         <div id="settingsNavContainer">
             <div id="settingsNavHeader">
-                <span id="settingsNavHeaderText"><%- lang('settings.navHeaderText') %></span>
+                <span id="settingsNavHeaderText">{{settings.navHeaderText}}</span>
             </div>
             <div id="settingsNavItemsContainer">
                 <div id="settingsNavItemsContent">
-                    <button class="settingsNavItem" rSc="settingsTabAccount" id="settingsNavAccount" selected><%- lang('settings.navAccount') %></button>
-                    <button class="settingsNavItem" rSc="settingsTabMinecraft"><%- lang('settings.navMinecraft') %></button>
-                    <button class="settingsNavItem" rSc="settingsTabMods"><%- lang('settings.navMods') %></button>
-                    <button class="settingsNavItem" rSc="settingsTabPacks"><%- lang('settings.navPacks') %></button>
-                    <button class="settingsNavItem" rSc="settingsTabJava"><%- lang('settings.navJava') %></button>
-                    <button class="settingsNavItem" rSc="settingsTabLauncher"><%- lang('settings.navLauncher') %></button>
+                    <button class="settingsNavItem" rSc="settingsTabAccount" id="settingsNavAccount" selected>{{settings.navAccount}}</button>
+                    <button class="settingsNavItem" rSc="settingsTabMinecraft">{{settings.navMinecraft}}</button>
+                    <button class="settingsNavItem" rSc="settingsTabMods">{{settings.navMods}}</button>
+                    <button class="settingsNavItem" rSc="settingsTabPacks">{{settings.navPacks}}</button>
+                    <button class="settingsNavItem" rSc="settingsTabJava">{{settings.navJava}}</button>
+                    <button class="settingsNavItem" rSc="settingsTabLauncher">{{settings.navLauncher}}</button>
                     <div class="settingsNavSpacer"></div>
-                    <button class="settingsNavItem" rSc="settingsTabAbout"><%- lang('settings.navAbout') %></button>
-                    <button class="settingsNavItem" rSc="settingsTabUpdate" id="settingsNavUpdate"><%- lang('settings.navUpdates') %></button>
+                    <button class="settingsNavItem" rSc="settingsTabAbout">{{settings.navAbout}}</button>
+                    <button class="settingsNavItem" rSc="settingsTabUpdate" id="settingsNavUpdate">{{settings.navUpdates}}</button>
                     <div id="settingsNavContentBottom">
                         <div class="settingsNavDivider"></div>
-                        <button id="settingsNavDone"><%- lang('settings.navDone') %></button>
+                        <button id="settingsNavDone">{{settings.navDone}}</button>
                     </div>
                 </div>
             </div>
@@ -26,8 +26,8 @@
     <div id="settingsContainerRight">
         <div id="settingsTabAccount" class="settingsTab">
             <div class="settingsTabHeader">
-                <span class="settingsTabHeaderText"><%- lang('settings.tabAccountHeaderText') %></span>
-                <span class="settingsTabHeaderDesc"><%- lang('settings.tabAccountHeaderDesc') %></span>
+                <span class="settingsTabHeaderText">{{settings.tabAccountHeaderText}}</span>
+                <span class="settingsTabHeaderDesc">{{settings.tabAccountHeaderDesc}}</span>
             </div>
             <div class="settingsAuthAccountTypeContainer">
                 <div class="settingsAuthAccountTypeHeader">
@@ -38,10 +38,10 @@
                             <path fill="#05a6f0" d="M1 12h10v10H1z" />
                             <path fill="#ffba08" d="M12 12h10v10H12z" />
                         </svg>
-                        <span><%- lang('settings.microsoftAccount') %></span>
+                        <span>{{settings.microsoftAccount}}</span>
                     </div>
                     <div class="settingsAuthAccountTypeHeaderRight">
-                        <button class="settingsAddAuthAccount" id="settingsAddMicrosoftAccount"><%- lang('settings.addMicrosoftAccount') %></button>
+                        <button class="settingsAddAuthAccount" id="settingsAddMicrosoftAccount">{{settings.addMicrosoftAccount}}</button>
                     </div>
                 </div>
                 
@@ -53,11 +53,11 @@
         </div>
         <div id="settingsTabMinecraft" class="settingsTab" style="display: none;">
             <div class="settingsTabHeader">
-                <span class="settingsTabHeaderText"><%- lang('settings.minecraftTabHeaderText') %></span>
-                <span class="settingsTabHeaderDesc"><%- lang('settings.minecraftTabHeaderDesc') %></span>
+                <span class="settingsTabHeaderText">{{settings.minecraftTabHeaderText}}</span>
+                <span class="settingsTabHeaderDesc">{{settings.minecraftTabHeaderDesc}}</span>
             </div>
             <div id="settingsGameResolutionContainer">
-                <span class="settingsFieldTitle"><%- lang('settings.gameResolutionTitle') %></span>
+                <span class="settingsFieldTitle">{{settings.gameResolutionTitle}}</span>
                 <div id="settingsGameResolutionContent">
                     <input type="number" id="settingsGameWidth" min="0" cValue="GameWidth">
                     <div id="settingsGameResolutionCross">&#10006;</div>
@@ -66,7 +66,7 @@
             </div>
             <div class="settingsFieldContainer">
                 <div class="settingsFieldLeft">
-                    <span class="settingsFieldTitle"><%- lang('settings.launchFullscreenTitle') %></span>
+                    <span class="settingsFieldTitle">{{settings.launchFullscreenTitle}}</span>
                 </div>
                 <div class="settingsFieldRight">
                     <label class="toggleSwitch">
@@ -77,7 +77,7 @@
             </div>
             <div class="settingsFieldContainer">
                 <div class="settingsFieldLeft">
-                    <span class="settingsFieldTitle"><%- lang('settings.autoConnectTitle') %></span>
+                    <span class="settingsFieldTitle">{{settings.autoConnectTitle}}</span>
                 </div>
                 <div class="settingsFieldRight">
                     <label class="toggleSwitch">
@@ -88,7 +88,7 @@
             </div>
             <div class="settingsFieldContainer">
                 <div class="settingsFieldLeft">
-                    <span class="settingsFieldTitle"><%- lang('settings.closeLauncherOnLaunch') %></span>
+                    <span class="settingsFieldTitle">{{settings.closeLauncherOnLaunch}}</span>
                 </div>
                 <div class="settingsFieldRight">
                     <label class="toggleSwitch">
@@ -99,8 +99,8 @@
             </div>
             <div class="settingsFieldContainer">
                 <div class="settingsFieldLeft">
-                    <span class="settingsFieldTitle"><%- lang('settings.launchDetachedTitle') %></span>
-                    <span class="settingsFieldDesc"><%- lang('settings.launchDetachedDesc') %></span>
+                    <span class="settingsFieldTitle">{{settings.launchDetachedTitle}}</span>
+                    <span class="settingsFieldDesc">{{settings.launchDetachedDesc}}</span>
                 </div>
                 <div class="settingsFieldRight">
                     <label class="toggleSwitch">
@@ -112,8 +112,8 @@
         </div>
         <div id="settingsTabMods" class="settingsTab" style="display: none;">
             <div class="settingsTabHeader">
-                <span class="settingsTabHeaderText"><%- lang('settings.tabModsHeaderText') %></span>
-                <span class="settingsTabHeaderDesc"><%- lang('settings.tabModsHeaderDesc') %></span>
+                <span class="settingsTabHeaderText">{{settings.tabModsHeaderText}}</span>
+                <span class="settingsTabHeaderDesc">{{settings.tabModsHeaderDesc}}</span>
             </div>
             <div class="settingsSelServContainer">
                 <div class="settingsSelServContent">
@@ -121,32 +121,32 @@
                 </div>
                 <div class="settingsSwitchServerContainer">
                     <div class="settingsSwitchServerContent">
-                        <button class="settingsSwitchServerButton"><%- lang('settings.switchServerButton') %></button>
+                        <button class="settingsSwitchServerButton">{{settings.switchServerButton}}</button>
                     </div>
                 </div>
             </div>
-            <input id="settingsModsSearch" type="search" placeholder="<%- lang('settings.searchMods') %>" autocomplete="off">
+            <input id="settingsModsSearch" type="search" placeholder="{{settings.searchMods}}" autocomplete="off">
             <div id="settingsModsSwitch" role="tablist">
-                <button role="tab" data-pane="opt" aria-selected="true"><%- lang('settings.optionalMods') %></button>
-                <button role="tab" data-pane="req" aria-selected="false"><%- lang('settings.requiredMods') %></button>
-                <button role="tab" data-pane="other" aria-selected="false"><%- lang('settings.modsPaneOther') %></button>
+                <button role="tab" data-pane="opt" aria-selected="true">{{settings.optionalMods}}</button>
+                <button role="tab" data-pane="req" aria-selected="false">{{settings.requiredMods}}</button>
+                <button role="tab" data-pane="other" aria-selected="false">{{settings.modsPaneOther}}</button>
             </div>
             <div id="settingsModsContainer" pane="opt">
                 <div id="settingsReqModsContainer" data-pane="req">
-                    <div class="settingsModsHeader"><%- lang('settings.requiredMods') %></div>
+                    <div class="settingsModsHeader">{{settings.requiredMods}}</div>
                     <div id="settingsReqModsContent">
 
                     </div>
                 </div>
                 <div id="settingsOptModsContainer" data-pane="opt">
-                    <div class="settingsModsHeader"><span><%- lang('settings.optionalMods') %></span><span class="settingsModsActions"><span class="settingsModsCount"></span><button class="settingsModsBulk" data-bulk="on"><%- lang('settings.enableAll') %></button><button class="settingsModsBulk" data-bulk="off"><%- lang('settings.disableAll') %></button></span></div>
+                    <div class="settingsModsHeader"><span>{{settings.optionalMods}}</span><span class="settingsModsActions"><span class="settingsModsCount"></span><button class="settingsModsBulk" data-bulk="on">{{settings.enableAll}}</button><button class="settingsModsBulk" data-bulk="off">{{settings.disableAll}}</button></span></div>
                     <div id="settingsOptModsContent">
                         
                     </div>
                 </div>
                 <div id="settingsDropinModsContainer" data-pane="other">
-                    <div class="settingsModsHeader"><span><%- lang('settings.dropinMods') %></span><span class="settingsModsActions"><span class="settingsModsCount"></span><button class="settingsModsBulk" data-bulk="on"><%- lang('settings.enableAll') %></button><button class="settingsModsBulk" data-bulk="off"><%- lang('settings.disableAll') %></button></span></div>
-                    <button id="settingsDropinFileSystemButton"><%- lang('settings.addMods') %> <span id="settingsDropinRefreshNote"><%- lang('settings.dropinRefreshNote') %></span></button>
+                    <div class="settingsModsHeader"><span>{{settings.dropinMods}}</span><span class="settingsModsActions"><span class="settingsModsCount"></span><button class="settingsModsBulk" data-bulk="on">{{settings.enableAll}}</button><button class="settingsModsBulk" data-bulk="off">{{settings.disableAll}}</button></span></div>
+                    <button id="settingsDropinFileSystemButton">{{settings.addMods}} <span id="settingsDropinRefreshNote">{{settings.dropinRefreshNote}}</span></button>
                     <div id="settingsDropinModsContent">
                         
                     </div>
@@ -155,8 +155,8 @@
         </div>
         <div id="settingsTabPacks" class="settingsTab" style="display: none;">
             <div class="settingsTabHeader">
-                <span class="settingsTabHeaderText"><%- lang('settings.tabPacksHeaderText') %></span>
-                <span class="settingsTabHeaderDesc"><%- lang('settings.tabPacksHeaderDesc') %></span>
+                <span class="settingsTabHeaderText">{{settings.tabPacksHeaderText}}</span>
+                <span class="settingsTabHeaderDesc">{{settings.tabPacksHeaderDesc}}</span>
             </div>
             <div class="settingsSelServContainer">
                 <div class="settingsSelServContent">
@@ -164,27 +164,28 @@
                 </div>
                 <div class="settingsSwitchServerContainer">
                     <div class="settingsSwitchServerContent">
-                        <button class="settingsSwitchServerButton"><%- lang('settings.switchServerButton') %></button>
+                        <button class="settingsSwitchServerButton">{{settings.switchServerButton}}</button>
                     </div>
                 </div>
             </div>
             <div id="settingsPacksContainer">
                 <div id="settingsImportContainer">
-                    <div class="settingsModsHeader"><%- lang('settings.importHeader') %></div>
-                    <button id="settingsImportButton"><%- lang('settings.importButton') %></button>
+                    <div class="settingsModsHeader">{{settings.importHeader}}</div>
+                    <button id="settingsImportButton">{{settings.importButton}}</button>
+                    <button id="settingsImportSettingsButton">{{settings.importSettingsButton}}</button>
                 </div>
                 <div id="settingsResourcepacksContainer">
-                    <div class="settingsModsHeader"><%- lang('settings.resourcepacks') %></div>
-                    <button id="settingsResourcepackButton"><%- lang('settings.openResourcepacks') %></button>
+                    <div class="settingsModsHeader">{{settings.resourcepacks}}</div>
+                    <button id="settingsResourcepackButton">{{settings.openResourcepacks}}</button>
                     <div id="settingsResourcepackList"></div>
                 </div>
                 <div id="settingsShadersContainer">
-                    <div class="settingsModsHeader"><%- lang('settings.shaderpacks') %></div>
-                    <div id="settingsShaderpackDesc"><%- lang('settings.shaderpackDesc') %></div>
+                    <div class="settingsModsHeader">{{settings.shaderpacks}}</div>
+                    <div id="settingsShaderpackDesc">{{settings.shaderpackDesc}}</div>
                     <div id="settingsShaderpackWrapper">
                         <button id="settingsShaderpackButton"> + </button>
                         <div class="settingsSelectContainer">
-                            <div class="settingsSelectSelected" id="settingsShadersSelected"><%- lang('settings.selectShaderpack') %></div>
+                            <div class="settingsSelectSelected" id="settingsShadersSelected">{{settings.selectShaderpack}}</div>
                             <div class="settingsSelectOptions" id="settingsShadersOptions" hidden>
 
                             </div>
@@ -195,8 +196,8 @@
         </div>
         <div id="settingsTabJava" class="settingsTab" style="display: none;">
             <div class="settingsTabHeader">
-                <span class="settingsTabHeaderText"><%- lang('settings.tabJavaHeaderText') %></span>
-                <span class="settingsTabHeaderDesc"><%- lang('settings.tabJavaHeaderDesc') %></span>
+                <span class="settingsTabHeaderText">{{settings.tabJavaHeaderText}}</span>
+                <span class="settingsTabHeaderDesc">{{settings.tabJavaHeaderDesc}}</span>
             </div>
             <div class="settingsSelServContainer">
                 <div class="settingsSelServContent">
@@ -204,16 +205,16 @@
                 </div>
                 <div class="settingsSwitchServerContainer">
                     <div class="settingsSwitchServerContent">
-                        <button class="settingsSwitchServerButton"><%- lang('settings.switchServerButton') %></button>
+                        <button class="settingsSwitchServerButton">{{settings.switchServerButton}}</button>
                     </div>
                 </div>
             </div>
             <div id="settingsMemoryContainer">
-                <div id="settingsMemoryTitle"><%- lang('settings.memoryTitle') %></div>
+                <div id="settingsMemoryTitle">{{settings.memoryTitle}}</div>
                 <div id="settingsMemoryContent">
                     <div id="settingsMemoryContentLeft">
                         <div class="settingsMemoryContentItem">
-                            <span class="settingsMemoryHeader"><%- lang('settings.maxRAM') %></span>
+                            <span class="settingsMemoryHeader">{{settings.maxRAM}}</span>
                             <div class="settingsMemoryActionContainer">
                                 <div id="settingsMaxRAMRange" class="rangeSlider" cValue="MaxRAM" serverDependent min="3" max="8" value="3" step="0.5">
                                     <div class="rangeSliderBar"></div>
@@ -223,7 +224,7 @@
                             </div>
                         </div>
                         <div class="settingsMemoryContentItem">
-                            <span class="settingsMemoryHeader"><%- lang('settings.minRAM') %></span>
+                            <span class="settingsMemoryHeader">{{settings.minRAM}}</span>
                             <div class="settingsMemoryActionContainer">
                                 <div id="settingsMinRAMRange" class="rangeSlider" cValue="MinRAM" serverDependent min="3" max="8" value="3" step="0.5">
                                     <div class="rangeSliderBar"></div>
@@ -232,17 +233,17 @@
                                 <span id="settingsMinRAMLabel" class="settingsMemoryLabel">3G</span>
                             </div>
                         </div>
-                        <div id="settingsMemoryDesc"><%- lang('settings.memoryDesc') %></div>
+                        <div id="settingsMemoryDesc">{{settings.memoryDesc}}</div>
                         <div id="settingsMemoryHint"></div>
                     </div>
                     <div id="settingsMemoryContentRight">
                         <div id="settingsMemoryStatus">
                             <div class="settingsMemoryStatusContainer">
-                                <span class="settingsMemoryStatusTitle"><%- lang('settings.memoryTotalTitle') %></span>
+                                <span class="settingsMemoryStatusTitle">{{settings.memoryTotalTitle}}</span>
                                 <span id="settingsMemoryTotal" class="settingsMemoryStatusValue">16G</span>
                             </div>
                             <div class="settingsMemoryStatusContainer">
-                                <span class="settingsMemoryStatusTitle"><%- lang('settings.memoryAvailableTitle') %></span>
+                                <span class="settingsMemoryStatusTitle">{{settings.memoryAvailableTitle}}</span>
                                 <span id="settingsMemoryAvail" class="settingsMemoryStatusValue">7.3G</span>
                             </div>
                         </div>
@@ -250,7 +251,7 @@
                 </div>
             </div>
             <div class="settingsFileSelContainer">
-                <div class="settingsFileSelTitle"><%- lang('settings.javaExecutableTitle') %></div>
+                <div class="settingsFileSelTitle">{{settings.javaExecutableTitle}}</div>
                 <div class="settingsFileSelContent">
                     <div id="settingsJavaExecDetails"><!-- Invalid Selection --></div>
                     <div class="settingsFileSelActions">
@@ -269,13 +270,13 @@
                             </svg>
                         </div>
                         <input class="settingsFileSelVal" id="settingsJavaExecVal" type="text" value="null" cValue="JavaExecutable" serverDependent disabled>
-                        <button class="settingsFileSelButton" id="settingsJavaExecSel" dialogTitle="<%- lang('settings.javaExecSelDialogTitle') %>" dialogDirectory="false"><%- lang('settings.javaExecSelButtonText') %></button>
+                        <button class="settingsFileSelButton" id="settingsJavaExecSel" dialogTitle="{{settings.javaExecSelDialogTitle}}" dialogDirectory="false">{{settings.javaExecSelButtonText}}</button>
                     </div>
                 </div>
-                <div class="settingsFileSelDesc"><%- lang('settings.javaExecDesc') %> <strong id="settingsJavaReqDesc"><!-- Requires Java 8 x64. --></strong><br><%- lang('settings.javaPathDesc', {'pathSuffix': `bin${process.platform === 'win32' ? '\\javaw.exe' : '/java'}`}) %></div>
+                <div class="settingsFileSelDesc">{{settings.javaExecDesc}} <strong id="settingsJavaReqDesc"><!-- Requires Java 8 x64. --></strong><br>{{settings.javaPathDesc}}</div>
             </div>
             <div id="settingsJVMOptsContainer">
-                <div id="settingsJVMOptsTitle"><%- lang('settings.jvmOptsTitle') %></div>
+                <div id="settingsJVMOptsTitle">{{settings.jvmOptsTitle}}</div>
                 <div id="settingsJVMOptsContent">
                     <div class="settingsFileSelIcon">
                         <svg class="settingsFileSelSVG" x="0px" y="0px" viewBox="0 0 305.001 305.001">
@@ -293,18 +294,18 @@
                     </div>
                     <input id="settingsJVMOptsVal" cValue="JVMOptions" serverDependent type="text">
                 </div>
-                <div id="settingsJVMOptsDesc"><%- lang('settings.jvmOptsDesc') %><br><a href="#" id="settingsJvmOptsLink"><!-- Available Options --></a></div>
+                <div id="settingsJVMOptsDesc">{{settings.jvmOptsDesc}}<br><a href="#" id="settingsJvmOptsLink"><!-- Available Options --></a></div>
             </div>
         </div>
         <div id="settingsTabLauncher" class="settingsTab" style="display: none;">
             <div class="settingsTabHeader">
-                <span class="settingsTabHeaderText"><%- lang('settings.launcherTabHeaderText') %></span>
-                <span class="settingsTabHeaderDesc"><%- lang('settings.launcherTabHeaderDesc') %></span>
+                <span class="settingsTabHeaderText">{{settings.launcherTabHeaderText}}</span>
+                <span class="settingsTabHeaderDesc">{{settings.launcherTabHeaderDesc}}</span>
             </div>
             <div class="settingsFieldContainer">
                 <div class="settingsFieldLeft">
-                    <span class="settingsFieldTitle"><%- lang('settings.allowPrereleaseTitle') %></span>
-                    <span class="settingsFieldDesc"><%- lang('settings.allowPrereleaseDesc') %></span>
+                    <span class="settingsFieldTitle">{{settings.allowPrereleaseTitle}}</span>
+                    <span class="settingsFieldDesc">{{settings.allowPrereleaseDesc}}</span>
                 </div>
                 <div class="settingsFieldRight">
                     <label class="toggleSwitch">
@@ -315,7 +316,7 @@
             </div>
             <div class="settingsFileSelContainer">
                 <div class="settingsFileSelContent">
-                    <div class="settingsFieldTitle" id="settingsDataDirTitle"><%- lang('settings.dataDirectoryTitle') %></div>
+                    <div class="settingsFieldTitle" id="settingsDataDirTitle">{{settings.dataDirectoryTitle}}</div>
                     <div class="settingsFileSelActions">
                         <div class="settingsFileSelIcon">
                             <svg class="settingsFileSelSVG">
@@ -327,69 +328,69 @@
                             </svg>
                         </div>
                         <input class="settingsFileSelVal" type="text" value="null" cValue="DataDirectory" disabled>
-                        <button class="settingsFileSelButton" dialogTitle="<%- lang('settings.selectDataDirectory') %>" dialogDirectory="true"><%- lang('settings.chooseFolder') %></button>
+                        <button class="settingsFileSelButton" dialogTitle="{{settings.selectDataDirectory}}" dialogDirectory="true">{{settings.chooseFolder}}</button>
                     </div>
                 </div>
-                <div class="settingsFileSelDesc"><%- lang('settings.dataDirectoryDesc') %></div>
+                <div class="settingsFileSelDesc">{{settings.dataDirectoryDesc}}</div>
             </div>
             <div class="settingsFieldContainer">
                 <div class="settingsFieldLeft">
-                    <span class="settingsFieldTitle"><%- lang('settings.repairTitle') %></span>
-                    <span class="settingsFieldDesc"><%- lang('settings.repairDesc') %></span>
+                    <span class="settingsFieldTitle">{{settings.repairTitle}}</span>
+                    <span class="settingsFieldDesc">{{settings.repairDesc}}</span>
                 </div>
                 <div class="settingsFieldRight">
-                    <button id="settingsRepairButton"><%- lang('settings.repairButton') %></button>
+                    <button id="settingsRepairButton">{{settings.repairButton}}</button>
                 </div>
             </div>
         </div>
         <div id="settingsTabAbout" class="settingsTab" style="display: none;">
             <div class="settingsTabHeader">
-                <span class="settingsTabHeaderText"><%- lang('settings.aboutTabHeaderText') %></span>
-                <span class="settingsTabHeaderDesc"><%- lang('settings.aboutTabHeaderDesc') %></span>
+                <span class="settingsTabHeaderText">{{settings.aboutTabHeaderText}}</span>
+                <span class="settingsTabHeaderDesc">{{settings.aboutTabHeaderDesc}}</span>
             </div>
             <div id="settingsAboutCurrentContainer">
                 <div id="settingsAboutCurrentContent">
                     <div id="settingsAboutCurrentHeadline">
                         <img id="settingsAboutLogo" src="./assets/images/SealCircle.png">
-                        <span id="settingsAboutTitle"><%- lang('settings.aboutTitle', { appName: lang('app.title') }) %></span>
+                        <span id="settingsAboutTitle">{{settings.aboutTitle}}</span>
                     </div>
                     <div id="settingsAboutCurrentVersion">
                         <div id="settingsAboutCurrentVersionCheck">&#10003;</div>
                         <div id="settingsAboutCurrentVersionDetails">
-                            <span id="settingsAboutCurrentVersionTitle"><%- lang('settings.stableRelease') %></span>
+                            <span id="settingsAboutCurrentVersionTitle">{{settings.stableRelease}}</span>
                             <div id="settingsAboutCurrentVersionLine">
-                                <span id="settingsAboutCurrentVersionText"><%- lang('settings.versionText') %></span>
+                                <span id="settingsAboutCurrentVersionText">{{settings.versionText}}</span>
                                 <span id="settingsAboutCurrentVersionValue">0.0.1-alpha.18</span>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div id="settingsAboutButtons">
-                    <a href="<%- lang('settings.sourceGithubLink') %>" id="settingsAboutSourceButton" class="settingsAboutButton"><%- lang('settings.sourceGithub') %></a>
+                    <a href="{{settings.sourceGithubLink}}" id="settingsAboutSourceButton" class="settingsAboutButton">{{settings.sourceGithub}}</a>
                     <a href="https://github.com/dscalzi/HeliosLauncher" id="settingsAboutSourceButton" class="settingsAboutButton">Original Source</a>
-                    <a href="<%- lang('settings.supportLink') %>" id="settingsAboutSupportButton" class="settingsAboutButton"><%- lang('settings.support') %></a>
-                    <a href="#" id="settingsAboutDevToolsButton" class="settingsAboutButton"><%- lang('settings.devToolsConsole') %></a>
+                    <a href="{{settings.supportLink}}" id="settingsAboutSupportButton" class="settingsAboutButton">{{settings.support}}</a>
+                    <a href="#" id="settingsAboutDevToolsButton" class="settingsAboutButton">{{settings.devToolsConsole}}</a>
                 </div>
             </div>
             <div class="settingsChangelogContainer">
                 <div class="settingsChangelogContent">
                     <div class="settingsChangelogHeadline">
-                        <div class="settingsChangelogLabel"><%- lang('settings.releaseNotes') %></div>
-                        <div class="settingsChangelogTitle"><%- lang('settings.changelog') %></div>
+                        <div class="settingsChangelogLabel">{{settings.releaseNotes}}</div>
+                        <div class="settingsChangelogTitle">{{settings.changelog}}</div>
                     </div>
                     <div class="settingsChangelogText">
-                        <%- lang('settings.noReleaseNotes') %>
+                        {{settings.noReleaseNotes}}
                     </div>
                 </div>
                 <div class="settingsChangelogActions">
-                    <a class="settingsChangelogButton settingsAboutButton" href="#"><%- lang('settings.viewReleaseNotes') %></a>
+                    <a class="settingsChangelogButton settingsAboutButton" href="#">{{settings.viewReleaseNotes}}</a>
                 </div>
             </div>
         </div>
         <div id="settingsTabUpdate" class="settingsTab" style="display: none;">
             <div class="settingsTabHeader">
-                <span class="settingsTabHeaderText"><%- lang('settings.launcherUpdatesHeaderText') %></span>
-                <span class="settingsTabHeaderDesc"><%- lang('settings.launcherUpdatesHeaderDesc') %></span>
+                <span class="settingsTabHeaderText">{{settings.launcherUpdatesHeaderText}}</span>
+                <span class="settingsTabHeaderDesc">{{settings.launcherUpdatesHeaderDesc}}</span>
             </div>
             <div id="settingsUpdateStatusContainer">
                 <div id="settingsUpdateStatusContent">
@@ -399,26 +400,26 @@
                     <div id="settingsUpdateVersion">
                         <div id="settingsUpdateVersionCheck">&#10003;</div>
                         <div id="settingsUpdateVersionDetails">
-                            <span id="settingsUpdateVersionTitle"><%- lang('settings.stableRelease') %></span>
+                            <span id="settingsUpdateVersionTitle">{{settings.stableRelease}}</span>
                             <div id="settingsUpdateVersionLine">
-                                <span id="settingsUpdateVersionText"><%- lang('settings.versionText') %> </span>
+                                <span id="settingsUpdateVersionText">{{settings.versionText}} </span>
                                 <span id="settingsUpdateVersionValue">0.0.1-alpha.18</span>
                             </div>
                         </div>
                     </div>
                     <div id="settingsUpdateActionContainer">
-                        <button id="settingsUpdateActionButton"><%- lang('settings.checkForUpdates') %></button>
+                        <button id="settingsUpdateActionButton">{{settings.checkForUpdates}}</button>
                     </div>
                 </div>
             </div>
             <div class="settingsChangelogContainer">
                 <div class="settingsChangelogContent">
                     <div class="settingsChangelogHeadline">
-                        <div class="settingsChangelogLabel"><%- lang('settings.whatsNew') %></div>
-                        <div class="settingsChangelogTitle"><%- lang('settings.updateReleaseNotes') %></div>
+                        <div class="settingsChangelogLabel">{{settings.whatsNew}}</div>
+                        <div class="settingsChangelogTitle">{{settings.updateReleaseNotes}}</div>
                     </div>
                     <div class="settingsChangelogText">
-                        <%- lang('settings.noReleaseNotes') %>
+                        {{settings.noReleaseNotes}}
                     </div>
                 </div>
             </div>

@@ -171,7 +171,7 @@ function syncModConfigurations(data) {
           type === Type.LiteLoader ||
           type === Type.FabricMod
         ) {
-          if (!mdl.getRequired().value) {
+          if (!mdl.required.value) {
             const mdlID = mdl.getVersionlessMavenIdentifier();
             if (modsOld[mdlID] == null) {
               mods[mdlID] = scanOptionalSubModules(mdl.subModules, mdl);
@@ -213,7 +213,7 @@ function syncModConfigurations(data) {
           type === Type.LiteLoader ||
           type === Type.FabricMod
         ) {
-          if (!mdl.getRequired().value) {
+          if (!mdl.required.value) {
             mods[mdl.getVersionlessMavenIdentifier()] = scanOptionalSubModules(
               mdl.subModules,
               mdl,
@@ -279,13 +279,13 @@ function scanOptionalSubModules(mdls, origin) {
         type === Type.FabricMod
       ) {
         // It is optional.
-        if (!mdl.getRequired().value) {
+        if (!mdl.required.value) {
           mods[mdl.getVersionlessMavenIdentifier()] = scanOptionalSubModules(
             mdl.subModules,
             mdl,
           );
         } else {
-          if (mdl.hasSubModules()) {
+          if (mdl.subModules.length > 0) {
             const v = scanOptionalSubModules(mdl.subModules, mdl);
             if (typeof v === "object") {
               mods[mdl.getVersionlessMavenIdentifier()] = v;
@@ -299,13 +299,13 @@ function scanOptionalSubModules(mdls, origin) {
       const ret = {
         mods,
       };
-      if (!origin.getRequired().value) {
-        ret.value = origin.getRequired().def;
+      if (!origin.required.value) {
+        ret.value = origin.required.def;
       }
       return ret;
     }
   }
-  return origin.getRequired().def;
+  return origin.required.def;
 }
 
 /**

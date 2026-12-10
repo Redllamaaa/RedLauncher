@@ -1,5 +1,5 @@
 /**
- * Script for welcome.ejs
+ * Script for welcome.html
  */
 document.getElementById("welcomeButton").addEventListener("click", (e) => {
   // Straight to the Microsoft login; cancelling lands on the login options screen to try again.

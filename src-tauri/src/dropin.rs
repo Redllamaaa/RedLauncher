@@ -13,6 +13,7 @@ use std::sync::OnceLock;
 type R<T> = Result<T, String>;
 
 const DISABLED_EXT: &str = ".disabled";
+const SETTINGS_FILES: [&str; 3] = ["options.txt", "optionsshaders.txt", "servers.dat"];
 const SHADER_DIR: &str = "shaderpacks";
 const SHADER_CONFIG: &str = "optionsshaders.txt";
 // JS `.` excludes \n, \r,   and   (Rust's only excludes \n).
@@ -250,15 +251,24 @@ fn copy_tree(src: &Path, dest: &Path) -> R<bool> {
     Ok(true)
 }
 
-/// One-off import of resourcepacks / shaderpacks / saves from a `.minecraft` or Modrinth instance folder.
+/// One-off import of resourcepacks / shaderpacks / saves / settings files from a `.minecraft` or Modrinth instance folder.
 pub fn import_from(src_dir: &str, instance_dir: &str, kinds: &[Value]) -> R<Value> {
     let (mut copied, mut skipped) = (0, 0);
     for k in kinds {
         let k = k.as_str().ok_or("TypeError")?;
+        let from = Path::new(src_dir).join(k);
+        if SETTINGS_FILES.contains(&k) {
+            // Settings overwrite the instance's own copy.
+            if from.is_file() {
+                fs::create_dir_all(instance_dir).map_err(io)?;
+                fs::copy(&from, Path::new(instance_dir).join(k)).map_err(io)?;
+                copied += 1;
+            }
+            continue;
+        }
         if !["resourcepacks", "shaderpacks", "saves"].contains(&k) {
             return Err(format!("unknown import kind {k}"));
         }
-        let from = Path::new(src_dir).join(k);
         if !from.is_dir() {
             continue;
         }

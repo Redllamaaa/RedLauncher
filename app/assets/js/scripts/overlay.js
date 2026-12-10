@@ -1,5 +1,5 @@
 /**
- * Script for overlay.ejs
+ * Script for overlay.html
  */
 
 /* Overlay Wrapper Functions */

@@ -1254,6 +1254,7 @@ input:checked + .toggleSwitchSlider:before {
 /* Button to open the mods folder for drop-in mods. */
 #settingsDropinFileSystemButton,
 #settingsImportButton,
+#settingsImportSettingsButton,
 #settingsResourcepackButton {
   background: rgba(0, 0, 0, 0.25);
   border: 1px solid rgba(126, 126, 126, 0.57);
@@ -1268,10 +1269,12 @@ input:checked + .toggleSwitchSlider:before {
   margin-bottom: 10px;
 }
 #settingsImportButton:hover,
+#settingsImportSettingsButton:hover,
 #settingsResourcepackButton:hover,
 #settingsResourcepackButton:focus,
 #settingsDropinFileSystemButton:hover,
 #settingsImportButton:focus,
+#settingsImportSettingsButton:focus,
 #settingsDropinFileSystemButton:focus,
 #settingsDropinFileSystemButton[drag] {
   background: rgba(54, 54, 54, 0.25);
@@ -2170,9 +2173,9 @@ input:checked + .toggleSwitchSlider:before {
 
 /* Article content container (right). */
 #newsArticleContainer {
-  width: calc(100% - 25px);
+  width: calc(100% - 90px);
   height: 100%;
-  margin: 0px 0px 0px 25px;
+  margin: 0px 45px;
 }
 
 /* Article content styles. */
@@ -3526,4 +3529,56 @@ input:checked + .toggleSwitchSlider:before {
 }
 .settingsResourcepack {
   padding: 3px 0;
+}
+
+/* Spinner shown in the overlay while an import runs. */
+.importSpinner {
+  width: 28px;
+  height: 28px;
+  margin: 0 auto 12px;
+  border: 3px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: rotating 0.9s linear infinite;
+}
+
+/* Change log timeline: a vertical line with a dot per version. */
+#newsArticleContentScrollable .newsTimeline {
+  list-style: none;
+  list-style-type: none;
+  margin: 0;
+  padding: 25px 0 30px 0;
+  border-left: 2px solid rgba(255, 255, 255, 0.35);
+  margin-left: 6px;
+}
+#newsArticleContentScrollable .newsTimelineItem {
+  position: relative;
+  padding: 0 0 26px 24px;
+}
+.newsTimelineItem:before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 3px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid rgba(0, 0, 0, 0.6);
+}
+.newsTimelineHead {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.newsTimelineTitle {
+  font-size: 16px;
+  font-weight: bold;
+}
+.newsTimelineDate {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.7);
+}
+.newsTimelineBody {
+  margin-top: 6px;
 }

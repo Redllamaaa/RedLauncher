@@ -1,5 +1,5 @@
 // Requirements
-const { os, semver } = rl;
+const { os } = rl;
 
 const DropinModUtil = rl.dropin;
 const { MSFT_REPLY_TYPE, MSFT_ERROR } = rl.msft;
@@ -1190,18 +1190,23 @@ function bindShaderpackButton() {
 }
 
 // One-off copy of resourcepacks / shaderpacks / saves from another instance folder.
-document.getElementById("settingsImportButton").onclick = async () => {
+async function runImport(kinds) {
   const res = await rl.dialog.showOpenDialog(rl.window, {
     properties: ["openDirectory"],
   });
   if (res.canceled) return;
   let title, msg;
+  const ack = document.getElementById("overlayAcknowledge");
+  setOverlayContent(
+    Lang.queryJS("settings.import.working"),
+    "<div class=\"importSpinner\"></div>" + Lang.queryJS("settings.import.workingDesc"),
+    "",
+  );
+  setOverlayHandler(() => {});
+  ack.style.display = "none";
+  toggleOverlay(true);
   try {
-    const r = DropinModUtil.importFrom(res.filePaths[0], CACHE_SETTINGS_INSTANCE_DIR, [
-      "resourcepacks",
-      "shaderpacks",
-      "saves",
-    ]);
+    const r = await DropinModUtil.importFrom(res.filePaths[0], CACHE_SETTINGS_INSTANCE_DIR, kinds);
     title = Lang.queryJS("settings.import.title");
     msg = Lang.queryJS("settings.import.message", r);
     await resolveShaderpacksForUI();
@@ -1209,10 +1214,13 @@ document.getElementById("settingsImportButton").onclick = async () => {
     title = Lang.queryJS("settings.import.failed");
     msg = esc(String(err));
   }
+  ack.style.display = "";
   setOverlayContent(title, msg, Lang.queryJS("settings.dropinMods.okButton"));
   setOverlayHandler(null);
-  toggleOverlay(true);
-};
+}
+document.getElementById("settingsImportButton").onclick = () => runImport(["resourcepacks", "shaderpacks", "saves"]);
+// Overwrites the instance's own copies, hence the separate button.
+document.getElementById("settingsImportSettingsButton").onclick = () => runImport(["options.txt", "optionsshaders.txt", "servers.dat"]);
 
 // Server status bar functions.
 
@@ -1633,8 +1641,7 @@ document.getElementById("settingsAboutDevToolsButton").onclick = (e) => {
  * @returns {boolean} True if the version is a prerelease, otherwise false.
  */
 function isPrerelease(version) {
-  const preRelComp = semver.prerelease(version);
-  return preRelComp != null && preRelComp.length > 0;
+  return /^v?\d+\.\d+\.\d+-./.test(version.trim());
 }
 
 /**
