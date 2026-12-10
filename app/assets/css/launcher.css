@@ -3465,3 +3465,29 @@ input:checked + .toggleSwitchSlider:before {
 .newsTimelineBody {
   margin-top: 6px;
 }
+
+/* Launcher update banner on the landing page. */
+#updateBanner {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  font-family: "Avenir Medium";
+  font-size: 13px;
+}
+#updateBannerButton {
+  background: #43c628;
+  color: #000;
+  border: none;
+  border-radius: 4px;
+  padding: 3px 10px;
+  font-family: "Avenir Medium";
+  cursor: pointer;
+}

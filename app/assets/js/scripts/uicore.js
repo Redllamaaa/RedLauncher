@@ -23,6 +23,16 @@ window.eval = function () {
 
 // Initialize auto updates in production environments.
 let updateCheckListener;
+let updateReady = false;
+
+function showUpdateBanner(text, installable = false) {
+  document.getElementById("updateBanner").style.display = "flex";
+  document.getElementById("updateBannerText").textContent = text;
+  const btn = document.getElementById("updateBannerButton");
+  btn.style.display = installable ? "" : "none";
+  btn.textContent = Lang.queryJS("landing.update.installNow");
+  btn.onclick = () => rl.updater.action("installUpdateNow");
+}
 if (!isDev) {
   rl.updater.onNotification((arg, info) => {
     switch (arg) {
@@ -42,8 +52,11 @@ if (!isDev) {
         }
 
         populateSettingsUpdateInformation(info);
+        showUpdateBanner(Lang.queryJS("landing.update.downloading", { version: info.version }));
         break;
       case "update-downloaded":
+        updateReady = true;
+        showUpdateBanner(Lang.queryJS("landing.update.ready", { version: info.version }), true);
         loggerAutoUpdater.info(
           "Update " + info.version + " ready to be installed.",
         );
@@ -66,7 +79,7 @@ if (!isDev) {
         break;
       case "ready":
         updateCheckListener = setInterval(() => {
-          rl.updater.action("checkForUpdate");
+          if (!updateReady) rl.updater.action("checkForUpdate");
         }, 1800000);
         rl.updater.action("checkForUpdate");
         break;

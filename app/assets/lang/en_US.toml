@@ -213,6 +213,9 @@ clean = "All files are fine"
 failed = "Repair failed"
 
 [js.landing.update]
+downloading = "Downloading update {version}..."
+ready = "Update {version} is ready"
+installNow = "Install Now"
 tooltip = "Update {version} Available"
 
 [js.landing.packChangelog]

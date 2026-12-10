@@ -241,7 +241,7 @@ fn rlsync(app: &tauri::AppHandle, path: &str, body: &[u8]) -> serde_json::Value 
             match op {
                 "check" => u.check(app).map(Some),
                 "download" => u.download().map(|_| None),
-                "install" => u.install(app).map(|_| None),
+                "install" => u.install(app, true).map(|_| None),
                 other => Err(format!("unknown updater op {other}")),
             }
         }
@@ -359,6 +359,20 @@ pub fn run() {
                         .expect("static response"),
                 );
             });
+        })
+        // A downloaded update is installed as the launcher closes.
+        .on_window_event(|window, event| {
+            if let tauri::WindowEvent::CloseRequested { api, .. } = event {
+                let app = window.app_handle().clone();
+                if window.label() == "main" && app.state::<AppState>().updater.ready() {
+                    api.prevent_close();
+                    std::thread::spawn(move || {
+                        if app.state::<AppState>().updater.install(&app, false).is_err() {
+                            app.exit(0); // a failed install must not trap the user in the launcher
+                        }
+                    });
+                }
+            }
         })
         .setup(|app| {
             let mut sys = sysinfo::System::new();

@@ -33,12 +33,20 @@ impl Updater {
         Ok(())
     }
 
-    /// Installs the downloaded update, then restarts (on Windows the installer ends the app itself).
-    pub fn install(&self, app: &tauri::AppHandle) -> R<()> {
+    pub fn ready(&self) -> bool {
+        self.bytes.lock().unwrap().is_some()
+    }
+
+    /// Installs the downloaded update, then restarts or exits (on Windows the installer ends the app itself).
+    pub fn install(&self, app: &tauri::AppHandle, restart: bool) -> R<()> {
         let (u, b) = (self.found.lock().unwrap().clone(), self.bytes.lock().unwrap().take());
         let (u, b) = u.zip(b).ok_or("no downloaded update")?;
         u.install(b).map_err(|e| e.to_string())?;
-        app.restart()
+        if restart {
+            app.restart()
+        }
+        app.exit(0);
+        Ok(())
     }
 }
 
