@@ -32,6 +32,11 @@ jobs:
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
 
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
       - name: Linux build dependencies
         if: matrix.os == 'ubuntu-latest'
         run: |
