@@ -129,36 +129,6 @@ document.addEventListener(
     if (document.readyState === "interactive") {
       loggerUICore.info("UICore Initializing..");
 
-      // Bind close button.
-      Array.from(document.getElementsByClassName("fCb")).map((val) => {
-        val.addEventListener("click", (e) => {
-          const window = rl.window;
-          window.close();
-        });
-      });
-
-      // Bind restore down button.
-      Array.from(document.getElementsByClassName("fRb")).map((val) => {
-        val.addEventListener("click", (e) => {
-          const window = rl.window;
-          if (window.isMaximized()) {
-            window.unmaximize();
-          } else {
-            window.maximize();
-          }
-          document.activeElement.blur();
-        });
-      });
-
-      // Bind minimize button.
-      Array.from(document.getElementsByClassName("fMb")).map((val) => {
-        val.addEventListener("click", (e) => {
-          const window = rl.window;
-          window.minimize();
-          document.activeElement.blur();
-        });
-      });
-
       // Remove focus from social media buttons once they're clicked.
       Array.from(document.getElementsByClassName("mediaURL")).map((val) => {
         val.addEventListener("click", (e) => {

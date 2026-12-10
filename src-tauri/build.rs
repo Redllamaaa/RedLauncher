@@ -354,13 +354,6 @@ fn build_web(root: &Path) -> R<()> {
     .join("\n    ");
     let mut page = format!("{}{}{}", &html[..start], scripts, &html[end..]);
 
-    // Electron used `-webkit-app-region: drag`; Tauri drags from `data-tauri-drag-region` elements.
-    for d in [
-        "id=\"frameBar\"", "id=\"frameMain\"", "id=\"frameContentWin\"", "id=\"frameTitleDock\"",
-        "id=\"frameResizableTop\" class=\"frameDragPadder\"", "class=\"frameResizableVert frameDragPadder\"",
-    ] {
-        page = page.replace(&format!("<div {d}"), &format!("<div data-tauri-drag-region {d}"));
-    }
     page = page.replacen("<body ", &format!("<body data-bg-count=\"{backgrounds}\" "), 1);
     fs::write(out.join("index.html"), page).map_err(|e| e.to_string())?;
 

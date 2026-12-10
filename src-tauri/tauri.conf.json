@@ -14,7 +14,7 @@
         "title": "RedLauncher",
         "width": 980,
         "height": 552,
-        "decorations": false,
+        "decorations": true,
         "resizable": true,
         "backgroundColor": "#171614"
       }
