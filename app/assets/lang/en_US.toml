@@ -5,7 +5,7 @@ usernameEditButton = "Switch"
 settingsTooltip = "Settings"
 serverStatus = "SERVER"
 serverStatusPlaceholder = "OFFLINE"
-mojangStatus = "MOJANG STATUS"
+mojangStatus = "SERVICE STATUS"
 mojangStatusTooltipTitle = "Services"
 mojangStatusNETitle = "Non&nbsp;Essential"
 newsButton = "CHANGE LOGS"
@@ -121,9 +121,6 @@ updateReleaseNotes = "Update Release Notes"
 
 [ejs.waiting]
 waitingText = "Waiting for Microsoft.."
-
-[ejs.welcome]
-continueButton = "CONTINUE"
 
 
 [js.discord]
