@@ -523,7 +523,7 @@ impl<'a> Pb<'a> {
         let mut zip = zip::ZipArchive::new(fs::File::open(&to).map_err(|e| format!("{to}: {e}"))?).map_err(|e| e.to_string())?;
         for i in 0..zip.len() {
             let mut f = zip.by_index(i).map_err(|e| e.to_string())?;
-            let name = f.name().to_string();
+            let Ok(name) = f.name().map(|n| n.into_owned()) else { continue };
             // ponytail: also skips `..` entries (zip slip); the original would let path.join escape.
             if name.ends_with('/') || exclude.iter().any(|x| name.contains(x.as_str())) || name.split('/').any(|p| p == "..") {
                 continue;
