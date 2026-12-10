@@ -4,7 +4,7 @@ use pulldown_cmark::{html, Event, Options, Parser};
 use serde_json::{json, Value};
 use std::time::Duration;
 
-const RELEASES_URL: &str = "https://api.github.com/repos/Redllamaaa/RedLauncherOLD/releases?per_page=30";
+const RELEASES_URL: &str = "https://api.github.com/repos/Redllamaaa/RedLauncher/releases?per_page=30";
 
 pub fn render(markdown: &str) -> String {
     // Raw HTML events become plain text, which the HTML writer escapes.

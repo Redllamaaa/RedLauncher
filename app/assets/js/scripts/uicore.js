@@ -37,7 +37,7 @@ if (!isDev) {
         loggerAutoUpdater.info("New update available", info.version);
 
         if (rl.platform === "darwin") {
-          info.darwindownload = `https://github.com/Redllamaaa/RedLauncherOLD/releases/download/v${info.version}/RedLauncher-setup-${info.version}${rl.arch === "arm64" ? "-arm64" : "-x64"}.dmg`;
+          info.darwindownload = `https://github.com/Redllamaaa/RedLauncher/releases/download/v${info.version}/RedLauncher-setup-${info.version}${rl.arch === "arm64" ? "-arm64" : "-x64"}.dmg`;
           showUpdateUI(info);
         }
 
