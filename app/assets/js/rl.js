@@ -203,7 +203,6 @@
     }
     async _wrap(op) { const model = await this._call(op); this.distribution = model ? DistroModel.fromModel(model) : model; return this.distribution; }
     async getDistribution() { return this.distribution !== undefined ? this.distribution : this._wrap("getDistribution"); }
-    async getDistributionLocalLoadOnly() { return this.distribution !== undefined ? this.distribution : this._wrap("getDistributionLocalLoadOnly"); }
     async refreshDistributionOrFallback() { return this._wrap("refreshDistributionOrFallback"); }
   }
 

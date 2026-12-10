@@ -95,7 +95,6 @@ fn rlsync(app: &tauri::AppHandle, path: &str, body: &[u8]) -> serde_json::Value 
             let mut api = state.distro.lock().map_err(|e| e.to_string())?;
             match op {
                 "getDistribution" => api.get_distribution(&params),
-                "getDistributionLocalLoadOnly" => api.get_distribution_local_load_only(&params),
                 "refreshDistributionOrFallback" => api.refresh_distribution_or_fallback(&params),
                 other => Err(format!("unknown distro_api op {other}")),
             }
@@ -106,10 +105,6 @@ fn rlsync(app: &tauri::AppHandle, path: &str, body: &[u8]) -> serde_json::Value 
             match op {
                 "totalmem" => Ok(Some(json!(sys.total_memory()))),
                 "freemem" => Ok(Some(json!(sys.available_memory()))),
-                "tmpdir" => Ok(Some(json!(std::env::temp_dir().to_string_lossy()))),
-                "homedir" => Ok(Some(json!(std::env::var("HOME").or_else(|_| std::env::var("USERPROFILE")).unwrap_or_default()))),
-                "platform" => Ok(Some(json!(node_platform()))),
-                "arch" => Ok(Some(json!(node_arch()))),
                 other => Err(format!("unknown os op {other}")),
             }
         }
