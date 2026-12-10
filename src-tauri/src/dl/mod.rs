@@ -1,4 +1,4 @@
-//! Port of helios-core's `dl` (`dist/dl/`): hash validation, the download engine, the Mojang and
+//! Downloads: hash validation, the download engine, the Mojang and
 //! distribution index processors and the full-repair flow.
 pub mod api;
 pub mod distro;

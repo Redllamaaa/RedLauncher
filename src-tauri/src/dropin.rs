@@ -1,4 +1,4 @@
-//! Port of the former `dropinmodutil.js` (drop-in mods and shaderpacks).
+//! Drop-in mods and shaderpacks.
 //!
 //! Notes: `readdirSync` is sorted bytewise (libuv uses `alphasort` in the C locale), so listings
 //! are sorted the same way. `deleteDropinMod` used Electron's `shell.trashItem`; here it is the
@@ -21,7 +21,7 @@ const DOT: &str = r"[^\n\r  ]";
 
 fn mod_re() -> &'static Regex {
     static R: OnceLock<Regex> = OnceLock::new();
-    R.get_or_init(|| Regex::new(&format!(r"^({DOT}+(jar|zip|litemod))(?:\.(disabled))?$")).unwrap())
+    R.get_or_init(|| Regex::new(&format!(r"^({DOT}+(jar|zip))(?:\.(disabled))?$")).unwrap())
 }
 fn shader_re() -> &'static Regex {
     static R: OnceLock<Regex> = OnceLock::new();

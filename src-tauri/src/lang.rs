@@ -1,4 +1,4 @@
-//! Port of `app/assets/js/langloader.js`.
+//! Language strings: loads `app/assets/lang/*.toml` (`_custom.toml` overrides).
 use serde_json::Value;
 use std::collections::HashMap;
 

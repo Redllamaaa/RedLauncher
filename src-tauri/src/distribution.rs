@@ -1,5 +1,4 @@
-//! Port of helios-core's `HeliosDistribution` / `HeliosServer` / `HeliosModule`
-//! (`common/distribution/DistributionFactory.js`).
+//! The distribution model: servers and modules, with their local paths.
 //!
 //! The result is the JSON a `JSON.stringify` of the JS object would give: the (possibly mutated)
 //! raw distribution, the main server index, and per server / module the derived fields. The
@@ -228,8 +227,7 @@ fn build_module(raw: &Value, server_id: Option<&Value>, common_dir: &str, instan
             }
         };
         match ty {
-            "Library" | "Forge" | "ForgeHosted" | "Fabric" | "LiteLoader" => path_join_all(&[common_dir, "libraries", &relative]),
-            "ForgeMod" | "LiteMod" => path_join_all(&[common_dir, "modstore", &relative]),
+            "Library" | "Fabric" => path_join_all(&[common_dir, "libraries", &relative]),
             "FabricMod" => path_join_all(&[common_dir, "mods", "fabric", &relative]),
             _ => path_join_all(&[instance_dir, &sid, &relative]),
         }

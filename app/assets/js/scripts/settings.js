@@ -71,10 +71,7 @@ function bindFileSelectors() {
         ];
       }
 
-      const res = await rl.dialog.showOpenDialog(
-        rl.window,
-        options,
-      );
+      const res = await rl.dialog.showOpenDialog(options);
       if (!res.canceled) {
         ele.previousElementSibling.value = res.filePaths[0];
         if (isJavaExecSel) {
@@ -235,10 +232,6 @@ function saveSettingsValues() {
         } else if (v.type === "checkbox") {
           sFnOpts.push(v.checked);
           sFn.apply(null, sFnOpts);
-          // Special Conditions
-          if (cVal === "AllowPrerelease") {
-            changeAllowPrerelease(v.checked);
-          }
         }
       } else if (v.tagName === "DIV") {
         if (v.classList.contains("rangeSlider")) {
@@ -1191,7 +1184,7 @@ function bindShaderpackButton() {
 
 // One-off copy of resourcepacks / shaderpacks / saves from another instance folder.
 async function runImport(kinds) {
-  const res = await rl.dialog.showOpenDialog(rl.window, {
+  const res = await rl.dialog.showOpenDialog({
     properties: ["openDirectory"],
   });
   if (res.canceled) return;

@@ -89,18 +89,6 @@ if (!isDev) {
   });
 }
 
-/**
- * Send a notification to the main process changing the value of
- * allowPrerelease. If we are running a prerelease version, then
- * this will always be set to true, regardless of the current value
- * of val.
- *
- * @param {boolean} val The new allow prerelease value.
- */
-function changeAllowPrerelease(val) {
-  rl.updater.action("allowPrereleaseChange", val);
-}
-
 function showUpdateUI(info) {
   const seal = document.getElementById("image_seal_container");
   seal.setAttribute("update", true);

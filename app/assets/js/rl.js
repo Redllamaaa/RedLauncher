@@ -68,28 +68,21 @@
     query: lang,
     queryJS: (id, ph) => lang(`js.${id}`, ph),
     queryEJS: (id, ph) => lang(`ejs.${id}`, ph),
-    setupLanguage() {}, // done once at startup by the Rust side
-    loadLanguage() {},
   };
   // Same API as dropinmodutil.js; the functions that returned Promises still do.
   const dropin = proxy("dropin_call");
+  const withFiles = (files) => Array.from(files, (f) => ({ name: f.name, path: f.path }));
   const DropinModUtil = {
-    validateDir: (...a) => dropin.validateDir(...a),
-    scanForDropinMods: (...a) => dropin.scanForDropinMods(...a),
-    addDropinMods: (files, dir) => dropin.addDropinMods(Array.from(files, (f) => ({ name: f.name, path: f.path })), dir),
+    ...dropin,
+    addDropinMods: (files, dir) => dropin.addDropinMods(withFiles(files), dir),
+    addShaderpacks: (files, dir) => dropin.addShaderpacks(withFiles(files), dir),
     deleteDropinMod: async (...a) => {
       const res = dropin.deleteDropinMod(...a);
       if (!res.result) console.error("Error deleting drop-in mod.", res.error);
       return res.result;
     },
-    toggleDropinMod: (...a) => new Promise((resolve, reject) => { try { resolve(dropin.toggleDropinMod(...a)); } catch (e) { reject(e); } }),
-    isDropinModEnabled: (...a) => dropin.isDropinModEnabled(...a),
-    scanForShaderpacks: (...a) => dropin.scanForShaderpacks(...a),
-    getEnabledShaderpack: (...a) => dropin.getEnabledShaderpack(...a),
-    setEnabledShaderpack: (...a) => dropin.setEnabledShaderpack(...a),
-    scanForResourcepacks: (...a) => dropin.scanForResourcepacks(...a),
+    toggleDropinMod: async (...a) => dropin.toggleDropinMod(...a),
     importFrom: (...a) => rpcAsync("dropin_call", { op: "importFrom", args: a }), // async: copying saves can take a while
-    addShaderpacks: (files, dir) => dropin.addShaderpacks(Array.from(files, (f) => ({ name: f.name, path: f.path })), dir),
   };
 
   // ---- app, window, shell ----
@@ -104,14 +97,10 @@
     openExternal: async (url) => rpc("shell", { op: "openExternal", args: [url] }),
     openPath: async (p) => rpc("shell", { op: "openPath", args: [p] }),
   };
-  // The native open dialog (`/dialog`); the window argument is accepted for Electron's signature only.
   const dialog = {
-    showOpenDialog: (_win, options) => rpcAsync("dialog", { args: [options] }),
+    showOpenDialog: (options) => rpcAsync("dialog", { args: [options] }),
   };
-  const getLogger = (name) => {
-    const f = (level) => (...a) => console[level](`[${name}]`, ...a);
-    return { info: f("info"), warn: f("warn"), error: f("error"), debug: f("debug") };
-  };
+  const getLogger = (name) => Object.fromEntries(["info", "warn", "error", "debug"].map((l) => [l, (...a) => console[l](`[${name}]`, ...a)]));
 
   // Azure app registration: https://github.com/dscalzi/HeliosLauncher/blob/master/docs/MicrosoftAuth.md
   const AZURE_CLIENT_ID = "193694a2-cacf-4a80-a008-6a8b8a358919";
@@ -146,7 +135,7 @@
       const emit = (...a) => setTimeout(() => updaterListener(...a), 0);
       const up = (op) => rpcAsync("updater", { op });
       switch (action) {
-        case "initAutoUpdater": emit("ready"); break; // allowPrerelease is not supported (see `Updater::check`)
+        case "initAutoUpdater": emit("ready"); break; // starts the periodic check
         case "checkForUpdate":
           emit("checking-for-update");
           up("check").then(async (info) => {
@@ -156,7 +145,6 @@
             emit("update-downloaded", info);
           }).catch((err) => emit("realerror", { message: String(err) }));
           break;
-        case "allowPrereleaseChange": break;
         case "installUpdateNow": up("install").catch((err) => emit("realerror", { message: String(err) })); break;
         default: log(`autoUpdateAction ${action} unknown`);
       }

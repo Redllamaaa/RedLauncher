@@ -1,5 +1,4 @@
-//! Port of the former `processbuilder.js`: builds the Java launch arguments (classpath, Forge /
-//! Fabric / LiteLoader handling, mod lists) and extracts the natives.
+//! Builds the Java launch arguments (classpath, Fabric mod list) and extracts the natives.
 //!
 //! `build` is pure apart from the files the original writes (mod lists, natives). Everything it
 //! used to read from `ConfigManager` / `process` / `os` comes in through the input:
@@ -8,7 +7,7 @@
 //!    env: { platform, arch, osRelease, appJsDir } }`
 //! where `server` is a server of `distribution::build`. The result is the argument list (JS values:
 //! a few are numbers or booleans; `spawn` stringifies them like Node does).
-use crate::config::{js_number, js_parse_int, js_trim, path_join_all};
+use crate::config::{js_trim, path_join_all};
 use crate::distribution::truthy;
 use crate::maven::{self, Components};
 use crate::mojangutils::{get_mojang_os, is_library_compatible, mc_version_at_least};
@@ -71,14 +70,6 @@ impl<'a> Module<'a> {
         let c = self.comps()?;
         Ok(maven::components_to_versionless_identifier(&c.group, &c.artifact, c.classifier.as_deref()))
     }
-    fn extensionless(&self) -> R<String> {
-        let c = self.comps()?;
-        Ok(maven::components_to_extensionless_identifier(&c.group, &c.artifact, c.version.as_deref(), c.classifier.as_deref()))
-    }
-    fn identifier(&self) -> R<String> {
-        let c = self.comps()?;
-        Ok(maven::components_to_identifier(&c.group, &c.artifact, c.version.as_deref(), c.classifier.as_deref(), Some(&c.extension)))
-    }
 }
 
 /// `ProcessBuilder.isModEnabled`, as the truthiness the callers use.
@@ -107,13 +98,9 @@ struct Pb<'a> {
     game_dir: String,
     common_dir: String,
     lib_path: String,
-    fml_dir: String,
-    ll_dir: String,
-    forge_mod_list_file: String,
+    mod_list_file: String,
     temp_native: String,
-    using_ll: bool,
     using_fabric: bool,
-    ll_path: Option<String>,
 }
 
 pub fn build(input: &Value) -> R<Value> {
@@ -135,34 +122,18 @@ pub fn build(input: &Value) -> R<Value> {
         os_release: e("osRelease"),
         app_js_dir: e("appJsDir"),
         lib_path: path_join_all(&[&common_dir, "libraries"]),
-        fml_dir: path_join_all(&[&game_dir, "forgeModList.json"]),
-        ll_dir: path_join_all(&[&game_dir, "liteloaderModList.json"]),
-        forge_mod_list_file: path_join_all(&[&game_dir, "forgeMods.list"]),
+        mod_list_file: path_join_all(&[&game_dir, "mods.list"]),
         game_dir,
         common_dir,
         temp_native: s("tempNativePath"),
-        using_ll: false,
         using_fabric: false,
-        ll_path: None,
     };
     fs::create_dir_all(&pb.game_dir).map_err(|e| e.to_string())?;
-    pb.setup_lite_loader()?;
     pb.using_fabric = pb.modules()?.iter().any(|m| m.ty() == "Fabric");
-    let mod_obj = pb.resolve_mod_configuration(Some(&cfg["modConfig"]), pb.modules()?)?;
-    let (f_mods, l_mods) = mod_obj;
-
-    // Mod list below 1.13 (Fabric only supports 1.14+)
-    if !pb.at_least("1.13")? {
-        pb.construct_json_mod_list("forge", &f_mods)?;
-        if pb.using_ll {
-            pb.construct_json_mod_list("liteloader", &l_mods)?;
-        }
-    }
-    let uber: Vec<&Module> = f_mods.iter().chain(l_mods.iter()).collect();
-    let mut args = pb.construct_jvm_arguments(&uber)?;
-    if pb.at_least("1.13")? {
-        args.extend(pb.construct_mod_list(&f_mods)?);
-    }
+    let mods = pb.resolve_mod_configuration(Some(&cfg["modConfig"]), pb.modules()?)?;
+    let refs: Vec<&Module> = mods.iter().collect();
+    let mut args = pb.construct_jvm_arguments(&refs)?;
+    args.extend(pb.construct_mod_list(&mods)?);
     Ok(Value::Array(args))
 }
 
@@ -186,107 +157,34 @@ impl<'a> Pb<'a> {
         if self.platform == "win32" { ";" } else { ":" }
     }
 
-    fn setup_lite_loader(&mut self) -> R<()> {
-        for ll in self.modules()? {
-            if ll.ty() != "LiteLoader" {
-                continue;
-            }
-            let usable = if !truthy(Some(&ll.required()["value"])) {
-                is_mod_enabled(at(&self.cfg["modConfig"], &ll.versionless()?)?.into(), ll.required())
-            } else {
-                true
-            };
-            if usable && std::path::Path::new(ll.path()).exists() {
-                self.using_ll = true;
-                self.ll_path = Some(ll.path().to_string());
-            }
-        }
-        Ok(())
-    }
-
     /// `modCfg` is `undefined` when `None`: indexing it throws.
-    fn resolve_mod_configuration(&self, mod_cfg: Option<&Value>, mdls: Vec<Module<'a>>) -> R<(Vec<Module<'a>>, Vec<Module<'a>>)> {
-        let (mut f, mut l) = (vec![], vec![]);
+    fn resolve_mod_configuration(&self, mod_cfg: Option<&Value>, mdls: Vec<Module<'a>>) -> R<Vec<Module<'a>>> {
+        let mut out = vec![];
         for mdl in mdls {
-            let ty = mdl.ty();
-            if !matches!(ty, "ForgeMod" | "LiteMod" | "LiteLoader" | "FabricMod") {
+            if mdl.ty() != "FabricMod" {
                 continue;
             }
-            let o = !truthy(Some(&mdl.required()["value"]));
-            let id = mdl.versionless()?;
-            let entry = at(mod_cfg.ok_or(TE)?, &id)?;
-            let e = is_mod_enabled(Some(entry).filter(|v| !v.is_null()), mdl.required());
-            if !o || e {
+            let optional = !truthy(Some(&mdl.required()["value"]));
+            let entry = at(mod_cfg.ok_or(TE)?, &mdl.versionless()?)?;
+            if !optional || is_mod_enabled(Some(entry).filter(|v| !v.is_null()), mdl.required()) {
                 let subs = mdl.subs();
                 if !subs.is_empty() {
                     let sub_cfg = at(entry, "mods")?;
-                    let (sf, sl) = self.resolve_mod_configuration(Some(sub_cfg).filter(|v| !v.is_null()), subs)?;
-                    f.extend(sf);
-                    l.extend(sl);
-                    if ty == "LiteLoader" {
-                        continue;
-                    }
+                    out.extend(self.resolve_mod_configuration(Some(sub_cfg).filter(|v| !v.is_null()), subs)?);
                 }
-                if ty == "ForgeMod" || ty == "FabricMod" { f.push(mdl) } else { l.push(mdl) }
+                out.push(mdl);
             }
         }
-        Ok((f, l))
-    }
-
-    /// `Number(modManifest.id.split("-")[0].split(".")[1]) <= 9`
-    fn lte_minor_9(&self) -> R<bool> {
-        let id = text(at(self.mod_manifest, "id")?)?;
-        let minor = id.split('-').next().unwrap_or("").split('.').nth(1);
-        Ok(minor.and_then(js_number).map_or(false, |n| n <= 9.0)) // undefined -> NaN
-    }
-
-    fn requires_absolute(&self) -> bool {
-        // Any throw in the original falls through to `true`.
-        let r = (|| -> R<Option<bool>> {
-            if self.lte_minor_9()? {
-                return Ok(Some(false));
-            }
-            let id = text(at(self.mod_manifest, "id")?)?;
-            let ver = id.split('-').nth(2).ok_or(TE)?;
-            let min = [14.0, 23.0, 3.0, 2655.0];
-            for (i, p) in ver.split('.').enumerate() {
-                let parsed = js_parse_int(&json!(p));
-                match (parsed, min.get(i)) {
-                    (Some(p), Some(m)) if p < *m => return Ok(Some(false)),
-                    (Some(p), Some(m)) if p > *m => return Ok(Some(true)),
-                    _ => {}
-                }
-            }
-            Ok(None)
-        })();
-        r.ok().flatten().unwrap_or(true)
-    }
-
-    fn construct_json_mod_list(&self, ty: &str, mods: &[Module]) -> R<()> {
-        let forge = ty == "forge";
-        let root = path_join_all(&[&self.common_dir, "modstore"]);
-        let ids = mods.iter().map(|m| if forge { m.extensionless() } else { m.identifier() }).collect::<R<Vec<_>>>()?;
-        let list = json!({ "repositoryRoot": format!("{}{root}", if forge && self.requires_absolute() { "absolute:" } else { "" }), "modRef": ids });
-        // JSON.stringify(modList, null, 4)
-        let mut buf = vec![];
-        let fmt = serde_json::ser::PrettyFormatter::with_indent(b"    ");
-        serde::Serialize::serialize(&list, &mut serde_json::Serializer::with_formatter(&mut buf, fmt)).map_err(|e| e.to_string())?;
-        fs::write(if forge { &self.fml_dir } else { &self.ll_dir }, buf).map_err(|e| e.to_string())
+        Ok(out)
     }
 
     fn construct_mod_list(&self, mods: &[Module]) -> R<Vec<Value>> {
-        let lines = mods.iter().map(|m| if self.using_fabric { Ok(m.path().to_string()) } else { m.extensionless() }).collect::<R<Vec<_>>>()?;
-        let buf = lines.join("\n");
+        let buf = mods.iter().map(|m| m.path()).collect::<Vec<_>>().join("\n");
         if buf.is_empty() {
             return Ok(vec![]);
         }
-        fs::write(&self.forge_mod_list_file, buf).map_err(|e| e.to_string())?;
-        let f = &self.forge_mod_list_file;
-        Ok(if self.using_fabric {
-            vec![json!("--fabric.addMods"), json!(format!("@{f}"))]
-        } else {
-            vec![json!("--fml.mavenRoots"), json!(path_join_all(&["..", "..", "common", "modstore"])), json!("--fml.modLists"), json!(f)]
-        })
+        fs::write(&self.mod_list_file, buf).map_err(|e| e.to_string())?;
+        Ok(vec![json!("--fabric.addMods"), json!(format!("@{}", self.mod_list_file))])
     }
 
     fn process_auto_connect(&self, args: &mut Vec<Value>) -> R<()> {
@@ -302,10 +200,6 @@ impl<'a> Pb<'a> {
         Ok(())
     }
 
-    fn construct_jvm_arguments(&self, mods: &[&Module]) -> R<Vec<Value>> {
-        if self.at_least("1.13")? { self.jvm113(mods) } else { self.jvm112(mods) }
-    }
-
     /// The `-Xdock`, `-Xmx`, `-Xms` and user options shared by both versions.
     fn java_arguments(&self, args: &mut Vec<Value>) {
         if self.platform == "darwin" {
@@ -315,15 +209,6 @@ impl<'a> Pb<'a> {
         args.push(json!(format!("-Xmx{}", crate::config::js_to_string(&self.cfg["maxRAM"]))));
         args.push(json!(format!("-Xms{}", crate::config::js_to_string(&self.cfg["minRAM"]))));
         concat(args, &self.cfg["jvmOptions"]);
-    }
-
-    fn jvm112(&self, mods: &[&Module]) -> R<Vec<Value>> {
-        let mut args = vec![json!("-cp"), json!(self.classpath_arg(mods)?.join(self.sep()))];
-        self.java_arguments(&mut args);
-        args.push(json!(format!("-Djava.library.path={}", self.temp_native)));
-        args.push(self.mod_manifest["mainClass"].clone());
-        args.extend(self.resolve_forge_args()?);
-        Ok(args)
     }
 
     /// The value of a `${identifier}` placeholder shared by 1.13+ and `minecraftArguments`.
@@ -343,7 +228,7 @@ impl<'a> Pb<'a> {
         })
     }
 
-    fn jvm113(&self, mods: &[&Module]) -> R<Vec<Value>> {
+    fn construct_jvm_arguments(&self, mods: &[&Module]) -> R<Vec<Value>> {
         let mut args: Vec<Value> = match at(at(self.vanilla, "arguments")?, "jvm")? {
             Value::Array(a) => a.clone(),
             _ => return Err(TE.into()),
@@ -426,41 +311,11 @@ impl<'a> Pb<'a> {
         Ok(args)
     }
 
-    fn resolve_forge_args(&self) -> R<Vec<Value>> {
-        let mut mc: Vec<Value> = text(at(self.mod_manifest, "minecraftArguments")?)?.split(' ').map(|s| json!(s)).collect();
-        for a in mc.iter_mut() {
-            let s = a.as_str().unwrap_or_default().to_string();
-            if let Some(c) = arg_discovery().captures(&s) {
-                let val = if &c[1] == "user_properties" { json!("{}") } else { self.placeholder(&c[1])? }; // 1.8.9 and below
-                if !val.is_null() {
-                    *a = val;
-                }
-            }
-        }
-        self.process_auto_connect(&mut mc)?;
-        if truthy(Some(&self.cfg["fullscreen"])) {
-            mc.extend([json!("--fullscreen"), json!(true)]);
-        } else {
-            mc.extend([json!("--width"), self.cfg["width"].clone(), json!("--height"), self.cfg["height"].clone()]);
-        }
-        mc.push(json!("--modListFile"));
-        mc.push(if self.lte_minor_9()? { json!(self.fml_dir.rsplit('/').next().unwrap_or_default()) } else { json!(format!("absolute:{}", self.fml_dir)) });
-        if self.using_ll {
-            mc.extend([json!("--modRepo"), json!(self.ll_dir)]);
-            mc.splice(0..0, [json!("--tweakClass"), json!("com.mumfrey.liteloader.launch.LiteLoaderTweaker")]);
-        }
-        Ok(mc)
-    }
-
     fn classpath_arg(&self, mods: &[&Module]) -> R<Vec<String>> {
         let mut cp: Vec<String> = vec![];
         if !self.at_least("1.17")? || self.at_least("1.21")? || self.using_fabric {
-            // Must not be on the classpath for Forge 1.17+, must be for (Neo)Forge 1.21.
             let v = text(at(self.vanilla, "id")?)?;
             cp.push(path_join_all(&[&self.common_dir, "versions", v, &format!("{v}.jar")]));
-        }
-        if self.using_ll {
-            cp.extend(self.ll_path.clone());
         }
         let mut libs = self.resolve_mojang_libraries()?;
         // Server libs with the same maven identifier override the Mojang ones (insert keeps the position).
@@ -540,7 +395,7 @@ impl<'a> Pb<'a> {
         // ponytail: the original's loop over `mods` tests `mods.sub_modules`, which an array never has: dead.
         let mut libs = Libs::new();
         for mdl in self.modules()? {
-            if matches!(mdl.ty(), "ForgeHosted" | "Fabric" | "Library") {
+            if matches!(mdl.ty(), "Fabric" | "Library") {
                 libs.put(mdl.versionless()?, mdl.path().to_string());
                 for (k, v) in module_libraries(&mdl)?.0 {
                     libs.put(k, v);

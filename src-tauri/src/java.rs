@@ -1,5 +1,4 @@
-//! `helios-core/java` (JavaGuard.js): finding and validating Java installs.
-//! Not ported yet: the Windows registry discoverer.
+//! Finding and validating Java installs.
 use crate::config::{is_js_space, js_parse_int, js_to_string, num, path_join, path_join_all};
 use crate::semverutil::satisfies;
 use regex::Regex;
@@ -346,16 +345,6 @@ pub fn call(env: &Env, op: &str, args: &[Value]) -> R<Option<Value>> {
         "loadMojangLauncherData" => load_mojang_launcher_data(),
         other => return Err(format!("unknown java op {other}")),
     }))
-}
-
-/// `rankApplicableJvms` on `(version, path)` pairs; returns the paths in ranked order.
-pub fn rank_paths(items: &[([f64; 3], String)]) -> Vec<String> {
-    let mut d: Vec<Details> = items
-        .iter()
-        .map(|(v, p)| Details { semver: *v, semver_str: java_version_to_string(*v), vendor: Value::Null, path: p.clone() })
-        .collect();
-    v8_sort(&mut d, rank_cmp);
-    d.into_iter().map(|x| x.path).collect()
 }
 
 fn get(url: &str, head: bool) -> Result<ureq::http::Response<ureq::Body>, ureq::Error> {

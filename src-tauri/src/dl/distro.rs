@@ -1,10 +1,8 @@
 //! `DistributionIndexProcessor`: lists the distribution modules that are missing or corrupt, and
 //! loads the mod loader's version json. Works on the built model of `distribution::build`.
-use super::fileutil::{par_map, validate_local_file, version_json_path};
+use super::fileutil::{par_map, validate_local_file};
 use super::{Asset, DlError, HashAlgo, R};
-use crate::mojangutils::mc_version_at_least;
 use serde_json::Value;
-use std::io::Read;
 
 pub struct DistroProcessor {
     pub common_dir: String,
@@ -47,22 +45,9 @@ impl DistroProcessor {
         let server = self.server()?;
         let module = server["modules"]
             .as_array()
-            .and_then(|m| m.iter().find(|m| matches!(m["rawModule"]["type"].as_str(), Some("ForgeHosted" | "Forge" | "Fabric"))))
+            .and_then(|m| m.iter().find(|m| matches!(m["rawModule"]["type"].as_str(), Some("Fabric"))))
             .ok_or_else(|| DlError::guard("No mod loader found!"))?;
-        let mc = text(&server["rawServer"]["minecraftVersion"]);
-        if module["rawModule"]["type"] == "Fabric" || is_forge_gradle3(&mc, module["mavenComponents"]["version"].as_str())? {
-            return load_version_manifest(module);
-        }
-        let path = text(&module["localPath"]);
-        let err = |e: &dyn std::fmt::Display| DlError::other(e.to_string());
-        let mut zip = zip::ZipArchive::new(std::fs::File::open(&path).map_err(|e| err(&e))?).map_err(|e| err(&e))?;
-        let mut body = String::new();
-        zip.by_name("version.json").map_err(|e| err(&e))?.read_to_string(&mut body).map_err(|e| err(&e))?;
-        let data: Value = serde_json::from_str(&body).map_err(|e| err(&e))?;
-        let write = version_json_path(&self.common_dir, &text(&data["id"]));
-        std::fs::create_dir_all(std::path::Path::new(&write).parent().unwrap()).map_err(|e| err(&e))?;
-        std::fs::write(&write, format!("{data}\n")).map_err(|e| err(&e))?; // fs-extra's writeJson ends with a newline
-        Ok(data)
+        load_version_manifest(module)
     }
 }
 
@@ -106,23 +91,4 @@ fn load_version_manifest(module: &Value) -> R<Value> {
         if e.kind() == std::io::ErrorKind::NotFound { DlError::other(format!("ENOENT: no such file or directory, open '{path}'")) } else { DlError::other(e.to_string()) }
     })?;
     serde_json::from_str(&body).map_err(|e| DlError::other(e.to_string()))
-}
-
-/// Forge 1.13+ and Forge newer than 14.23.5.2847 ship a version manifest; older ones put `version.json` in the jar.
-pub fn is_forge_gradle3(mc: &str, forge_version: Option<&str>) -> R<bool> {
-    if mc_version_at_least("1.13", mc) {
-        return Ok(true);
-    }
-    let complex = || DlError::other("Forge version is complex (changed).. launcher requires a patch.");
-    let ver = forge_version.and_then(|v| v.split('-').nth(1)).ok_or_else(complex)?;
-    let parts: Vec<f64> = ver.split('.').map(|p| crate::config::js_number(p).unwrap_or(f64::NAN)).collect();
-    for (i, max) in [14.0, 23.0, 5.0, 2847.0].into_iter().enumerate() {
-        let v = parts.get(i).copied().unwrap_or(f64::NAN);
-        if v > max {
-            return Ok(true);
-        } else if v < max {
-            return Ok(false);
-        }
-    }
-    Ok(false)
 }

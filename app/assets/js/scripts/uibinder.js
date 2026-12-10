@@ -166,9 +166,6 @@ function syncModConfigurations(data) {
         const type = mdl.rawModule.type;
 
         if (
-          type === Type.ForgeMod ||
-          type === Type.LiteMod ||
-          type === Type.LiteLoader ||
           type === Type.FabricMod
         ) {
           if (!mdl.required.value) {
@@ -208,9 +205,6 @@ function syncModConfigurations(data) {
       for (let mdl of mdls) {
         const type = mdl.rawModule.type;
         if (
-          type === Type.ForgeMod ||
-          type === Type.LiteMod ||
-          type === Type.LiteLoader ||
           type === Type.FabricMod
         ) {
           if (!mdl.required.value) {
@@ -273,9 +267,6 @@ function scanOptionalSubModules(mdls, origin) {
       const type = mdl.rawModule.type;
       // Optional types.
       if (
-        type === Type.ForgeMod ||
-        type === Type.LiteMod ||
-        type === Type.LiteLoader ||
         type === Type.FabricMod
       ) {
         // It is optional.

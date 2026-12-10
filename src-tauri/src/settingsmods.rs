@@ -4,7 +4,7 @@ use serde_json::{json, Map, Value};
 
 type R<T> = Result<T, String>;
 
-const MOD_TYPES: [&str; 4] = ["ForgeMod", "LiteMod", "LiteLoader", "FabricMod"];
+const MOD_TYPES: [&str; 1] = ["FabricMod"];
 
 fn truthy(v: &Value) -> bool {
     match v {

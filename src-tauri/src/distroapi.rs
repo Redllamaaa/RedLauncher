@@ -1,4 +1,4 @@
-//! Port of helios-core's `DistributionAPI` (`common/distribution/DistributionAPI.js`):
+//! The distribution index:
 //! fetch `distribution.json` from the remote URL, cache it next to the launcher config, fall back
 //! to the cache (or the dev file in dev mode), and build the distribution model.
 //!

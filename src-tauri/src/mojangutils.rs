@@ -1,5 +1,5 @@
-//! Port of helios-core's `MojangUtils` (`common/util/MojangUtils.js`). The JS reads
-//! `process.platform`; here the platform (Node naming: darwin, win32, linux) is a parameter.
+//! Mojang manifest helpers (library rules, OS names, version compare). The platform
+//! (Node naming: darwin, win32, linux) is a parameter.
 use crate::config::js_parse_int;
 use serde_json::Value;
 

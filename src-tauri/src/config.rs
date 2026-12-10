@@ -1,4 +1,4 @@
-//! Port of the former `configmanager.js`.
+//! The persisted launcher/game config (`config.json`).
 //!
 //! The config is a `serde_json::Value` tree (`preserve_order`), like the JS object, so unknown
 //! keys survive and key order is stable. Errors are JS `TypeError`s: reading through a missing
@@ -409,11 +409,6 @@ impl ConfigManager {
         self.config = Some(self.default.clone());
         self.aliased = true;
         self.shared.clear();
-    }
-
-    /// The whole config tree (a copy).
-    pub fn snapshot(&self) -> R<Value> {
-        self.cfg().cloned()
     }
 
     pub fn is_loaded(&self) -> bool {
