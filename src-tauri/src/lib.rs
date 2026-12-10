@@ -316,13 +316,10 @@ fn window_call(app: &tauri::AppHandle, op: &str, args: &[serde_json::Value]) -> 
             };
             win.set_progress_bar(state).map_err(e).map(|_| None)
         }
-        #[cfg(debug_assertions)]
         "toggleDevTools" => {
             if win.is_devtools_open() { win.close_devtools() } else { win.open_devtools() }
             Ok(None)
         }
-        #[cfg(not(debug_assertions))]
-        "toggleDevTools" => Ok(None),
         other => Err(format!("unknown window op {other}")),
     }
 }
