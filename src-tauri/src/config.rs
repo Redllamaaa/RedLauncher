@@ -22,7 +22,6 @@ pub struct ConfigManager {
     launcher_dir: PathBuf,
     config_path: PathBuf,
     legacy_path: PathBuf,
-    first_launch: bool,
     total_mem: f64,
     default: Value,
     config: Option<Value>,
@@ -249,7 +248,6 @@ impl ConfigManager {
         let data_path = sys_root.join(".redlauncher");
         let config_path = launcher_dir.join("config.json");
         let legacy_path = data_path.join("config.json");
-        let first_launch = !config_path.exists() && !legacy_path.exists();
         let data_dir = data_path.to_string_lossy().to_string();
         let default = json!({
             "settings": {
@@ -271,7 +269,6 @@ impl ConfigManager {
             launcher_dir: launcher_dir.to_path_buf(),
             config_path,
             legacy_path,
-            first_launch,
             total_mem: total_mem as f64,
             default,
             config: None,
@@ -413,9 +410,6 @@ impl ConfigManager {
 
     pub fn is_loaded(&self) -> bool {
         self.config.is_some()
-    }
-    pub fn is_first_launch(&self) -> bool {
-        self.first_launch
     }
     pub fn get_launcher_directory(&self) -> String {
         self.launcher_dir.to_string_lossy().to_string()
@@ -750,7 +744,6 @@ pub fn call(cm: &mut ConfigManager, op: &str, args: &[Value]) -> Result<Option<V
         "getAbsoluteMaxRAM" => some(cm.get_absolute_max_ram()),
         "getTempNativeFolder" => some(json!(cm.get_temp_native_folder())),
         "isLoaded" => some(json!(cm.is_loaded())),
-        "isFirstLaunch" => some(json!(cm.is_first_launch())),
         "getLauncherDirectory" => some(json!(cm.get_launcher_directory())),
         other => Err(format!("unknown config op {other}")),
     }
