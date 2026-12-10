@@ -72,8 +72,7 @@
   // Same API as dropinmodutil.js; the functions that returned Promises still do.
   const dropin = proxy("dropin_call");
   const withFiles = (files) => Array.from(files, (f) => ({ name: f.name, path: f.path }));
-  const DropinModUtil = {
-    ...dropin,
+  const dropinOverrides = {
     addDropinMods: (files, dir) => dropin.addDropinMods(withFiles(files), dir),
     addShaderpacks: (files, dir) => dropin.addShaderpacks(withFiles(files), dir),
     deleteDropinMod: async (...a) => {
@@ -84,6 +83,8 @@
     toggleDropinMod: async (...a) => dropin.toggleDropinMod(...a),
     importFrom: (...a) => rpcAsync("dropin_call", { op: "importFrom", args: a }), // async: copying saves can take a while
   };
+  // Everything not overridden goes straight to the Rust proxy.
+  const DropinModUtil = new Proxy(dropinOverrides, { get: (t, op) => (op in t ? t[op] : dropin[op]) });
 
   // ---- app, window, shell ----
   const win = proxy("window");
