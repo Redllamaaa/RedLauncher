@@ -131,10 +131,14 @@ impl DistributionApi {
     }
 }
 
-/// `fs-extra`'s `writeJson`: compact JSON plus a final newline; does not create directories.
+/// `fs-extra`'s `outputJson`: compact JSON plus a final newline; creates the parent directory
+/// (a fresh install has no `<data>/common` yet when the modrinth cache is first written).
 fn write_json(path: &str, v: &Value) -> R<()> {
     let mut text = serde_json::to_string(v).map_err(|e| e.to_string())?;
     text.push('\n');
+      if let Some(dir) = Path::new(path).parent() {
+        fs::create_dir_all(dir).map_err(|e| e.to_string())?;
+    }
     fs::write(path, text).map_err(|e| e.to_string())
 }
 
