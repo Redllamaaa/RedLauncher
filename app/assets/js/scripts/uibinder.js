@@ -18,7 +18,6 @@ const VIEWS = {
   landing: "#landingContainer",
   loginOptions: "#loginOptionsContainer",
   settings: "#settingsContainer",
-  welcome: "#welcomeContainer",
   waiting: "#waitingContainer",
 };
 
@@ -84,22 +83,16 @@ async function showMainUI(data) {
     }
 
     const mainServ = data.getServerById(ConfigManager.getSelectedServer());
-    if (ConfigManager.isFirstLaunch()) {
-      markPackSeen(mainServ);
-      currentView = VIEWS.welcome;
-      $(VIEWS.welcome).fadeIn(200);
+    if (isLoggedIn) {
+      currentView = VIEWS.landing;
+      $(VIEWS.landing).fadeIn(200);
+      showPackChangelog(mainServ);
     } else {
-      if (isLoggedIn) {
-        currentView = VIEWS.landing;
-        $(VIEWS.landing).fadeIn(200);
-        showPackChangelog(mainServ);
-      } else {
-        loginOptionsCancelEnabled(false);
-        loginOptionsViewOnLoginSuccess = VIEWS.landing;
-        loginOptionsViewOnLoginCancel = VIEWS.loginOptions;
-        currentView = VIEWS.loginOptions;
-        $(VIEWS.loginOptions).fadeIn(200);
-      }
+      loginOptionsCancelEnabled(false);
+      loginOptionsViewOnLoginSuccess = VIEWS.landing;
+      loginOptionsViewOnLoginCancel = VIEWS.loginOptions;
+      currentView = VIEWS.loginOptions;
+      $(VIEWS.loginOptions).fadeIn(200);
     }
 
     $("#loadingContainer").fadeOut(200, () => {
