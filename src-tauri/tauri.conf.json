@@ -24,7 +24,7 @@
   },
   "bundle": {
     "active": true,
-    "targets": ["appimage", "nsis", "dmg", "app"],
+    "targets": ["appimage", "nsis"],
     "category": "Game",
     "shortDescription": "Modded Minecraft Launcher",
     "copyright": "Copyright © 2026 Redllamaaa",

@@ -23,8 +23,6 @@ If you download from the [Releases](https://github.com/Redllamaaa/RedLauncher/re
 | Platform    | File                                    |
 | ----------- | --------------------------------------- |
 | Windows x64 | `RedLauncher-setup-VERSION.exe`       |
-| macOS x64   | `RedLauncher-setup-VERSION-x64.dmg`   |
-| macOS arm64 | `RedLauncher-setup-VERSION-arm64.dmg` |
 | Linux x64   | `RedLauncher-setup-VERSION.AppImage`  |
 
 More platforms to be added into the future if requred.
@@ -41,12 +39,6 @@ Installation is fairly straightforward. If you need assistance, you can follow t
   - ![SmartScreen](https://i.imgur.com/dxnP677.png)
   - Click **More info** and then **Run Anyway**.
 - Follow the on-screen instructions to complete installation.
-
-> #### MacOS
-
-- Download and run the macOS version of the launcher (`.dmg`).
-- Control-Click the app icon, then choose **Open** from the shortcut menu.
-- Follow the on-screen instructions to complete the installation.
 
 > #### Linux
 
