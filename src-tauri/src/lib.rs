@@ -262,9 +262,7 @@ fn rlsync(app: &tauri::AppHandle, path: &str, body: &[u8]) -> serde_json::Value 
             other => Err(format!("unknown app op {other}")),
         },
         "/log" => {
-            if cfg!(debug_assertions) {
-                eprintln!("[webview] {}", req["msg"].as_str().unwrap_or_default());
-            }
+            log(&format!("[webview] {}", req["msg"].as_str().unwrap_or_default()));
             Ok(None)
         }
         other => Err(format!("unknown endpoint {other}")),
@@ -330,6 +328,23 @@ fn window_call(app: &tauri::AppHandle, op: &str, args: &[serde_json::Value]) -> 
 }
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
+static LOG_PATH: std::sync::OnceLock<std::path::PathBuf> = std::sync::OnceLock::new();
+
+/// Appends a line to `<launcher dir>/launcher.log` (release builds on Windows have no console).
+// ponytail: truncates at 1 MB instead of rotating.
+pub fn log(msg: &str) {
+    eprintln!("{msg}");
+    let Some(p) = LOG_PATH.get() else { return };
+    if std::fs::metadata(p).is_ok_and(|m| m.len() > 1_000_000) {
+        let _ = std::fs::remove_file(p);
+    }
+    if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(p) {
+        use std::io::Write;
+        let t = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs());
+        let _ = writeln!(f, "[{t}] {msg}");
+    }
+}
+
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_updater::Builder::new().build())
@@ -372,6 +387,11 @@ pub fn run() {
         .setup(|app| {
             let mut sys = sysinfo::System::new();
             sys.refresh_memory();
+            if let Ok(d) = launcher_dir(app.handle()) {
+                let _ = std::fs::create_dir_all(&d);
+                let _ = LOG_PATH.set(d.join("launcher.log"));
+            }
+            log(&format!("RedLauncher {} on {} {}", env!("CARGO_PKG_VERSION"), node_platform(), node_arch()));
             let mut cm = config::ConfigManager::new(&launcher_dir(app.handle())?, &sys_root(), sys.total_memory());
             cm.load()?;
             // What preloader.js did: clear the natives folder in case a previous launch ended unexpectedly.

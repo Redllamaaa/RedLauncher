@@ -59,10 +59,10 @@ impl DistributionApi {
     /// `getDistribution()`. `Ok(None)` is JS `undefined`.
     pub fn get_distribution(&mut self, p: &Params) -> R<Option<Value>> {
         if self.raw.is_none() {
-            let raw = self.load_distribution(p)?;
+            let raw = self.load_distribution(p).inspect_err(|e| crate::log(&format!("load distribution: {e}")))?;
             self.raw = Some(raw.clone());
             self.model = None;
-            self.build(&raw, p)?;
+            self.build(&raw, p).inspect_err(|e| crate::log(&format!("build distribution: {e}")))?;
         }
         Ok(self.model.clone())
     }
@@ -80,7 +80,7 @@ impl DistributionApi {
     pub fn refresh_distribution_or_fallback(&mut self, p: &Params) -> R<Option<Value>> {
         match self.load_distribution_nullable(p)? {
             None => {
-                eprintln!("Failed to refresh distribution, falling back to current load (if exists).");
+                crate::log("Failed to refresh distribution, falling back to current load (if exists).");
                 Ok(self.model.clone())
             }
             Some(raw) => {
@@ -119,7 +119,7 @@ impl DistributionApi {
                         std::thread::sleep(unit * 2u32.pow(attempt - 1));
                         continue;
                     }
-                    eprintln!("Error during Pull Remote request: {}", e.message);
+                    crate::log(&format!("Pull remote {} failed: {}", p.remote_url, e.message));
                     return None;
                 }
             }
@@ -144,12 +144,12 @@ fn read_distribution_from_file(path: &str) -> Option<Value> {
         match serde_json::from_slice(&raw) {
             Ok(v) => Some(v),
             Err(_) => {
-                eprintln!("Malformed distribution file at {path}");
+                crate::log(&format!("Malformed distribution file at {path}"));
                 None
             }
         }
     } else {
-        eprintln!("No distribution file found at {path}!");
+        crate::log(&format!("No distribution file found at {path}"));
         None
     }
 }
