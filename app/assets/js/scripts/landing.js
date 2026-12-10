@@ -3,11 +3,7 @@
  */
 // Requirements
 const { MojangRestAPI, getServerStatus } = rl.mojang;
-const {
-  RestResponseStatus,
-  isDisplayableError,
-  validateLocalFile,
-} = rl.common;
+const { RestResponseStatus, isDisplayableError, validateLocalFile } = rl.common;
 const { downloadFile } = rl.dl;
 const {
   validateSelectedJvm,
@@ -144,7 +140,7 @@ function updateSelectedAccount(authUser) {
     }
     if (authUser.uuid != null) {
       document.getElementById("avatarContainer").style.backgroundImage =
-        `url('https://mc-heads.net/head/${authUser.uuid}/140')`;
+        `url('https://mc-heads.net/head/${authUser.uuid}/80')`;
     }
   }
   user_text.innerHTML = username;
@@ -301,7 +297,8 @@ const packSeenKey = (serv) => `rl.packVersionSeen.${serv.rawServer.id}`;
 
 /** Remember the current pack version as seen (fresh installs have nothing to be told about). */
 function markPackSeen(serv) {
-  if (serv?.rawServer.version) localStorage.setItem(packSeenKey(serv), serv.rawServer.version);
+  if (serv?.rawServer.version)
+    localStorage.setItem(packSeenKey(serv), serv.rawServer.version);
 }
 
 /**
@@ -318,15 +315,24 @@ async function showPackChangelog(serv) {
   try {
     entries = await rl.packChangelog();
   } catch (err) {
-    rl.getLogger("PackChangelog").warn("Could not load the pack changelog.", err);
+    rl.getLogger("PackChangelog").warn(
+      "Could not load the pack changelog.",
+      err,
+    );
     return;
   }
   if (entries[0]?.version !== version) return;
   const at = entries.findIndex((e) => e.version === seen);
   const news = entries.slice(0, at === -1 ? 1 : at);
   markPackSeen(serv);
-  const html = news.map((e) => `<strong>${e.version}</strong>${e.content}`).join("");
-  setOverlayContent(Lang.queryJS("landing.packChangelog.title"), html, Lang.queryJS("landing.launch.okay"));
+  const html = news
+    .map((e) => `<strong>${e.version}</strong>${e.content}`)
+    .join("");
+  setOverlayContent(
+    Lang.queryJS("landing.packChangelog.title"),
+    html,
+    Lang.queryJS("landing.launch.okay"),
+  );
   setOverlayHandler(null);
   toggleOverlay(true);
 }
@@ -335,7 +341,11 @@ async function showPackChangelog(serv) {
  * The game exited with an error: offer the logs folder and a copyable report.
  */
 function showCrashDialog(code, serverId, output) {
-  const logsDir = rl.path.join(ConfigManager.getInstanceDirectory(), serverId, "logs");
+  const logsDir = rl.path.join(
+    ConfigManager.getInstanceDirectory(),
+    serverId,
+    "logs",
+  );
   const report = `RedLauncher crash report\nExit code: ${code}\nServer: ${serverId}\nOS: ${navigator.userAgent}\n\n${output}`;
   setOverlayContent(
     Lang.queryJS("landing.crash.title"),
@@ -575,9 +585,7 @@ async function dlAsync() {
   }
 
   {
-    loggerLaunchSuite.info(
-      `Game started for ${authUser.displayName}.`,
-    );
+    loggerLaunchSuite.info(`Game started for ${authUser.displayName}.`);
 
     // const SERVER_JOINED_REGEX = /\[.+\]: \[CHAT\] [a-zA-Z0-9_]{1,16} joined the game/
     const SERVER_JOINED_REGEX = new RegExp(
@@ -940,11 +948,18 @@ document.addEventListener("keydown", (e) => {
  * @param {Object[]} articles The change log entries (`title`, `date`, `content` as HTML).
  */
 function renderTimeline(articles) {
-  const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" })[c]);
+  const esc = (t) =>
+    String(t ?? "").replace(
+      /[&<>"]/g,
+      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+    );
   newsArticleContentScrollable.innerHTML =
-    "<ol class=\"newsTimeline\">" +
+    '<ol class="newsTimeline">' +
     articles
-      .map((a) => `<li class="newsTimelineItem"><div class="newsTimelineHead"><span class="newsTimelineTitle">${esc(a.title)}</span>${a.date ? `<span class="newsTimelineDate">${esc(a.date)}</span>` : ""}</div><div class="newsTimelineBody">${a.content}</div></li>`)
+      .map(
+        (a) =>
+          `<li class="newsTimelineItem"><div class="newsTimelineHead"><span class="newsTimelineTitle">${esc(a.title)}</span>${a.date ? `<span class="newsTimelineDate">${esc(a.date)}</span>` : ""}</div><div class="newsTimelineBody">${a.content}</div></li>`,
+      )
       .join("") +
     "</ol>";
 }
