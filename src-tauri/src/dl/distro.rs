@@ -68,6 +68,10 @@ fn flatten_modules<'a>(modules: &'a Value, out: &mut Vec<&'a Value>) {
 /// The asset to download for `m`, or `None` when its file is already good.
 fn check_module(m: &Value) -> Option<Asset> {
     let (a, path) = (&m["rawModule"]["artifact"], text(&m["localPath"]));
+    // `File` modules (configs, options, packs) live in the instance dir: download once, never overwrite.
+    if m["rawModule"]["type"] == "File" && std::path::Path::new(&path).exists() {
+        return None;
+    }
     // MD5 from the distribution, or SHA-1 / SHA-256 (what Modrinth / GitHub publish)
     let (algo, hash) = match (a["sha1"].as_str(), a["sha256"].as_str()) {
         (Some(h), _) => (HashAlgo::Sha1, Some(h)),
