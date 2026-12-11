@@ -4,7 +4,7 @@
 //! are sorted the same way. `deleteDropinMod` used Electron's `shell.trashItem`; here it is the
 //! `trash` crate. Paths use the POSIX `path.join` from `config::path_join` (Windows later).
 use crate::config::path_join;
-use regex::{Captures, Regex};
+use regex::{NoExpand, Regex};
 use serde_json::{json, Value};
 use std::fs;
 use std::path::Path;
@@ -163,56 +163,16 @@ pub fn get_enabled_shaderpack(instance_dir: &str) -> R<String> {
     Ok("OFF".into())
 }
 
-/// JS `String.prototype.replace` replacement patterns for a one-group regex match.
-fn expand_js_replacement(rep: &str, caps: &Captures, haystack: &str) -> String {
-    let whole = caps.get(0).unwrap();
-    let groups = caps.len() - 1;
-    let mut out = String::new();
-    let b = rep.as_bytes();
-    let mut i = 0;
-    while i < b.len() {
-        if b[i] != b'$' || i + 1 >= b.len() {
-            let ch = rep[i..].chars().next().unwrap();
-            out.push(ch);
-            i += ch.len_utf8();
-            continue;
-        }
-        match b[i + 1] {
-            b'$' => { out.push('$'); i += 2; }
-            b'&' => { out.push_str(whole.as_str()); i += 2; }
-            b'`' => { out.push_str(&haystack[..whole.start()]); i += 2; }
-            b'\'' => { out.push_str(&haystack[whole.end()..]); i += 2; }
-            d if d.is_ascii_digit() => {
-                let one = (d - b'0') as usize;
-                let two = b.get(i + 2).filter(|c| c.is_ascii_digit()).map(|c| one * 10 + (c - b'0') as usize);
-                let (n, len) = match two {
-                    Some(n) if (1..=groups).contains(&n) => (Some(n), 3),
-                    _ if (1..=groups).contains(&one) => (Some(one), 2),
-                    _ => (None, 0),
-                };
-                match n {
-                    Some(n) => { out.push_str(caps.get(n).map_or("", |m| m.as_str())); i += len; }
-                    None => { out.push('$'); i += 1; }
-                }
-            }
-            _ => { out.push('$'); i += 1; }
-        }
-    }
-    out
-}
-
 pub fn set_enabled_shaderpack(instance_dir: &str, pack: &str) -> R<()> {
     validate_dir(instance_dir)?;
     let options = path_join(instance_dir, SHADER_CONFIG);
     let replacement = format!("shaderPack={pack}");
     let buf = if Path::new(&options).exists() {
         let text = String::from_utf8_lossy(&fs::read(&options).map_err(io)?).to_string();
-        match shader_option_re().captures(&text) {
-            Some(caps) => {
-                let m = caps.get(0).unwrap();
-                format!("{}{}{}", &text[..m.start()], expand_js_replacement(&replacement, &caps, &text), &text[m.end()..])
-            }
-            None => text,
+        if shader_option_re().is_match(&text) {
+            shader_option_re().replace(&text, NoExpand(&replacement)).into_owned()
+        } else {
+            format!("{text}{}{replacement}", if text.is_empty() || text.ends_with('\n') { "" } else { "\n" })
         }
     } else {
         replacement
@@ -303,5 +263,24 @@ pub fn call(op: &str, a: &[Value]) -> R<Option<Value>> {
         "addShaderpacks" => add_shaderpacks(&files(0)?, s(1)?).map(|_| None),
         "importFrom" => import_from(s(0)?, s(1)?, &files(2)?).map(Some),
         other => Err(format!("unknown dropin op {other}")),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn shaderpack_is_set_even_when_the_line_is_missing_or_has_dollars() {
+        let dir = std::env::temp_dir().join(format!("rl-shader-{}", std::process::id()));
+        fs::create_dir_all(&dir).unwrap();
+        let d = dir.to_str().unwrap();
+        let f = path_join(d, SHADER_CONFIG);
+        fs::write(&f, "foo=1").unwrap();
+        set_enabled_shaderpack(d, "A$&B.zip").unwrap();
+        assert_eq!(fs::read_to_string(&f).unwrap(), "foo=1\nshaderPack=A$&B.zip");
+        set_enabled_shaderpack(d, "C$$.zip").unwrap();
+        assert_eq!(fs::read_to_string(&f).unwrap(), "foo=1\nshaderPack=C$$.zip");
+        fs::remove_dir_all(dir).ok();
     }
 }

@@ -104,11 +104,8 @@ pub fn get_hot_spot_settings(exec_path: &str) -> R<Option<Map<String, Value>>> {
             arr.push(Value::String(prop.trim_matches(is_js_space).to_string()));
             ret.insert(key, Value::Array(arr));
         } else if prop.starts_with("    ") {
-            let mut parts = prop.split('=');
-            let key = parts.next().unwrap_or("").trim_matches(is_js_space).to_string();
-            let Some(val) = parts.next() else {
-                return type_error("Cannot read properties of undefined (reading 'trim')");
-            };
+            let Some((key, val)) = prop.split_once('=') else { continue };
+            let key = key.trim_matches(is_js_space).to_string();
             ret.insert(key.clone(), Value::String(val.trim_matches(is_js_space).to_string()));
             last = Some(key);
         }

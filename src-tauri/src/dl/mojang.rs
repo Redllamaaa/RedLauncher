@@ -210,7 +210,9 @@ impl MojangProcessor {
                 Asset { id: (*id).clone(), hash: Some(hash), algo: HashAlgo::Sha1, size, url, path }
             })
         });
-        Ok(checked.into_iter().flatten().collect())
+        // several names can share one object: download it once, not concurrently into the same .part
+        let mut seen = std::collections::HashSet::new();
+        Ok(checked.into_iter().flatten().filter(|a| seen.insert(a.path.clone())).collect())
     }
 
     fn validate_libraries(&self, vj: &Value) -> R<Vec<Asset>> {

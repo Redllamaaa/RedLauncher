@@ -324,7 +324,6 @@ fn window_call(app: &tauri::AppHandle, op: &str, args: &[serde_json::Value]) -> 
     }
 }
 
-#[cfg_attr(mobile, tauri::mobile_entry_point)]
 static LOG_PATH: std::sync::OnceLock<std::path::PathBuf> = std::sync::OnceLock::new();
 
 /// Appends a line to `<launcher dir>/launcher.log` (release builds on Windows have no console).
@@ -342,6 +341,7 @@ pub fn log(msg: &str) {
     }
 }
 
+#[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_updater::Builder::new().build())
