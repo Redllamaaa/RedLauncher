@@ -163,7 +163,7 @@ fn default_java_version(raw: &Value) -> R<(&'static str, u32)> {
         return type_error(); // undefined.split
     };
     Ok(if mc_version_at_least("1.20.5", v) {
-        (">=21.x", 21)
+        (">=25.x", 25)
     } else if mc_version_at_least("1.17", v) {
         (">=17.x", 17)
     } else {
