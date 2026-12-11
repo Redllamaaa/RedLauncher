@@ -265,11 +265,11 @@ fn resolve_mod(id: &str, mc: &str) -> R<Option<Value>> {
             .ok_or(format!("Modrinth: no Fabric version {ver} of {slug}"))?;
         Ok(Some(json!({"url": file["url"], "size": file["size"], "sha1": file["hashes"]["sha1"]})))
     } else if let Some(owner) = parts[0].strip_prefix("github.") {
-        // github.<owner>:<repo>:<tag>@jar -> the first non-sources .jar asset of that release
+        // github.<owner>:<repo>:<tag>@jar -> the first non-sources, non-dev, non-api .jar asset of that release
         let repo = parts.get(1).unwrap_or(&"");
         let url = if ver == "latest" { format!("https://api.github.com/repos/{owner}/{repo}/releases/latest") } else { format!("https://api.github.com/repos/{owner}/{repo}/releases/tags/{ver}") };
         let rel = fetch_json(&url).map_err(|e| format!("GitHub {owner}/{repo}: {}", e.message))?;
-        let a = rel["assets"].as_array().into_iter().flatten().find(|a| a["name"].as_str().is_some_and(|n| n.ends_with(".jar") && !n.contains("-sources") && !n.contains("-dev")))
+        let a = rel["assets"].as_array().into_iter().flatten().find(|a| a["name"].as_str().is_some_and(|n| n.ends_with(".jar") && !n.contains("-sources") && !n.contains("-dev") && !n.contains("-api")))
             .ok_or(format!("GitHub: no .jar asset on {owner}/{repo} {ver}"))?;
         Ok(Some(json!({"url": a["browser_download_url"], "size": a["size"], "sha256": a["digest"].as_str().and_then(|d| d.strip_prefix("sha256:"))})))
     } else {
