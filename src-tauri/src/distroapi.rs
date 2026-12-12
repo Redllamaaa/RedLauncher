@@ -220,11 +220,14 @@ fn expand_modrinth(raw: &mut Value, common_dir: &str) -> R<()> {
     let is_target = |m: &Value| m["type"] == "FabricMod" && m.get("artifact").is_none();
     // Look every new mod up at once (one request each, in parallel); the first failure aborts the load as before.
     let mut missing: Vec<(String, String)> = vec![];
+    let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs());
     for server in raw["servers"].as_array().into_iter().flatten() {
         let mc = server["minecraftVersion"].as_str().unwrap_or("");
         for m in server["modules"].as_array().into_iter().flatten().filter(|m| is_target(m)) {
             let id = m["id"].as_str().unwrap_or("");
-            if (uncached(&cache, id) || is_latest(id)) && !missing.iter().any(|(i, _)| i == id) {
+            // ponytail: a `latest` is re-checked at most hourly (GitHub allows 60 unauthenticated API calls/hour)
+            let stale = is_latest(id) && now.saturating_sub(cache[format!("checked:{id}")].as_u64().unwrap_or(0)) > 3600;
+            if (uncached(&cache, id) || stale) && !missing.iter().any(|(i, _)| i == id) {
                 missing.push((id.to_string(), mc.to_string()));
             }
         }
@@ -233,6 +236,10 @@ fn expand_modrinth(raw: &mut Value, common_dir: &str) -> R<()> {
         match found {
             Ok(Some(artifact)) => {
                 dirty |= cache[id] != artifact;
+                if is_latest(id) {
+                    cache[format!("checked:{id}")] = json!(now);
+                    dirty = true;
+                }
                 // a newer release has a new filename: drop the jar of the one it replaces
                 if let Some(old) = cache[id]["path"].as_str().filter(|o| artifact["path"].as_str().is_some_and(|n| n != *o)) {
                     let _ = fs::remove_file(path_join_all(&[common_dir, "mods", "fabric", old]));
