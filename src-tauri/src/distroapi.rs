@@ -214,7 +214,8 @@ fn expand_modrinth(raw: &mut Value, common_dir: &str) -> R<()> {
     let cache_path = path_join_all(&[common_dir, "modrinth-cache.json"]);
     let mut cache: Value = fs::read(&cache_path).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or(json!({}));
     let mut dirty = false;
-    let uncached = |cache: &Value, id: &str| cache[id]["sha1"].is_null() && cache[id]["sha256"].is_null();
+    // a GitHub entry cached before `path` was stored (jar kept under its release name) is looked up again
+    let uncached = |cache: &Value, id: &str| (cache[id]["sha1"].is_null() && cache[id]["sha256"].is_null()) || (id.starts_with("github.") && cache[id]["path"].is_null());
     let is_latest = |id: &str| id.starts_with("github.") && id.trim_end_matches("@jar").ends_with(":latest");
     let is_target = |m: &Value| m["type"] == "FabricMod" && m.get("artifact").is_none();
     // Look every new mod up at once (one request each, in parallel); the first failure aborts the load as before.
@@ -232,6 +233,10 @@ fn expand_modrinth(raw: &mut Value, common_dir: &str) -> R<()> {
         match found {
             Ok(Some(artifact)) => {
                 dirty |= cache[id] != artifact;
+                // a newer release has a new filename: drop the jar of the one it replaces
+                if let Some(old) = cache[id]["path"].as_str().filter(|o| artifact["path"].as_str().is_some_and(|n| n != *o)) {
+                    let _ = fs::remove_file(path_join_all(&[common_dir, "mods", "fabric", old]));
+                }
                 cache[id] = artifact;
             }
             Ok(None) => {}
@@ -271,7 +276,7 @@ fn resolve_mod(id: &str, mc: &str) -> R<Option<Value>> {
         let rel = fetch_json(&url).map_err(|e| format!("GitHub {owner}/{repo}: {}", e.message))?;
         let a = rel["assets"].as_array().into_iter().flatten().find(|a| a["name"].as_str().is_some_and(|n| n.ends_with(".jar") && !n.contains("-sources") && !n.contains("-dev") && !n.contains("-api")))
             .ok_or(format!("GitHub: no .jar asset on {owner}/{repo} {ver}"))?;
-        Ok(Some(json!({"url": a["browser_download_url"], "size": a["size"], "sha256": a["digest"].as_str().and_then(|d| d.strip_prefix("sha256:"))})))
+        Ok(Some(json!({"url": a["browser_download_url"], "size": a["size"], "path": a["name"], "sha256": a["digest"].as_str().and_then(|d| d.strip_prefix("sha256:"))})))
     } else {
         Ok(None)
     }
