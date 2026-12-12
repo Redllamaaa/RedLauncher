@@ -214,7 +214,6 @@ fn build_module(raw: &Value, server_id: Option<&Value>, common_dir: &str, instan
     };
 
     // resolveLocalPath
-    let sid = js_str(server_id);
     let local_path = if ty == "VersionManifest" {
         path_join_all(&[common_dir, "versions", &id, &format!("{id}.json")])
     } else {
@@ -229,7 +228,7 @@ fn build_module(raw: &Value, server_id: Option<&Value>, common_dir: &str, instan
         match ty {
             "Library" | "Fabric" => path_join_all(&[common_dir, "libraries", &relative]),
             "FabricMod" => path_join_all(&[common_dir, "mods", "fabric", &relative]),
-            _ => path_join_all(&[instance_dir, &sid, &relative]),
+            _ => path_join_all(&[instance_dir, &relative]),
         }
     };
 

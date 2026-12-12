@@ -344,7 +344,6 @@ async function showPackChangelog(serv) {
 function showCrashDialog(code, serverId, output) {
   const logsDir = rl.path.join(
     ConfigManager.getInstanceDirectory(),
-    serverId,
     "logs",
   );
   const report = `RedLauncher crash report\nExit code: ${code}\nServer: ${serverId}\nOS: ${navigator.userAgent}\n\n${output}`;

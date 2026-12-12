@@ -107,7 +107,7 @@ pub fn build(input: &Value) -> R<Value> {
     let s = |k: &str| input[k].as_str().unwrap_or_default().to_string();
     let (cfg, env) = (&input["cfg"], &input["env"]);
     let server = &input["server"];
-    let game_dir = path_join_all(&[cfg["instanceDir"].as_str().unwrap_or_default(), text(at(at(server, "rawServer")?, "id")?)?]);
+    let game_dir = cfg["instanceDir"].as_str().unwrap_or_default().to_string();
     let common_dir = cfg["commonDir"].as_str().unwrap_or_default().to_string();
     let e = |k: &str| env[k].as_str().unwrap_or_default();
     let mut pb = Pb {
@@ -492,7 +492,7 @@ pub fn call(st: &State, op: &str, a: &[Value], platform: &str, arch: &str, app_j
 fn spawn(st: &State, input: &Value, args: &Value) -> R<u64> {
     use std::process::{Command, Stdio};
     let cfg = &input["cfg"];
-    let game_dir = path_join_all(&[cfg["instanceDir"].as_str().unwrap_or_default(), input["server"]["rawServer"]["id"].as_str().unwrap_or_default()]);
+    let game_dir = cfg["instanceDir"].as_str().unwrap_or_default();
     let mut cmd = Command::new(cfg["javaExecutable"].as_str().ok_or("No Java executable is configured for this server.")?);
     cmd.args(args.as_array().into_iter().flatten().map(crate::config::js_to_string)).current_dir(game_dir).stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped());
     if truthy(Some(&cfg["detached"])) {

@@ -458,7 +458,7 @@ impl ConfigManager {
         Ok(path_join(&self.data_dir_string()?, "common"))
     }
     pub fn get_instance_directory(&self) -> R<String> {
-        Ok(path_join(&self.data_dir_string()?, "instances"))
+        Ok(path_join(&self.data_dir_string()?, "instances/main"))
     }
 
     /// `getSelectedServer(def)` returns `DEFAULT_CONFIG.clientToken` (null) for `def`: a bug kept.

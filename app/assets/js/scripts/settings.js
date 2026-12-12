@@ -932,7 +932,6 @@ async function resolveDropinModsForUI() {
   );
   CACHE_SETTINGS_MODS_DIR = path.join(
     ConfigManager.getInstanceDirectory(),
-    serv.rawServer.id,
     "mods",
   );
   CACHE_DROPIN_MODS = DropinModUtil.scanForDropinMods(
@@ -1089,10 +1088,7 @@ async function resolveShaderpacksForUI() {
   const serv = (await DistroAPI.getDistribution()).getServerById(
     ConfigManager.getSelectedServer(),
   );
-  CACHE_SETTINGS_INSTANCE_DIR = path.join(
-    ConfigManager.getInstanceDirectory(),
-    serv.rawServer.id,
-  );
+  CACHE_SETTINGS_INSTANCE_DIR = ConfigManager.getInstanceDirectory();
   CACHE_SHADERPACKS = DropinModUtil.scanForShaderpacks(
     CACHE_SETTINGS_INSTANCE_DIR,
   );
