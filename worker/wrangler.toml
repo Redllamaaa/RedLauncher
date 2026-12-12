@@ -1,0 +1,5 @@
+name = "redlauncher-gh-proxy"
+main = "index.js"
+compatibility_date = "2026-12-01"
+routes = [{ pattern = "cdn.redllamaaa.uk/gh/*", zone_name = "redllamaaa.uk" }]
+# secret: wrangler secret put GITHUB_TOKEN
