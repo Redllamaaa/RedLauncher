@@ -62,7 +62,45 @@ function getCurrentView() {
   return currentView;
 }
 
+let skippedModsAccepted = false;
+
+// Mods the distribution could not resolve (e.g. GitHub rate limit) are left out of it: let the user decide.
+function warnSkippedMods(data) {
+  const mods = (data.rawDistribution.skippedMods || []).map((m) => `<br>• ${String(m).replace(/</g, "&lt;")}`).join("");
+  const close = () => rl.window.close();
+  const enter = () => {
+    skippedModsAccepted = true;
+    toggleOverlay(false);
+    showMainUI(data);
+  };
+  setTimeout(() => {
+    $("#loadingContainer").fadeOut(250, () => {
+      document.getElementById("overlayContainer").style.background = "none";
+      setOverlayContent(
+        Lang.queryJS("uibinder.startup.skippedModsTitle"),
+        Lang.queryJS("uibinder.startup.skippedModsMessage") + "<br>" + mods,
+        Lang.queryJS("uibinder.startup.closeLauncher"),
+        Lang.queryJS("uibinder.startup.enterAnyway"),
+      );
+      setOverlayHandler(close);
+      setDismissHandler(() => {
+        setOverlayContent(
+          Lang.queryJS("uibinder.startup.skippedModsWarnTitle"),
+          Lang.queryJS("uibinder.startup.skippedModsWarnMessage"),
+          Lang.queryJS("uibinder.startup.closeLauncher"),
+          Lang.queryJS("uibinder.startup.enterAnyway"),
+        );
+        setDismissHandler(enter);
+      });
+      toggleOverlay(true, true);
+    });
+  }, 750);
+}
+
 async function showMainUI(data) {
+  if (!skippedModsAccepted && (data.rawDistribution.skippedMods || []).length) {
+    return warnSkippedMods(data);
+  }
   if (!isDev) {
     loggerAutoUpdater.info("Initializing..");
     rl.updater.action("initAutoUpdater", ConfigManager.getAllowPrerelease());

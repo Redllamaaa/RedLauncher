@@ -232,6 +232,7 @@ fn expand_modrinth(raw: &mut Value, common_dir: &str) -> R<()> {
             }
         }
     }
+    let mut failed: Vec<String> = vec![];
     for ((id, _), found) in missing.iter().zip(par_map(&missing, |(id, mc)| resolve_mod(id, mc))) {
         match found {
             Ok(Some(artifact)) => {
@@ -248,7 +249,19 @@ fn expand_modrinth(raw: &mut Value, common_dir: &str) -> R<()> {
             }
             Ok(None) => {}
             Err(_) if is_latest(id) && !uncached(&cache, id) => {} // offline: keep the last resolved release
-            Err(e) => return Err(e),
+            // ponytail: an unresolvable mod is dropped (and logged) so the launcher still opens; it is retried next load
+            Err(e) => {
+                crate::log(&format!("skipping mod {id}: {e}"));
+                failed.push(id.clone());
+            }
+        }
+    }
+    if !failed.is_empty() {
+        raw["skippedMods"] = json!(failed);
+        for server in raw["servers"].as_array_mut().into_iter().flatten() {
+            if let Some(mods) = server["modules"].as_array_mut() {
+                mods.retain(|m| !(is_target(m) && failed.iter().any(|f| m["id"] == f.as_str())));
+            }
         }
     }
     for m in modules_mut(raw).filter(|m| is_target(m)) {

@@ -331,6 +331,12 @@ okButton = "OK"
 fatalErrorTitle = "Fatal Error: Unable to Load Distribution Index"
 fatalErrorMessage = "A connection could not be established to our servers to download the distribution index. No local copies were available to load. <br><br>The distribution index is an essential file which provides the latest server information. The launcher is unable to start without it. Ensure you are connected to the internet and relaunch the application."
 closeButton = "Close"
+closeLauncher = "Close Launcher"
+enterAnyway = "Enter Anyway"
+skippedModsTitle = "Some Mods Could Not Be Loaded"
+skippedModsMessage = "The launcher could not look up the following mods (for example because GitHub rate-limited it). Try again in a few minutes."
+skippedModsWarnTitle = "Are You Sure?"
+skippedModsWarnMessage = "Without those mods you may not be able to join the server, and your game could be missing content. Only continue if you know what you are doing."
 
 [js.uibinder.validateAccount]
 failedMessageTitle = "Failed to Refresh Login"
