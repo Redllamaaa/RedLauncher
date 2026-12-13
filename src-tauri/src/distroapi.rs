@@ -225,8 +225,8 @@ fn expand_modrinth(raw: &mut Value, common_dir: &str) -> R<()> {
         let mc = server["minecraftVersion"].as_str().unwrap_or("");
         for m in server["modules"].as_array().into_iter().flatten().filter(|m| is_target(m)) {
             let id = m["id"].as_str().unwrap_or("");
-            // ponytail: a `latest` is re-checked at most hourly (GitHub allows 60 unauthenticated API calls/hour)
-            let stale = is_latest(id) && now.saturating_sub(cache[format!("checked:{id}")].as_u64().unwrap_or(0)) > 3600;
+            // ponytail: a `latest` is re-checked at most every 5 min, the proxy's cache lifetime (only its direct-API fallback is limited, 60/hour)
+            let stale = is_latest(id) && now.saturating_sub(cache[format!("checked:{id}")].as_u64().unwrap_or(0)) > 300;
             if (uncached(&cache, id) || stale) && !missing.iter().any(|(i, _)| i == id) {
                 missing.push((id.to_string(), mc.to_string()));
             }
