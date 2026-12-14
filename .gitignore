@@ -8,3 +8,4 @@
 /src-tauri/gen/
 rust/*/target/
 *.node
+/server-sync
