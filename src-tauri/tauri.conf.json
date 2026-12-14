@@ -19,7 +19,7 @@
       }
     ],
     "security": {
-      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'unsafe-inline'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://mc-heads.net https://raw.githubusercontent.com; font-src 'self' data:; connect-src ipc: http://ipc.localhost rlsync: http://rlsync.localhost"
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'unsafe-inline'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://cdn.redllamaaa.uk https://mc-heads.net https://raw.githubusercontent.com; font-src 'self' data:; connect-src https://cdn.redllamaaa.uk ipc: http://ipc.localhost rlsync: http://rlsync.localhost"
     }
   },
   "bundle": {

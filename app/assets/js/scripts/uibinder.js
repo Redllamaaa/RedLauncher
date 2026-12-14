@@ -97,6 +97,21 @@ function warnSkippedMods(data) {
   }, 750);
 }
 
+// Bundled 0.jpg is the offline fallback; a random image from the CDN manifest replaces it once it has loaded.
+const BACKGROUNDS_URL = "https://cdn.redllamaaa.uk/launcher/backgrounds/";
+function applyBackground() {
+  document.body.style.backgroundImage = "url('assets/images/backgrounds/0.jpg')";
+  fetch(BACKGROUNDS_URL + "index.json", { cache: "no-cache" })
+    .then((r) => r.json())
+    .then((names) => {
+      const url = BACKGROUNDS_URL + encodeURIComponent(names[Math.floor(Math.random() * names.length)]);
+      const img = new Image();
+      img.onload = () => { document.body.style.backgroundImage = `url('${url}')`; };
+      img.src = url;
+    })
+    .catch(() => {});
+}
+
 async function showMainUI(data) {
   if (!skippedModsAccepted && (data.rawDistribution.skippedMods || []).length) {
     return warnSkippedMods(data);
@@ -109,7 +124,7 @@ async function showMainUI(data) {
   updateSelectedServer(data.getServerById(ConfigManager.getSelectedServer()));
   refreshServerStatus();
   {
-    document.body.style.backgroundImage = `url('assets/images/backgrounds/${document.body.getAttribute("bkid")}.jpg')`;
+    applyBackground();
     $("#main").show();
 
     const isLoggedIn = Object.keys(ConfigManager.getAuthAccounts()).length > 0;

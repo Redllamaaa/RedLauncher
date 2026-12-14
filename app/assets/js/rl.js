@@ -315,16 +315,4 @@
     };
     DistroAPI.getDistribution().then((d) => { log(`preload: distribution loaded: ${d ? d.servers.length + " servers" : d}`); onDistroLoad(d); }).catch((err) => { log(`Failed to load the distribution index: ${err}`); onDistroLoad(null); });
   });
-
-  // Random background per launch, as the Electron main process picked it. The shim runs from
-  // <head>, so wait for <body> to exist (before uibinder reads it).
-  const pickBackground = () => {
-    const count = Number(document.body.dataset.bgCount) || 1;
-    document.body.setAttribute("bkid", Math.floor(Math.random() * count));
-  };
-  if (document.body) pickBackground();
-  else {
-    const mo = new MutationObserver(() => { if (document.body) { mo.disconnect(); pickBackground(); } });
-    mo.observe(document.documentElement, { childList: true });
-  }
 })();

@@ -80,7 +80,6 @@ fn copy_dir(from: &Path, to: &Path) -> std::io::Result<()> {
 fn build_web(root: &Path) -> R<()> {
     let (app, out) = (root.join("app"), root.join("web"));
     let lang = lang::Lang::setup().map_err(|e| format!("lang: {e:?}"))?;
-    let backgrounds = fs::read_dir(app.join("assets/images/backgrounds")).map_err(|e| e.to_string())?.count();
     let ph = HashMap::from([
         ("pathSuffix".to_string(), if cfg!(windows) { "bin\\javaw.exe" } else { "bin/java" }.to_string()),
         ("appName".to_string(), lang.query_ejs("app.title", None).map_err(|e| format!("{e:?}"))?.unwrap_or_default()),
@@ -108,9 +107,8 @@ fn build_web(root: &Path) -> R<()> {
     ]
     .map(|s| format!("<script src=\"{s}\"></script>"))
     .join("\n    ");
-    let mut page = format!("{}{}{}", &html[..start], scripts, &html[end..]);
+    let page = format!("{}{}{}", &html[..start], scripts, &html[end..]);
 
-    page = page.replacen("<body ", &format!("<body data-bg-count=\"{backgrounds}\" "), 1);
     fs::write(out.join("index.html"), page).map_err(|e| e.to_string())?;
 
     let io = |e: std::io::Error| e.to_string();
