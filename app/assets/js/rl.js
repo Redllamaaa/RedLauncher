@@ -254,6 +254,7 @@
   // turns the spawned game into a child with stdout/stderr/close, fed by draining the output Rust queued.
   const launch = {
     start: (serverId) => rpcAsync("launch", { args: [serverId] }),
+    kill: (spawned) => rpcAsync("processbuilder", { op: "kill", args: [spawned] }),
     onEvent: (f) => window.__TAURI__.event.listen("launch", (e) => f(e.payload)),
     attach(spawned) {
       const child = Object.assign(emitter(), { stdout: emitter(), stderr: emitter() });

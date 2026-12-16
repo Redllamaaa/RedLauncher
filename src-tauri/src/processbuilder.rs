@@ -443,6 +443,8 @@ fn module_libraries(mdl: &Module) -> R<Libs> {
 pub struct State {
     queue: std::sync::Arc<std::sync::Mutex<Vec<Value>>>,
     cur: std::sync::Arc<std::sync::atomic::AtomicU64>,
+    /// Pid of the running game (0 = none), for `kill`.
+    pid: std::sync::Arc<std::sync::atomic::AtomicU32>,
     /// Set at startup; used to tell the renderer there is output to `drain` (no polling).
     pub app: std::sync::Arc<std::sync::OnceLock<tauri::AppHandle>>,
 }
@@ -474,6 +476,18 @@ pub fn call(st: &State, op: &str, a: &[Value], platform: &str, arch: &str, app_j
     match op {
         "drain" if a.first().and_then(Value::as_u64) != Some(st.cur.load(Ordering::SeqCst)) => Ok(Some(json!([{ "close": null }]))),
         "drain" => Ok(Some(Value::Array(std::mem::take(&mut *st.queue.lock().map_err(|e| e.to_string())?)))),
+        "kill" => {
+            let pid = st.pid.load(Ordering::SeqCst);
+            if pid != 0 && a.first().and_then(Value::as_u64) == Some(st.cur.load(Ordering::SeqCst)) {
+                let p = sysinfo::Pid::from_u32(pid);
+                let mut sys = sysinfo::System::new();
+                sys.refresh_processes(sysinfo::ProcessesToUpdate::Some(&[p]), true);
+                if let Some(proc) = sys.process(p) {
+                    proc.kill();
+                }
+            }
+            Ok(None)
+        }
         "build" => {
             let mut input = a.first().cloned().ok_or(TE)?;
             input["tempNativePath"] = json!(temp_native_path(input["cfg"]["tempNativeFolder"].as_str().unwrap_or_default()));
@@ -503,6 +517,8 @@ fn spawn(st: &State, input: &Value, args: &Value) -> R<u64> {
     }
     let mut child = cmd.spawn().map_err(|e| e.to_string())?;
     let id = st.cur.fetch_add(1, Ordering::SeqCst) + 1;
+    let pid = child.id();
+    st.pid.store(pid, Ordering::SeqCst);
     st.queue.lock().map_err(|e| e.to_string())?.clear();
     ping(&st.app, id - 1); // the superseded game's listener drains its close
     let pump = |mut r: Box<dyn Read + Send>, stream: &'static str| {
@@ -527,9 +543,11 @@ fn spawn(st: &State, input: &Value, args: &Value) -> R<u64> {
         })
     };
     let readers = [pump(Box::new(child.stdout.take().ok_or(TE)?), "stdout"), pump(Box::new(child.stderr.take().ok_or(TE)?), "stderr")];
+    let cur_pid = st.pid.clone();
     let (q, cur, app, temp) = (st.queue.clone(), st.cur.clone(), st.app.clone(), input["tempNativePath"].as_str().unwrap_or_default().to_string());
     std::thread::spawn(move || {
         let code = child.wait().ok().and_then(|s| s.code());
+        let _ = cur_pid.compare_exchange(pid, 0, Ordering::SeqCst, Ordering::SeqCst); // reaped: the pid may be reused
         readers.into_iter().for_each(|r| drop(r.join()));
         let _ = fs::remove_dir_all(temp);
         if let Some(mut q) = q.lock().ok().filter(|_| cur.load(Ordering::SeqCst) == id) {

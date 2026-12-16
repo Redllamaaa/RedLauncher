@@ -90,6 +90,12 @@ function setLaunchEnabled(val) {
 document
   .getElementById("launch_button")
   .addEventListener("click", async (e) => {
+    if (proc) {
+      loggerLanding.info("Killing game..");
+      killed = true;
+      rl.launch.kill(spawnedId);
+      return;
+    }
     loggerLanding.info("Launching game..");
     try {
       const server = (await DistroAPI.getDistribution()).getServerById(
@@ -525,6 +531,10 @@ async function downloadJava(effectiveJavaOptions, launchAfter = true) {
 
 // Keep reference to Minecraft Process
 let proc;
+let spawnedId;
+let killed = false;
+const launchButton = document.getElementById("launch_button");
+const playText = launchButton.textContent;
 // Is DiscordRPC enabled
 let hasRPC = false;
 // Joined server regex
@@ -640,6 +650,8 @@ async function dlAsync() {
 
     try {
       proc = rl.launch.attach(result.spawned);
+      spawnedId = result.spawned;
+      launchButton.textContent = Lang.queryJS("landing.launch.killButton");
 
       // Bind listeners to stdout.
       proc.stdout.on("data", tempListener);
@@ -653,7 +665,11 @@ async function dlAsync() {
       proc.stdout.on("data", keepTail);
       proc.stderr.on("data", keepTail);
       proc.on("close", (code) => {
-        if (typeof code === "number" && code !== 0) {
+        proc = null;
+        launchButton.textContent = playText;
+        const wasKilled = killed;
+        killed = false;
+        if (!wasKilled && typeof code === "number" && code !== 0) {
           showCrashDialog(code, serv.rawServer.id, tail);
         }
       });
@@ -672,7 +688,6 @@ async function dlAsync() {
           loggerLaunchSuite.info("Shutting down Discord Rich Presence..");
           DiscordWrapper.shutdownRPC();
           hasRPC = false;
-          proc = null;
         });
       }
     } catch (err) {
