@@ -139,7 +139,7 @@ async function showMainUI(data) {
     if (isLoggedIn) {
       currentView = VIEWS.landing;
       $(VIEWS.landing).fadeIn(200);
-      showPackChangelog(mainServ);
+      showLauncherChangelog().then(() => showPackChangelog(mainServ));
     } else {
       loginOptionsCancelEnabled(false);
       loginOptionsViewOnLoginSuccess = VIEWS.landing;

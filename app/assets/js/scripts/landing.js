@@ -243,6 +243,13 @@ const refreshMojangStatuses = async function () {
     MojangRestAPI.statusToHex(status);
 };
 
+// One dot + label + value row of the status tooltip, styled like the service status ones.
+const tipRow = (color, name, value) =>
+  `<div class="mojangStatusContainer"><span class="mojangStatusIcon" style="color: ${color};">&#8226;</span><span class="mojangStatusName">${name}</span><span class="serverTipValue">${value}</span></div>`;
+
+const escapeHtml = (t) => String(t).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+const nameRow = (html) => `<div class="mojangStatusName serverTipName">${html}</div>`;
+
 const refreshServerStatus = async (fade = false) => {
   loggerLanding.info("Refreshing Server Status");
   const serv = (await DistroAPI.getDistribution()).getServerById(
@@ -251,16 +258,30 @@ const refreshServerStatus = async (fade = false) => {
 
   let pLabel = Lang.queryJS("landing.serverStatus.server");
   let pVal = Lang.queryJS("landing.serverStatus.offline");
+  let dot = "#c32625";
+  let tip = tipRow(dot, pLabel, pVal);
 
   try {
     const servStat = await getServerStatus(47, serv.hostname, serv.port);
-    console.log(servStat);
     pLabel = Lang.queryJS("landing.serverStatus.players");
     pVal = servStat.players.online + "/" + servStat.players.max;
+    const ms = servStat.latency;
+    dot = ms < 100 ? "#23aa23" : ms < 250 ? "#e8e18b" : "#e86060";
+    tip = tipRow("#23aa23", pLabel, pVal) + tipRow(dot, Lang.queryJS("landing.serverStatus.pingLabel"), ms + " ms");
+    const rows = (servStat.players.sample || []).map((p) => p.name).filter(Boolean).map(escapeHtml);
+    if (rows.length) {
+      const more = servStat.players.online - rows.length;
+      if (more > 0) rows.push(Lang.queryJS("landing.serverStatus.andMore", { count: String(more) }));
+      tip +=
+        `<div id="serverTipOnline"><div class="mojangStatusNEBar"></div><span>${Lang.queryJS("landing.serverStatus.onlineTitle")}</span><div class="mojangStatusNEBar"></div></div>` +
+        rows.map(nameRow).join("");
+    }
   } catch (err) {
     loggerLanding.warn("Unable to refresh server status, assuming offline.");
     loggerLanding.debug(err);
   }
+  document.getElementById("server_ping_dot").style.background = dot;
+  document.getElementById("server_status_rows").innerHTML = tip;
   if (fade) {
     $("#server_status_wrapper").fadeOut(250, () => {
       document.getElementById("landingPlayerLabel").innerHTML = pLabel;
@@ -281,8 +302,8 @@ let mojangStatusListener = setInterval(
   () => refreshMojangStatuses(true),
   60 * 60 * 1000,
 );
-// Set refresh rate to once every 5 minutes.
-let serverStatusListener = setInterval(() => refreshServerStatus(true), 300000);
+// Set refresh rate to once every minute.
+let serverStatusListener = setInterval(() => refreshServerStatus(true), 60000);
 
 /**
  * Shows an error overlay, toggles off the launch area.
@@ -295,6 +316,38 @@ function showLaunchFailure(title, desc) {
   setOverlayHandler(null);
   toggleOverlay(true);
   toggleLaunchArea(false);
+}
+
+/* Launcher changelog */
+
+/**
+ * Once per launcher update, show that release's notes. A fresh install (nothing seen yet) is only
+ * marked. Resolves when the dialog is dismissed or there is nothing to show, never rejects.
+ */
+async function showLauncherChangelog() {
+  const version = rl.app.getVersion();
+  const seen = localStorage.getItem("rl.launcherVersionSeen");
+  if (seen === version) return;
+  if (!seen) return localStorage.setItem("rl.launcherVersionSeen", version);
+  try {
+    const r = (await rl.changelog()).find((x) => x.tag === "v" + version);
+    if (!r) return; // notes not published (yet): try again next start
+    localStorage.setItem("rl.launcherVersionSeen", version);
+    await new Promise((resolve) => {
+      setOverlayContent(
+        Lang.queryJS("landing.launcherChangelog.title", { version }),
+        r.content,
+        Lang.queryJS("landing.launch.okay"),
+      );
+      setOverlayHandler(() => {
+        toggleOverlay(false);
+        resolve();
+      });
+      toggleOverlay(true);
+    });
+  } catch (err) {
+    rl.getLogger("LauncherChangelog").warn("Could not load the release notes.", err);
+  }
 }
 
 /* Modpack changelog */
@@ -381,6 +434,8 @@ async function asyncSystemScan(effectiveJavaOptions, launchAfter = true) {
   setLaunchDetails(Lang.queryJS("landing.systemScan.checking"));
   toggleLaunchArea(true);
   setLaunchPercentage(0, 100);
+  launch_content.classList.remove("gameRunning");
+  gameLogPanel.classList.remove("open");
 
   const jvmDetails = await discoverBestJvmInstallation(
     ConfigManager.getDataDirectory(),
@@ -533,6 +588,74 @@ async function downloadJava(effectiveJavaOptions, launchAfter = true) {
 let proc;
 let spawnedId;
 let killed = false;
+
+// Live game log: kept after the game exits so a crash can still be read; reset on the next launch.
+const GAME_LOG_MAX = 256 * 1024;
+const GAME_LOG_LINES = 4000; // rendered lines; the raw text above is what Copy gives
+let gameLog = "";
+let gameLogPending = ""; // trailing partial line
+const gameLogPanel = document.getElementById("gameLogPanel");
+const gameLogText = document.getElementById("gameLogText");
+const gameLogCount = document.getElementById("gameLogCount");
+const gameLogLatest = document.getElementById("gameLogLatest");
+const gameLogAtBottom = () => gameLogText.scrollTop + gameLogText.clientHeight >= gameLogText.scrollHeight - 24;
+function gameLogLine(line) {
+  const el = document.createElement("div");
+  el.textContent = line || " ";
+  if (/\b(FATAL|ERROR|SEVERE)\b|Exception|^\s+at |Caused by:/.test(line)) el.className = "err";
+  else if (/\bWARN(ING)?\b/.test(line)) el.className = "warn";
+  else if (/\b(DEBUG|TRACE)\b/.test(line)) el.className = "dim";
+  return el;
+}
+function renderGameLog(text, reset) {
+  if (reset) {
+    gameLogText.textContent = "";
+    gameLogPending = "";
+  }
+  const lines = (gameLogPending + text).split(/\r?\n/);
+  gameLogPending = lines.pop();
+  const frag = document.createDocumentFragment();
+  for (const l of lines) frag.appendChild(gameLogLine(l));
+  gameLogText.appendChild(frag);
+  while (gameLogText.childElementCount > GAME_LOG_LINES) gameLogText.firstChild.remove();
+  gameLogCount.textContent = gameLogText.childElementCount + " lines";
+}
+function appendGameLog(data) {
+  gameLog = (gameLog + data).slice(-GAME_LOG_MAX);
+  if (!gameLogPanel.classList.contains("open")) return;
+  const stick = gameLogAtBottom();
+  renderGameLog(data, false);
+  if (stick) gameLogText.scrollTop = gameLogText.scrollHeight;
+  else gameLogLatest.classList.add("show");
+}
+document.getElementById("gameLogButton").onclick = () => {
+  renderGameLog(gameLog + "\n", true);
+  gameLogPanel.classList.add("open");
+  gameLogText.scrollTop = gameLogText.scrollHeight; // fires onscroll, which hides the pill
+};
+gameLogText.onscroll = () => {
+  if (gameLogAtBottom()) gameLogLatest.classList.remove("show");
+};
+gameLogLatest.onclick = () => {
+  gameLogText.scrollTop = gameLogText.scrollHeight;
+};
+const closeGameLog = () => gameLogPanel.classList.remove("open");
+document.getElementById("gameLogClose").onclick = closeGameLog;
+gameLogPanel.onclick = (e) => e.target === gameLogPanel && closeGameLog();
+const gameLogFilters = [...document.querySelectorAll("#gameLogFilters button")];
+gameLogFilters.forEach((btn) => {
+  btn.onclick = () => {
+    gameLogFilters.forEach((b) => b.classList.toggle("active", b === btn));
+    gameLogPanel.dataset.filter = btn.dataset.level;
+  };
+});
+document.getElementById("gameLogCopy").onclick = (e) => {
+  copy(gameLog);
+  const btn = e.currentTarget;
+  const idle = btn.textContent;
+  btn.textContent = Lang.queryJS("landing.logs.copied");
+  setTimeout(() => (btn.textContent = idle), 1200);
+};
 const launchButton = document.getElementById("launch_button");
 const playText = launchButton.textContent;
 // Is DiscordRPC enabled
@@ -651,6 +774,7 @@ async function dlAsync() {
     try {
       proc = rl.launch.attach(result.spawned);
       spawnedId = result.spawned;
+      launch_content.classList.add("gameRunning");
       launchButton.textContent = Lang.queryJS("landing.launch.killButton");
 
       // Bind listeners to stdout.
@@ -659,8 +783,10 @@ async function dlAsync() {
 
       // Keep the tail of the game's output for the crash report.
       let tail = "";
+      gameLog = "";
       const keepTail = (data) => {
         tail = (tail + data).slice(-16384);
+        appendGameLog(data);
       };
       proc.stdout.on("data", keepTail);
       proc.stderr.on("data", keepTail);

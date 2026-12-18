@@ -11,6 +11,13 @@ mojangStatusNETitle = "Non&nbsp;Essential"
 newsButton = "CHANGE LOGS"
 launchButton = "PLAY"
 launchButtonPlaceholder = "&#8226; No Server Selected"
+logsButton = "LOGS"
+logsTitle = "Game Log"
+logsCopy = "Copy"
+logsAll = "All"
+logsWarn = "Warnings"
+logsErr = "Errors"
+logsLatest = "Jump to latest"
 launchDetails = "Please wait.."
 newsNavigationStatus = "{currentPage} of {totalPages}"
 newsErrorLoadSpan = "Checking for Change Logs.."
@@ -160,6 +167,9 @@ noSelection = "No Server Selected"
 loading = "Loading.."
 
 [js.landing.serverStatus]
+pingLabel = "PING"
+onlineTitle = "ONLINE"
+andMore = "+{count} more"
 server = "SERVER"
 offline = "OFFLINE"
 players = "PLAYERS"
@@ -219,8 +229,14 @@ ready = "Update {version} is ready"
 installNow = "Install Now"
 tooltip = "Update {version} Available"
 
+[js.landing.launcherChangelog]
+title = "RedLauncher {version}: What's New"
+
 [js.landing.packChangelog]
 title = "What's New in the Pack"
+
+[js.landing.logs]
+copied = "Copied!"
 
 [js.landing.crash]
 title = "Minecraft Crashed"

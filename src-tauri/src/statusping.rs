@@ -94,7 +94,7 @@ impl Inbound {
         }
     }
 
-    /// `readString`: each byte becomes the char with that code (so UTF-8 comes out as Latin-1).
+    /// `readString`, decoded as UTF-8 (the JS original decoded Latin-1, which garbled non-ASCII MOTDs).
     fn string(&mut self) -> R<String> {
         let len = self.var_int()?;
         let n = if len >= 0 { (len as usize).min(self.0.len()) } else { self.0.len().saturating_sub(len.unsigned_abs() as usize) };
@@ -102,7 +102,7 @@ impl Inbound {
         if len >= 0 {
             self.0.drain(..n);
         } // a negative length slices from the end but splices nothing
-        Ok(data.into_iter().map(|b| b as char).collect())
+        Ok(String::from_utf8_lossy(&data).into_owned())
     }
 }
 
@@ -145,6 +145,7 @@ pub fn get_server_status(protocol: u32, hostname: &str, port: u16) -> R<Value> {
     let mut sock = TcpStream::connect_timeout(&addr, TIMEOUT).map_err(|e| io_err(hostname, port, &e))?;
     sock.set_read_timeout(Some(TIMEOUT)).ok();
     sock.write_all(&handshake_packet(protocol, hostname, port)).map_err(|e| e.to_string())?;
+    let sent = std::time::Instant::now();
     sock.write_all(&request_packet()).map_err(|e| e.to_string())?;
 
     let read_chunk = |sock: &mut TcpStream| -> R<Vec<u8>> {
@@ -158,6 +159,7 @@ pub fn get_server_status(protocol: u32, hostname: &str, port: u16) -> R<Value> {
     };
 
     let first = read_chunk(&mut sock)?;
+    let latency = sent.elapsed().as_millis() as u64; // request -> first bytes back: close enough to a ping
     let mut inbound = Inbound(first.iter().copied().collect());
     let packet_length = inbound.var_int()?;
     let packet_type = inbound.var_int()?;
@@ -182,7 +184,11 @@ pub fn get_server_status(protocol: u32, hostname: &str, port: u16) -> R<Value> {
         first_chunk = false;
         if bytes_left == 0 {
             let text = inbound.string()?;
-            return unify(&text);
+            let mut v = unify(&text)?;
+            if v.is_object() {
+                v["latency"] = json!(latency);
+            }
+            return Ok(v);
         }
         data = read_chunk(&mut sock)?;
     }

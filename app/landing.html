@@ -114,7 +114,12 @@
                 <div id="content">
                     <div id="server_status_wrapper">
                         <span class="bot_label" id="landingPlayerLabel">{{landing.serverStatus}}</span>
+                        <span id="server_ping_dot"></span>
                         <span id="player_count">{{landing.serverStatusPlaceholder}}</span>
+                        <div id="server_status_tip">
+                            <div class="serverTipTitle">{{landing.serverStatus}}</div>
+                            <div id="server_status_rows"></div>
+                        </div>
                     </div>
                     <div class="bot_divider"></div>
                     <div id="mojangStatusWrapper">
@@ -161,6 +166,8 @@
                     <button id="launch_button">{{landing.launchButton}}</button>
                     <div class="bot_divider"></div>
                     <button id="server_selection_button" class="bot_label">{{landing.launchButtonPlaceholder}}</button>
+                    <div class="bot_divider" id="gameLogDivider"></div>
+                    <button id="gameLogButton" class="bot_label">{{landing.logsButton}}</button>
                 </div>
                 <div id="launch_details">
                     <div id="launch_details_left">
@@ -198,5 +205,26 @@
             </div>
         </div>
     </div>
-    <script src="./assets/js/scripts/landing.js"></script>
+    <div id="gameLogPanel">
+    <div id="gameLogCard">
+        <div id="gameLogBar">
+            <div id="gameLogHeading">
+                <span id="gameLogTitle">{{landing.logsTitle}}</span>
+                <span id="gameLogCount"></span>
+            </div>
+            <div id="gameLogFilters">
+                <button data-level="all" class="active">{{landing.logsAll}}</button>
+                <button data-level="warn">{{landing.logsWarn}}</button>
+                <button data-level="err">{{landing.logsErr}}</button>
+            </div>
+            <div id="gameLogActions">
+                <button id="gameLogCopy">{{landing.logsCopy}}</button>
+                <button id="gameLogClose" aria-label="Close">&#10005;</button>
+            </div>
+        </div>
+        <div id="gameLogText"></div>
+        <button id="gameLogLatest">{{landing.logsLatest}}</button>
+    </div>
+</div>
+<script src="./assets/js/scripts/landing.js"></script>
 </div>
