@@ -82,7 +82,7 @@ impl Receiver {
             let mut cur = last.lock().unwrap();
             if *cur != next {
                 *cur = next;
-                send(json!({ "response": "downloadProgress", "percent": next }));
+                send(json!({ "response": "downloadProgress", "percent": next, "received": got, "total": expected }));
             }
         })?;
         for a in &self.assets {

@@ -47,10 +47,11 @@ pub fn run(app: &tauri::AppHandle, server_id: &str, platform: &str, arch: &str, 
         let r = dl_call("download", &[], &|m| {
             if m["response"] == "downloadProgress" {
                 emit("download", m["percent"].clone());
+                emit("bytes", json!([m["received"], m["total"]]));
             }
         })?;
         if let Some(r) = r.filter(|r| r.get("error").is_some()) {
-            return failure("errorDuringFileDownloadTitle", displayable(&r));
+            return Ok(json!({ "failure": { "title": t("errorDuringFileDownloadTitle"), "desc": displayable(&r), "retry": true } }));
         }
     }
     emit("download", json!(100));

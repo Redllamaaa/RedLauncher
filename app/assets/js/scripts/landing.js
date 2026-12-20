@@ -72,6 +72,18 @@ function setLaunchPercentage(percent) {
  *
  * @param {number} percent Percentage (0-100)
  */
+const MB = 1048576;
+let lastStat = null;
+/** Append "3.1 MB/s · 120/310 MB" (speed averaged over ~1s) to the progress label. */
+function showDownloadStats(got, total) {
+  const now = Date.now();
+  if (lastStat == null || got < lastStat.got) lastStat = { t: now, got, speed: 0 };
+  else if (now - lastStat.t >= 1000) {
+    lastStat = { t: now, got, speed: ((got - lastStat.got) / (now - lastStat.t)) * 1000 };
+  }
+  launch_progress_label.innerHTML += ` · ${(lastStat.speed / MB).toFixed(1)} MB/s · ${Math.round(got / MB)}/${Math.round(total / MB)} MB`;
+}
+
 function setDownloadPercentage(percent) {
   rl.window.setProgressBar(percent / 100);
   setLaunchPercentage(percent);
@@ -311,9 +323,16 @@ let serverStatusListener = setInterval(() => refreshServerStatus(true), 60000);
  * @param {string} title The overlay title.
  * @param {string} desc The overlay description.
  */
-function showLaunchFailure(title, desc) {
-  setOverlayContent(title, desc, Lang.queryJS("landing.launch.okay"));
-  setOverlayHandler(null);
+function showLaunchFailure(title, desc, retry = false) {
+  setOverlayContent(
+    title,
+    desc,
+    Lang.queryJS(retry ? "landing.launch.retry" : "landing.launch.okay"),
+    retry ? Lang.queryJS("landing.launch.okay") : undefined,
+  );
+  // Retry re-runs validation, so files that already finished downloading are skipped.
+  setOverlayHandler(retry ? () => { toggleOverlay(false); dlAsync(); } : null);
+  setDismissHandler(null);
   toggleOverlay(true);
   toggleLaunchArea(false);
 }
@@ -706,6 +725,7 @@ async function dlAsync() {
     if (kind === "details") setLaunchDetails(value);
     else if (kind === "launch") setLaunchPercentage(value);
     else if (kind === "download") setDownloadPercentage(value);
+    else if (kind === "bytes") showDownloadStats(value[0], value[1]);
   });
   let result;
   try {
@@ -717,7 +737,7 @@ async function dlAsync() {
   }
   if (result.failure) {
     loggerLaunchSuite.error("Error during launch", result.failure);
-    showLaunchFailure(result.failure.title, result.failure.desc);
+    showLaunchFailure(result.failure.title, result.failure.desc, result.failure.retry);
     return;
   }
 
