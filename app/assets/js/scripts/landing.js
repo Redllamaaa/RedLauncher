@@ -398,23 +398,27 @@ async function showPackChangelog(serv) {
 }
 
 /**
- * The game exited with an error: offer the logs folder and a copyable report.
+ * The game exited with an error: show the likely cause, offer the live log and a copyable report.
  */
 function showCrashDialog(code, serverId, output) {
-  const logsDir = rl.path.join(
-    ConfigManager.getInstanceDirectory(),
-    "logs",
-  );
   const report = `RedLauncher crash report\nExit code: ${code}\nServer: ${serverId}\nOS: ${navigator.userAgent}\n\n${output}`;
+  // Last line that looks like the cause (exception / fatal error), HTML-escaped.
+  const cause = output
+    .split(/\r?\n/)
+    .filter((l) => /\b(FATAL|SEVERE)\b|Exception|Error:|Caused by:/.test(l) && !/^\s+at /.test(l))
+    .pop();
+  const causeHtml = cause
+    ? `<br><br><code>${cause.trim().slice(0, 300).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c])}</code>`
+    : "";
   setOverlayContent(
     Lang.queryJS("landing.crash.title"),
-    Lang.queryJS("landing.crash.desc", { code: String(code) }),
-    Lang.queryJS("landing.crash.openLogs"),
+    Lang.queryJS("landing.crash.desc", { code: String(code) }) + causeHtml,
+    Lang.queryJS("landing.crash.viewLog"),
     Lang.queryJS("landing.crash.copyReport"),
   );
   setOverlayHandler(() => {
-    shell.openPath(logsDir);
     toggleOverlay(false);
+    document.getElementById("gameLogButton").click();
   });
   setDismissHandler(() => {
     copy(report);
