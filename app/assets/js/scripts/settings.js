@@ -1602,14 +1602,30 @@ settingsRepairButton.onclick = async () => {
   const idle = settingsRepairButton.innerHTML;
   const say = (id, ph) => Lang.queryJS(`settings.repair.${id}`, ph);
   settingsRepairButton.disabled = true;
+  let stats = "";
   try {
-    const n = await rl.dl.repair(ConfigManager.getSelectedServer(), (p) => {
-      settingsRepairButton.innerHTML = say("working", { percent: String(Math.round(p)) });
-    });
+    const n = await rl.dl.repair(
+      ConfigManager.getSelectedServer(),
+      (p) => {
+        settingsRepairButton.innerHTML = say("working", { percent: String(Math.round(p)) }) + stats;
+      },
+      (got, total) => { stats = downloadStats(got, total); },
+    );
     settingsRepairButton.innerHTML = n > 0 ? say("done", { count: String(n) }) : say("clean");
   } catch (err) {
     console.error("Repair failed", err);
-    settingsRepairButton.innerHTML = say("failed");
+    settingsRepairButton.innerHTML = idle; // the dialog carries the message; no delay, so Retry can click it
+    settingsRepairButton.disabled = false;
+    setOverlayContent(
+      say("failed"),
+      String(err?.message || err),
+      Lang.queryJS("landing.launch.retry"),
+      Lang.queryJS("landing.launch.okay"),
+    );
+    setOverlayHandler(() => { toggleOverlay(false); settingsRepairButton.click(); });
+    setDismissHandler(null);
+    toggleOverlay(true, true);
+    return;
   }
   setTimeout(() => {
     settingsRepairButton.innerHTML = idle;

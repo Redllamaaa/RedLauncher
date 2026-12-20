@@ -74,14 +74,17 @@ function setLaunchPercentage(percent) {
  */
 const MB = 1048576;
 let lastStat = null;
-/** Append "3.1 MB/s · 120/310 MB" (speed averaged over ~1s) to the progress label. */
-function showDownloadStats(got, total) {
+/** " · 3.1 MB/s · 120/310 MB" (speed averaged over ~1s); also used by the settings repair. */
+function downloadStats(got, total) {
   const now = Date.now();
   if (lastStat == null || got < lastStat.got) lastStat = { t: now, got, speed: 0 };
   else if (now - lastStat.t >= 1000) {
     lastStat = { t: now, got, speed: ((got - lastStat.got) / (now - lastStat.t)) * 1000 };
   }
-  launch_progress_label.innerHTML += ` · ${(lastStat.speed / MB).toFixed(1)} MB/s · ${Math.round(got / MB)}/${Math.round(total / MB)} MB`;
+  return ` · ${(lastStat.speed / MB).toFixed(1)} MB/s · ${Math.round(got / MB)}/${Math.round(total / MB)} MB`;
+}
+function showDownloadStats(got, total) {
+  launch_progress_label.innerHTML += downloadStats(got, total);
 }
 
 function setDownloadPercentage(percent) {

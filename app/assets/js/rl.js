@@ -222,7 +222,7 @@
     downloadFile: (url, path, onProgress) => withProgress(() => dlCall("downloadFile", url, path), (m) => onProgress && onProgress({ transferred: m.transferred })),
     // Launch's validate + download without starting the game. Returns the number of files that were fixed;
     // throws the repair's displayable error text if it fails.
-    async repair(serverId, onPercent) {
+    async repair(serverId, onPercent, onBytes) {
       const fail = (r) => { if (r && r.error) throw new Error(r.error.displayable || r.error.errorMessage || "Repair failed"); };
       let invalid = 0;
       try {
@@ -231,7 +231,7 @@
           (m) => { if (m.response === "validateComplete") invalid = m.invalidCount; else if (m.response === "validateProgress") onPercent(m.percent / 2); },
         ));
         if (invalid > 0) {
-          fail(await withProgress(() => dlCall("download"), (m) => { if (m.response === "downloadProgress") onPercent(50 + m.percent / 2); }));
+          fail(await withProgress(() => dlCall("download"), (m) => { if (m.response === "downloadProgress") { onPercent(50 + m.percent / 2); onBytes && onBytes(m.received, m.total); } }));
         }
       } finally {
         await dlCall("destroy");
