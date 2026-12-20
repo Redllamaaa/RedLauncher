@@ -102,7 +102,11 @@ impl DistributionApi {
                 write_json(&path_join_all(&[&p.launcher_dir, DISTRO_FILE]), &distro)?;
                 Ok(Some(distro))
             }
-            None => Ok(self.pull_local(p)),
+            // in memory only (the file is untouched): lets the UI say the index may be out of date
+            None => Ok(self.pull_local(p).map(|mut d| {
+                d["fromCache"] = json!(true);
+                d
+            })),
         }
     }
 

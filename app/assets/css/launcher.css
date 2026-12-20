@@ -3475,7 +3475,8 @@ input:checked + .toggleSwitchSlider:before {
 }
 
 /* Launcher update banner on the landing page. */
-#updateBanner {
+#updateBanner,
+#offlineBanner {
   position: absolute;
   top: 12px;
   left: 50%;
@@ -3500,6 +3501,14 @@ input:checked + .toggleSwitchSlider:before {
   cursor: pointer;
 }
 
+#offlineBanner { top: 48px; }
+#offlineBannerClose {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 16px;
+  cursor: pointer;
+}
 #updateBannerSkip {
   background: none;
   color: rgba(255, 255, 255, 0.6);

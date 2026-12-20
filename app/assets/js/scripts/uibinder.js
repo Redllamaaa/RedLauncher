@@ -121,6 +121,11 @@ async function showMainUI(data) {
     rl.updater.action("initAutoUpdater", ConfigManager.getAllowPrerelease());
   }
 
+  if (data.rawDistribution.fromCache) {
+    document.getElementById("offlineBannerText").textContent = Lang.queryJS("uibinder.startup.offlineBanner");
+    document.getElementById("offlineBanner").style.display = "flex";
+    document.getElementById("offlineBannerClose").onclick = () => (document.getElementById("offlineBanner").style.display = "none");
+  }
   updateSelectedServer(data.getServerById(ConfigManager.getSelectedServer()));
   refreshServerStatus();
   {
@@ -184,6 +189,7 @@ function showFatalStartupError() {
  * @param {Object} data The distro index object.
  */
 function onDistroRefresh(data) {
+  if (!data.rawDistribution.fromCache) document.getElementById("offlineBanner").style.display = "none"; // reached the server after all
   updateSelectedServer(data.getServerById(ConfigManager.getSelectedServer()));
   refreshServerStatus();
   initNews();
