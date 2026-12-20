@@ -1609,7 +1609,7 @@ settingsRepairButton.onclick = async () => {
       (p) => {
         settingsRepairButton.innerHTML = say("working", { percent: String(Math.round(p)) }) + stats;
       },
-      (got, total) => { stats = downloadStats(got, total); },
+      (got, total) => { stats = downloadStats(got, total, false); },
     );
     settingsRepairButton.innerHTML = n > 0 ? say("done", { count: String(n) }) : say("clean");
   } catch (err) {

@@ -1171,6 +1171,7 @@ input:checked + .toggleSwitchSlider:before {
   color: white;
   padding: 7px 14px;
   white-space: nowrap;
+  min-width: 210px; /* the label changes while repairing; keep the button from resizing */
   cursor: pointer;
   outline: none;
   transition: 0.25s ease;

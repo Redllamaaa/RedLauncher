@@ -53,6 +53,7 @@ function toggleLaunchArea(loading) {
  * @param {string} details The new text for the loading details.
  */
 function setLaunchDetails(details) {
+  launchDetailsBase = details;
   launch_details_text.innerHTML = details;
 }
 
@@ -72,16 +73,17 @@ function setLaunchPercentage(percent) {
  *
  * @param {number} percent Percentage (0-100)
  */
+let launchDetailsBase = ""; // the details line without the live stats
 const MB = 1048576;
 let lastStat = null;
 /** " · 3.1 MB/s · 120/310 MB" (speed averaged over ~1s); also used by the settings repair. */
-function downloadStats(got, total) {
+function downloadStats(got, total, withSize = true) {
   const now = Date.now();
   if (lastStat == null || got < lastStat.got) lastStat = { t: now, got, speed: 0 };
   else if (now - lastStat.t >= 1000) {
     lastStat = { t: now, got, speed: ((got - lastStat.got) / (now - lastStat.t)) * 1000 };
   }
-  return ` · ${(lastStat.speed / MB).toFixed(1)} MB/s · ${Math.round(got / MB)}/${Math.round(total / MB)} MB`;
+  return ` · ${(lastStat.speed / MB).toFixed(1)} MB/s` + (withSize ? ` · ${Math.round(got / MB)}/${Math.round(total / MB)} MB` : "");
 }
 
 function setDownloadPercentage(percent) {
@@ -725,7 +727,7 @@ async function dlAsync() {
     if (kind === "details") setLaunchDetails(value);
     else if (kind === "launch") setLaunchPercentage(value);
     else if (kind === "download") setDownloadPercentage(value);
-    else if (kind === "bytes") launch_progress_label.innerHTML += downloadStats(value[0], value[1]);
+    else if (kind === "bytes") launch_details_text.innerHTML = launchDetailsBase + downloadStats(value[0], value[1]);
   });
   let result;
   try {
