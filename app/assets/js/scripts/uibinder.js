@@ -62,6 +62,8 @@ function getCurrentView() {
   return currentView;
 }
 
+const showOfflineBanner = (on) => (document.getElementById("offlineBanner").style.display = on ? "flex" : "none");
+
 let skippedModsAccepted = false;
 
 // Mods the distribution could not resolve (e.g. GitHub rate limit) are left out of it: let the user decide.
@@ -121,11 +123,9 @@ async function showMainUI(data) {
     rl.updater.action("initAutoUpdater", ConfigManager.getAllowPrerelease());
   }
 
-  if (data.rawDistribution.fromCache) {
-    document.getElementById("offlineBannerText").textContent = Lang.queryJS("uibinder.startup.offlineBanner");
-    document.getElementById("offlineBanner").style.display = "flex";
-    document.getElementById("offlineBannerClose").onclick = () => (document.getElementById("offlineBanner").style.display = "none");
-  }
+  document.getElementById("offlineBannerText").textContent = Lang.queryJS("uibinder.startup.offlineBanner");
+  document.getElementById("offlineBannerClose").onclick = () => showOfflineBanner(false);
+  showOfflineBanner(data.rawDistribution.fromCache);
   updateSelectedServer(data.getServerById(ConfigManager.getSelectedServer()));
   refreshServerStatus();
   {
@@ -189,7 +189,7 @@ function showFatalStartupError() {
  * @param {Object} data The distro index object.
  */
 function onDistroRefresh(data) {
-  if (!data.rawDistribution.fromCache) document.getElementById("offlineBanner").style.display = "none"; // reached the server after all
+  showOfflineBanner(data.rawDistribution.fromCache); // hides it once the server was reached after all
   updateSelectedServer(data.getServerById(ConfigManager.getSelectedServer()));
   refreshServerStatus();
   initNews();

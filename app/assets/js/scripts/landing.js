@@ -83,9 +83,6 @@ function downloadStats(got, total) {
   }
   return ` · ${(lastStat.speed / MB).toFixed(1)} MB/s · ${Math.round(got / MB)}/${Math.round(total / MB)} MB`;
 }
-function showDownloadStats(got, total) {
-  launch_progress_label.innerHTML += downloadStats(got, total);
-}
 
 function setDownloadPercentage(percent) {
   rl.window.setProgressBar(percent / 100);
@@ -326,15 +323,15 @@ let serverStatusListener = setInterval(() => refreshServerStatus(true), 60000);
  * @param {string} title The overlay title.
  * @param {string} desc The overlay description.
  */
-function showLaunchFailure(title, desc, retry = false) {
+function showLaunchFailure(title, desc, onRetry = null) {
   setOverlayContent(
     title,
     desc,
-    Lang.queryJS(retry ? "landing.launch.retry" : "landing.launch.okay"),
-    retry ? Lang.queryJS("landing.launch.okay") : undefined,
+    Lang.queryJS(onRetry ? "landing.launch.retry" : "landing.launch.okay"),
+    onRetry ? Lang.queryJS("landing.launch.okay") : undefined,
   );
   // Retry re-runs validation, so files that already finished downloading are skipped.
-  setOverlayHandler(retry ? () => { toggleOverlay(false); dlAsync(); } : null);
+  setOverlayHandler(onRetry ? () => { toggleOverlay(false); onRetry(); } : null);
   setDismissHandler(null);
   toggleOverlay(true);
   toggleLaunchArea(false);
@@ -430,7 +427,7 @@ function showCrashDialog(code, serverId, output) {
     .filter((l) => /\b(FATAL|SEVERE)\b|Exception|Error:|Caused by:/.test(l) && !/^\s+at /.test(l))
     .pop();
   const causeHtml = cause
-    ? `<br><br><code>${cause.trim().slice(0, 300).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c])}</code>`
+    ? `<br><br><code>${escapeHtml(cause.trim().slice(0, 300))}</code>`
     : "";
   setOverlayContent(
     Lang.queryJS("landing.crash.title"),
@@ -728,7 +725,7 @@ async function dlAsync() {
     if (kind === "details") setLaunchDetails(value);
     else if (kind === "launch") setLaunchPercentage(value);
     else if (kind === "download") setDownloadPercentage(value);
-    else if (kind === "bytes") showDownloadStats(value[0], value[1]);
+    else if (kind === "bytes") launch_progress_label.innerHTML += downloadStats(value[0], value[1]);
   });
   let result;
   try {
@@ -740,7 +737,7 @@ async function dlAsync() {
   }
   if (result.failure) {
     loggerLaunchSuite.error("Error during launch", result.failure);
-    showLaunchFailure(result.failure.title, result.failure.desc, result.failure.retry);
+    showLaunchFailure(result.failure.title, result.failure.desc, result.failure.retry && dlAsync);
     return;
   }
 

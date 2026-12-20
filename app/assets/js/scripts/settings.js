@@ -1616,15 +1616,7 @@ settingsRepairButton.onclick = async () => {
     console.error("Repair failed", err);
     settingsRepairButton.innerHTML = idle; // the dialog carries the message; no delay, so Retry can click it
     settingsRepairButton.disabled = false;
-    setOverlayContent(
-      say("failed"),
-      String(err?.message || err),
-      Lang.queryJS("landing.launch.retry"),
-      Lang.queryJS("landing.launch.okay"),
-    );
-    setOverlayHandler(() => { toggleOverlay(false); settingsRepairButton.click(); });
-    setDismissHandler(null);
-    toggleOverlay(true, true);
+    showLaunchFailure(say("failed"), String(err?.message || err), () => settingsRepairButton.click());
     return;
   }
   setTimeout(() => {

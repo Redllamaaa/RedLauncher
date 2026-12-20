@@ -64,7 +64,7 @@ if (!isDev) {
         if (skippedUpdate() === info.version) break; // no banner; it still downloads for Settings > Install
         showUpdateBanner(Lang.queryJS("landing.update.downloading", { version: info.version }));
         rl.updater.onProgress((got, total) => {
-          if (updateReady || !total) return;
+          if (!total) return;
           showUpdateBanner(Lang.queryJS("landing.update.downloadingPct", { version: info.version, percent: String(Math.floor((got / total) * 100)) }));
         });
         break;
