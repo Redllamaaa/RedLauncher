@@ -232,9 +232,6 @@ skip = "Skip this version"
 downloadingPct = "Downloading update {version}.. {percent}%"
 tooltip = "Update {version} Available"
 
-[js.landing.launcherChangelog]
-title = "RedLauncher {version}: What's New"
-
 [js.landing.packChangelog]
 title = "What's New in the Pack"
 

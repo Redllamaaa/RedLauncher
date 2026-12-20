@@ -339,38 +339,6 @@ function showLaunchFailure(title, desc, onRetry = null) {
   toggleLaunchArea(false);
 }
 
-/* Launcher changelog */
-
-/**
- * Once per launcher update, show that release's notes. A fresh install (nothing seen yet) is only
- * marked. Resolves when the dialog is dismissed or there is nothing to show, never rejects.
- */
-async function showLauncherChangelog() {
-  const version = rl.app.getVersion();
-  const seen = localStorage.getItem("rl.launcherVersionSeen");
-  if (seen === version) return;
-  if (!seen) return localStorage.setItem("rl.launcherVersionSeen", version);
-  try {
-    const r = (await rl.changelog()).find((x) => x.tag === "v" + version);
-    if (!r) return; // notes not published (yet): try again next start
-    localStorage.setItem("rl.launcherVersionSeen", version);
-    await new Promise((resolve) => {
-      setOverlayContent(
-        Lang.queryJS("landing.launcherChangelog.title", { version }),
-        r.content,
-        Lang.queryJS("landing.launch.okay"),
-      );
-      setOverlayHandler(() => {
-        toggleOverlay(false);
-        resolve();
-      });
-      toggleOverlay(true);
-    });
-  } catch (err) {
-    rl.getLogger("LauncherChangelog").warn("Could not load the release notes.", err);
-  }
-}
-
 /* Modpack changelog */
 
 const packSeenKey = (serv) => `rl.packVersionSeen.${serv.rawServer.id}`;
