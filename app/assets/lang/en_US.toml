@@ -228,6 +228,8 @@ failed = "Repair failed"
 downloading = "Downloading update {version}..."
 ready = "Update {version} is ready"
 installNow = "Install Now"
+skip = "Skip this version"
+downloadingPct = "Downloading update {version}.. {percent}%"
 tooltip = "Update {version} Available"
 
 [js.landing.launcherChangelog]

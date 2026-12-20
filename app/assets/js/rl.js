@@ -132,6 +132,8 @@
   let updaterListener = () => {};
   const updater = {
     onNotification: (fn) => { updaterListener = fn; },
+    onProgress: (fn) => window.__TAURI__.event.listen("updater-progress", (e) => fn(...e.payload)),
+    skip: () => rpcAsync("updater", { op: "skip" }),
     action(action) {
       const emit = (...a) => setTimeout(() => updaterListener(...a), 0);
       const up = (op) => rpcAsync("updater", { op });

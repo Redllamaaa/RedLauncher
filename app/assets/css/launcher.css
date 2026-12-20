@@ -3500,6 +3500,16 @@ input:checked + .toggleSwitchSlider:before {
   cursor: pointer;
 }
 
+#updateBannerSkip {
+  background: none;
+  color: rgba(255, 255, 255, 0.6);
+  border: none;
+  font-family: "Avenir Medium";
+  font-size: 12px;
+  cursor: pointer;
+}
+#updateBannerSkip:hover { color: #fff; }
+
 /* Live game log panel. */
 #gameLogPanel {
   display: none;

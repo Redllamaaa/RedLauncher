@@ -13,6 +13,8 @@ type R<T> = Result<T, String>;
 pub struct Updater {
     found: Mutex<Option<tauri_plugin_updater::Update>>,
     bytes: Mutex<Option<Vec<u8>>>,
+    /// The user skipped this version: it is not installed on close (Install Now still works).
+    skipped: std::sync::atomic::AtomicBool,
 }
 
 impl Updater {
@@ -26,15 +28,30 @@ impl Updater {
         Ok(info)
     }
 
-    pub fn download(&self) -> R<()> {
+    /// Emits `updater-progress` `[received, total]` (total 0 when unknown) as the bytes arrive.
+    pub fn download(&self, app: &tauri::AppHandle) -> R<()> {
+        use tauri::Emitter;
         let u = self.found.lock().unwrap().clone().ok_or("no update checked")?;
-        let b = tauri::async_runtime::block_on(u.download(|_, _| {}, || {})).map_err(|e| e.to_string())?;
+        let mut got = 0u64;
+        let b = tauri::async_runtime::block_on(u.download(
+            |chunk, total| {
+                got += chunk as u64;
+                let _ = app.emit("updater-progress", json!([got, total.unwrap_or(0)]));
+            },
+            || {},
+        ))
+        .map_err(|e| e.to_string())?;
         *self.bytes.lock().unwrap() = Some(b);
         Ok(())
     }
 
+    pub fn skip(&self) {
+        self.skipped.store(true, std::sync::atomic::Ordering::Relaxed);
+    }
+
+    /// Downloaded and wanted: what the close handler installs.
     pub fn ready(&self) -> bool {
-        self.bytes.lock().unwrap().is_some()
+        self.bytes.lock().unwrap().is_some() && !self.skipped.load(std::sync::atomic::Ordering::Relaxed)
     }
 
     /// Installs the downloaded update, then restarts or exits (on Windows the installer ends the app itself).

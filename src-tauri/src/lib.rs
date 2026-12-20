@@ -235,7 +235,11 @@ fn rlsync(app: &tauri::AppHandle, path: &str, body: &[u8]) -> serde_json::Value 
             let u = &app.state::<AppState>().updater;
             match op {
                 "check" => u.check(app).map(Some),
-                "download" => u.download().map(|_| None),
+                "download" => u.download(app).map(|_| None),
+                "skip" => {
+                    u.skip();
+                    Ok(None)
+                }
                 "install" => u.install(app, true).map(|_| None),
                 other => Err(format!("unknown updater op {other}")),
             }

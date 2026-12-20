@@ -25,13 +25,22 @@ window.eval = function () {
 let updateCheckListener;
 let updateReady = false;
 
-function showUpdateBanner(text, installable = false) {
+const skippedUpdate = () => localStorage.getItem("rl.updateSkipped");
+function showUpdateBanner(text, installable = false, version = null) {
   document.getElementById("updateBanner").style.display = "flex";
   document.getElementById("updateBannerText").textContent = text;
   const btn = document.getElementById("updateBannerButton");
   btn.style.display = installable ? "" : "none";
   btn.textContent = Lang.queryJS("landing.update.installNow");
   btn.onclick = () => rl.updater.action("installUpdateNow");
+  const skip = document.getElementById("updateBannerSkip");
+  skip.style.display = installable ? "" : "none";
+  skip.textContent = Lang.queryJS("landing.update.skip");
+  skip.onclick = () => {
+    localStorage.setItem("rl.updateSkipped", version);
+    rl.updater.skip();
+    document.getElementById("updateBanner").style.display = "none";
+  };
 }
 if (!isDev) {
   rl.updater.onNotification((arg, info) => {
@@ -52,11 +61,17 @@ if (!isDev) {
         }
 
         populateSettingsUpdateInformation(info);
+        if (skippedUpdate() === info.version) break; // no banner; it still downloads for Settings > Install
         showUpdateBanner(Lang.queryJS("landing.update.downloading", { version: info.version }));
+        rl.updater.onProgress((got, total) => {
+          if (updateReady || !total) return;
+          showUpdateBanner(Lang.queryJS("landing.update.downloadingPct", { version: info.version, percent: String(Math.floor((got / total) * 100)) }));
+        });
         break;
       case "update-downloaded":
         updateReady = true;
-        showUpdateBanner(Lang.queryJS("landing.update.ready", { version: info.version }), true);
+        if (skippedUpdate() === info.version) rl.updater.skip();
+        else showUpdateBanner(Lang.queryJS("landing.update.ready", { version: info.version }), true, info.version);
         loggerAutoUpdater.info(
           "Update " + info.version + " ready to be installed.",
         );
