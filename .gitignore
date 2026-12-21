@@ -9,3 +9,5 @@
 rust/*/target/
 *.node
 /server-sync
+/.claude/*
+!/.claude/agents/
